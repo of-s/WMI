@@ -1010,7 +1010,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p08.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Best Sellers</a>
     <a href="#colecao" data-go="colecao" class="sale"><span class="ph has-img"><img src="img/p15.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Sale</a>
   </nav>
-  <div class="mfoot"><a href="#home">Minha conta</a><a href="#home">Favoritos</a><a href="#home">Guia de medidas</a><a href="#home">Fale no WhatsApp</a></div>
+  <div class="mfoot"><a href="#home">Minha conta</a><a href="#home">Favoritos</a><a href="#home">Guia de medidas</a><a href="#home">Fale no WhatsApp</a><a href="#admin" data-go="admin">Área da loja</a></div>
 </aside>
 <aside class="drawer right" id="bag" aria-label="Sacola" hidden>
   <div class="dh"><span class="caps">Sua sacola (<span id="bag-n">0</span>)</span><button class="icob x" data-close aria-label="Fechar">✕</button></div>
@@ -1380,7 +1380,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   var admOn=false, admStarted=false, RES=[], CUPS=[], resUnsub=null, admTab="estoque", wq={};
   var LIB=[]; for(var li=1;li<=66;li++){ if(li!==60&&li!==66) LIB.push("p"+(li<10?"0":"")+li); }
   function stockOf(p){ var e=p.estoque||{}, t=0, zero=0, low=0; ["top","bot"].forEach(function(k){ SIZES.forEach(function(z){ var q=e[k]&&e[k][z]!=null?+e[k][z]:null; if(q===null) return; t+=q; if(q<=0) zero++; else if(q<=1) low++; }); }); return {t:t,zero:zero,low:low,has:!!p.estoque}; }
-  function queueWrite(id,fn){ wq[id]=(wq[id]||Promise.resolve()).then(fn).catch(function(e){ status("Não foi possível salvar agora. Confira sua conexão e tente de novo."); }); return wq[id]; }
+  function queueWrite(id,fn){ if(!DB){ status("Modo visualização: as alterações não ficam salvas neste acesso."); return Promise.resolve(); } wq[id]=(wq[id]||Promise.resolve()).then(fn).catch(function(e){ status("Não foi possível salvar agora. Confira sua conexão e tente de novo."); }); return wq[id]; }
   function status(t){ var n=document.getElementById("adm-status"); n.textContent=t||""; n.hidden=!t; }
   function prodBody(p){ var o={}; ["n","c","cor","f","img","pos","b","d","pr","ativo","ordem","estoque"].forEach(function(k){ if(p[k]!==undefined) o[k]=p[k]; }); return o; }
   function saveProd(p){ return queueWrite(p.id,function(){ return DB.doc("produtos/"+p.id).set(prodBody(p)); }); }
@@ -1389,13 +1389,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     var g=document.getElementById("adm-gate-msg");
     var t=setTimeout(function(){ if(!admOn) g.textContent="Não foi possível verificar o acesso agora. Recarregue a página para tentar de novo."; },10000);
     try{ if(!USER){ USER=window.claude&&claude.use? await claude.use("user"):null; } }catch(e){}
-    var ok=false; try{ ok = USER ? !!(await USER.canEdit()) : false; }catch(e){}
     clearTimeout(t);
-    if(!USER){ g.textContent="Para entrar, abra esta página com a sua conta Claude."; return; }
-    if(!ok){ g.textContent="Seu acesso não tem permissão para o painel. Peça para a dona da loja liberar você como Editora no compartilhamento."; return; }
-    if(!DB){ try{ DB=await claude.use("db"); }catch(e){} }
-    if(!DB){ g.textContent="O banco de dados da loja não está disponível neste acesso."; return; }
+    if(!DB){ try{ DB=window.claude&&claude.use? await claude.use("db"):null; }catch(e){} }
     admOn=true; document.getElementById("adm-gate").hidden=true; document.getElementById("adm-app").hidden=false;
+    if(!DB){ status("Modo visualização: as alterações não ficam salvas neste acesso."); renderAdmin(); return; }
     status("Carregando reservas…"); var to=setTimeout(function(){ status("As reservas ainda não carregaram. Os dados podem estar desatualizados."); },10000);
     resUnsub=DB.collection("reservas").onSnapshot(function(snap){ clearTimeout(to); status("");
       RES=[]; snap.docs.forEach(function(d){ var x=d.data()||{}; (x.pedidos||[]).forEach(function(pd,i){ RES.push(Object.assign({},pd,{uid:d.id,idx:i})); }); });
