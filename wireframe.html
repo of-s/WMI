@@ -596,6 +596,32 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   .rs-st{justify-content:flex-start}
   .cf-row{grid-template-columns:1fr} .cf-l{padding-top:0}
 }
+/* ===== Atenção ao estoque ===== */
+.kpi.amb b{color:#b07a12}
+.adm-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.alrt{background:#fff; border:1px solid var(--sand); padding:16px 18px; margin-bottom:22px}
+.al-h{margin:0 0 12px; font-weight:500; font-size:15px}
+.al-g{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.al-c{min-width:0; display:flex; flex-direction:column; gap:6px}
+.al-t{margin:0 0 4px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; display:flex; align-items:center; gap:8px}
+.al-t span{min-width:20px; height:20px; border-radius:10px; display:inline-grid; place-items:center; color:#fff; font-size:10.5px; letter-spacing:0; padding:0 6px}
+.al-t.z{color:#b8443f} .al-t.z span{background:#b8443f} .al-t.w{color:#b07a12} .al-t.w span{background:#d39a2a}
+.al-i{display:grid; grid-template-columns:38px minmax(0,1fr) 14px; gap:10px; align-items:center; border:0; border-bottom:1px solid var(--sand); background:none; padding:7px 0; text-align:left; width:100%}
+.al-i img{width:38px; height:50px; object-fit:cover; object-position:50% 25%}
+.al-i > span{min-width:0} .al-i b{display:block; font-weight:500; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px}
+.al-tags{display:flex; flex-wrap:wrap; gap:4px}
+.al-tags i{font-style:normal; font-size:10.5px; padding:2px 7px; border-radius:10px; background:var(--cream); color:var(--muted); white-space:nowrap}
+.al-tags i.z{background:#fbefee; color:#b8443f} .al-tags i.w{background:#fdf3df; color:#9a6a0c} .al-tags strong{font-weight:600}
+.al-i em{font-style:normal; color:var(--muted); font-size:18px}
+.al-t small{font-size:10px; letter-spacing:.04em; text-transform:none; color:var(--muted); margin-left:2px}
+.al-more{border:0; background:none; color:var(--blue-d); font-size:12px; text-decoration:underline; padding:6px 0; text-align:left}
+.al-ok{margin:0; font-size:12.5px; color:#2e7d55}
+.stp.dim{opacity:.3}
+.ar.flash{box-shadow:0 0 0 2px var(--blue-d); transition:box-shadow .3s}
+.chips-l{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-right:2px}
+#adm-o{margin-bottom:8px}
+@container (max-width:900px){ .adm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container (max-width:700px){ .al-g{grid-template-columns:1fr} .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} #adm-o{flex-wrap:nowrap; overflow-x:auto; margin-inline:-14px; padding-inline:14px} #adm-o button{flex:none} }
 /* lembrete de tamanho na página do produto */
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
@@ -990,6 +1016,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       <div class="adm-app" id="adm-app" hidden>
         <div class="adm-top"><div><p class="rv-eye">Painel WMI</p><h2 class="adm-h">Organize a sua loja</h2></div><a class="adm-link" href="#home" data-go="home">Ver a loja →</a></div>
         <div class="adm-kpis" id="adm-kpis"></div>
+        <div class="alrt" id="adm-alert"></div>
         <nav class="adm-tabs" role="tablist">
           <button role="tab" data-tab="estoque" aria-selected="true">Estoque e produtos</button>
           <button role="tab" data-tab="reservas" aria-selected="false">Reservas <span class="adm-badge" id="adm-badge" hidden></span></button>
@@ -999,6 +1026,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <p class="adm-note" id="adm-status" hidden></p>
         <div class="adm-pane" data-pane="estoque">
           <div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar biquíni"><button class="btn" id="adm-new" type="button">+ Novo</button></div>
+          <div class="chips-f" id="adm-o" role="group" aria-label="Ordenar"><span class="chips-l">Ordenar</span><button data-v="" aria-pressed="true">Padrão</button><button data-v="asc" aria-pressed="false">Menor estoque</button><button data-v="desc" aria-pressed="false">Maior estoque</button></div>
           <div class="chips-f" id="adm-f" role="group" aria-label="Filtrar"><button data-v="" aria-pressed="true">Todos</button><button data-v="ativos" aria-pressed="false">Na loja</button><button data-v="inativos" aria-pressed="false">Desativados</button><button data-v="baixo" aria-pressed="false">Acabando</button><button data-v="esgotado" aria-pressed="false">Esgotados</button></div>
           <div class="adm-list" id="adm-list"></div>
         </div>
@@ -1381,7 +1409,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       c.classList.add("on"); im.style.transformOrigin=c.dataset.o; hero.classList.add("z"); }); }); })();
 
   /* ===================== DADOS (banco compartilhado) ===================== */
-  var ALL=P.slice(), SEEDED=false, SIZES=["P","M","G","GG"];
+  var LOW=5, ALL=P.slice(), SEEDED=false, SIZES=["P","M","G","GG"];
   P.forEach(function(p,i){ p.ordem=i; });
   function hoje(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
   function addDias(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -1437,10 +1465,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   function chipVal(id){ var b=document.querySelector("#"+id+' [aria-pressed="true"]'); return b?b.dataset.v:""; }
   function chipSet(id,v){ document.querySelectorAll("#"+id+" button").forEach(function(b){ b.setAttribute("aria-pressed",String(b.dataset.v===String(v))); }); }
   document.addEventListener("click",function(e){ var b=e.target.closest(".chips-f button"); if(!b) return; var g=b.parentElement; if(g.classList.contains("cf-date")) return; chipSet(g.id,b.dataset.v);
-    if(g.id==="adm-f") renderList(); if(g.id==="adm-rf") renderRes(); if(g.id==="cf-val") document.getElementById("cf-date").value=""; });
+    if(g.id==="adm-f"||g.id==="adm-o") renderList(); if(g.id==="adm-rf") renderRes(); if(g.id==="cf-val") document.getElementById("cf-date").value=""; });
   var admOn=false, admStarted=false, RES=[], CUPS=[], resUnsub=null, admTab="estoque", wq={};
   var LIB=[]; for(var li=1;li<=66;li++){ if(li!==60&&li!==66) LIB.push("p"+(li<10?"0":"")+li); }
-  function stockOf(p){ var e=p.estoque||{}, t=0, zero=0, low=0; ["top","bot"].forEach(function(k){ SIZES.forEach(function(z){ var q=e[k]&&e[k][z]!=null?+e[k][z]:null; if(q===null) return; t+=q; if(q<=0) zero++; else if(q<=1) low++; }); }); return {t:t,zero:zero,low:low,has:!!p.estoque}; }
+  function stockOf(p){ var e=p.estoque||{}, t=0, zero=0, low=0; ["top","bot"].forEach(function(k){ SIZES.forEach(function(z){ var q=e[k]&&e[k][z]!=null?+e[k][z]:null; if(q===null) return; t+=q; if(q<=0) zero++; else if(q<=LOW) low++; }); }); return {t:t,zero:zero,low:low,has:!!p.estoque}; }
   function queueWrite(id,fn){ if(!DB){ status("Modo visualização: as alterações não ficam salvas neste acesso."); return Promise.resolve(); } wq[id]=(wq[id]||Promise.resolve()).then(fn).catch(function(e){ status("Não foi possível salvar agora. Confira sua conexão e tente de novo."); }); return wq[id]; }
   function status(t){ var n=document.getElementById("adm-status"); n.textContent=t||""; n.hidden=!t; }
   function prodBody(p){ var o={}; ["n","c","cor","f","img","pos","b","d","pr","ativo","ordem","estoque"].forEach(function(k){ if(p[k]!==undefined) o[k]=p[k]; }); return o; }
@@ -1465,19 +1493,35 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   function renderAdmin(){ if(!admOn) return; renderKpis(); renderList(); renderRes(); renderRep(); renderCupons(); }
   function renderKpis(){
     var act=ALL.filter(function(p){return p.ativo!==false}).length, novas=RES.filter(function(r){return r.status==="nova"}).length;
-    var alerts=ALL.filter(function(p){ var s=stockOf(p); return p.ativo!==false && s.zero; }).length;
+    var alerts=0, warn=0; ALL.forEach(function(p){ if(p.ativo===false) return; var s=stockOf(p); alerts+=s.zero; warn+=s.low; });
     var fat=RES.filter(function(r){return r.status==="confirmada"||r.status==="entregue"}).reduce(function(a,r){return a+(+r.total||0)},0);
-    document.getElementById("adm-kpis").innerHTML='<div class="kpi"><small>Produtos ativos</small><b>'+act+'</b></div><div class="kpi'+(novas?' warn':'')+'"><small>Reservas novas</small><b>'+novas+'</b></div><div class="kpi'+(alerts?' warn':'')+'"><small>Com tamanho esgotado</small><b>'+alerts+'</b></div><div class="kpi"><small>Vendido (confirmadas)</small><b>'+esc(money(fat))+'</b></div>';
+    document.getElementById("adm-kpis").innerHTML='<div class="kpi"><small>Produtos ativos</small><b>'+act+'</b></div><div class="kpi'+(novas?' warn':'')+'"><small>Reservas novas</small><b>'+novas+'</b></div><div class="kpi'+(alerts?' warn':'')+'"><small>Tamanhos que acabaram</small><b>'+alerts+'</b></div><div class="kpi'+(warn?' amb':'')+'"><small>Acabando (até '+LOW+')</small><b>'+warn+'</b></div><div class="kpi"><small>Vendido (confirmadas)</small><b>'+esc(money(fat))+'</b></div>'; renderAlert();
     var bd=document.getElementById("adm-badge"); bd.textContent=novas; bd.hidden=!novas;
   }
+  function renderAlert(){
+    var z=[], w=[]; ALL.forEach(function(p){ if(p.ativo===false) return; var e=p.estoque||{}, zz=[], ww=[], mn=99;
+      [["top","Top"],["bot",p.f==="fit"?"Calça":"Calc."]].forEach(function(k){ SIZES.forEach(function(sz){ var q=e[k[0]]&&e[k[0]][sz]!=null?+e[k[0]][sz]:null; if(q===null) return;
+        if(q<=0) zz.push(k[1]+" "+sz); else if(q<=LOW){ ww.push({t:k[1]+" "+sz,q:q}); mn=Math.min(mn,q); } }); });
+      if(zz.length) z.push({p:p,tags:zz.map(function(t){return {t:t,q:0}})}); if(ww.length) w.push({p:p,mn:mn,tags:ww.sort(function(a,b){return a.q-b.q})}); });
+    z.sort(function(a,b){return b.tags.length-a.tags.length}); w.sort(function(a,b){return a.mn-b.mn});
+    function li(it,cls){ return '<button type="button" class="al-i" data-goto="'+esc(it.p.id)+'"><img src="'+esc(imgSrc(it.p.img&&it.p.img[0]))+'" alt=""><span><b>'+esc(it.p.n)+'</b><span class="al-tags">'+it.tags.slice(0,6).map(function(t){ return '<i class="'+cls+'">'+esc(t.t)+' <strong>'+t.q+'</strong></i>'; }).join("")+(it.tags.length>6?'<i>+'+(it.tags.length-6)+'</i>':'')+'</span></span><em>›</em></button>'; }
+    function col(t,arr,cls,empty){ var mx=5; return '<div class="al-c"><p class="al-t '+cls+'">'+t+' <span>'+arr.length+'</span><small>'+(cls==="z"?"produtos com tamanho zerado":"produtos com até "+LOW+" peças")+'</small></p>'+(arr.length? arr.slice(0, ALX[cls]?999:mx).map(function(it){return li(it,cls)}).join("")+(arr.length>mx&&!ALX[cls]?'<button type="button" class="al-more" data-more="'+cls+'">Ver mais '+(arr.length-mx)+'</button>':'') : '<p class="al-ok">'+empty+'</p>')+'</div>'; }
+    document.getElementById("adm-alert").innerHTML='<p class="al-h">Atenção ao estoque</p><div class="al-g">'+col("Acabou",z,"z","Nenhum tamanho zerado.")+col("Acabando",w,"w","Nada acabando.")+'</div>';
+  }
+  var ALX={};
+  document.getElementById("adm-alert").addEventListener("click",function(e){ var m=e.target.closest("[data-more]"); if(m){ ALX[m.dataset.more]=1; renderAlert(); return; }
+    var g=e.target.closest("[data-goto]"); if(!g) return; var p=pById(g.dataset.goto); if(!p) return;
+    admRoot.querySelector('[data-tab="estoque"]').click(); document.getElementById("adm-q").value=p.n; chipSet("adm-f",""); renderList();
+    var r=document.querySelector('.ar[data-id="'+g.dataset.goto+'"]'); if(r){ r.scrollIntoView({behavior:"smooth",block:"center"}); r.classList.add("flash"); setTimeout(function(){ r.classList.remove("flash"); },1600); } });
   function renderList(){
     var q=(document.getElementById("adm-q").value||"").toLowerCase(), fl=chipVal("adm-f");
     var L=ALL.filter(function(p){ if(q && (p.n+" "+p.cor).toLowerCase().indexOf(q)<0) return false; var s=stockOf(p);
       if(fl==="ativos") return p.ativo!==false; if(fl==="inativos") return p.ativo===false; if(fl==="baixo") return s.low>0; if(fl==="esgotado") return s.zero>0; return true; });
+    var ord=chipVal("adm-o"); if(ord){ L=L.slice().sort(function(a,b){ var d=stockOf(a).t-stockOf(b).t; return ord==="asc"?d:-d; }); }
     var box=document.getElementById("adm-list");
     if(!L.length){ box.innerHTML='<div class="empty">Nenhum produto encontrado.</div>'; return; }
     box.innerHTML=L.map(function(p){ var s=stockOf(p), e=p.estoque||{};
-      function g(k,lab){ return '<div class="ar-g"><span>'+lab+'</span>'+SIZES.map(function(z){ var v=e[k]&&e[k][z]!=null?e[k][z]:""; var cl=v===""?"":(+v<=0?" zero":(+v<=1?" low":""));
+      function g(k,lab){ return '<div class="ar-g"><span>'+lab+'</span>'+SIZES.map(function(z){ var v=e[k]&&e[k][z]!=null?e[k][z]:""; var cl=v===""?"":(+v<=0?" zero":(+v<=LOW?" low":"")); if(fl==="esgotado"&&!(v!==""&&+v<=0)) cl+=" dim"; if(fl==="baixo"&&!(v!==""&&+v>0&&+v<=LOW)) cl+=" dim";
         return '<div class="stp'+cl+'"><i>'+z+'</i><button type="button" data-st="-1" data-k="'+k+'" data-z="'+z+'" aria-label="Menos '+lab+' '+z+'">−</button><b>'+(v===""?0:esc(v))+'</b><button type="button" data-st="1" data-k="'+k+'" data-z="'+z+'" aria-label="Mais '+lab+' '+z+'">+</button></div>'; }).join("")+'</div>'; }
       return '<div class="ar'+(p.ativo===false?' off':'')+'" data-id="'+esc(p.id)+'"><img class="ar-img" src="'+esc(imgSrc(p.img&&p.img[0]))+'" alt="">'+
         '<div class="ar-info"><b>'+esc(p.n)+'</b><small>'+esc(p.cor)+' · '+esc(money(+p.pr||0))+'</small><span class="pill'+(p.ativo===false?' no':'')+'">'+(p.ativo===false?'Desativado':'Na loja')+'</span></div>'+
@@ -1497,7 +1541,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     var tb=e.target.closest("[data-tab]"); if(tb){ admTab=tb.dataset.tab; admRoot.querySelectorAll("[data-tab]").forEach(function(b){ b.setAttribute("aria-selected",String(b===tb)); }); admRoot.querySelectorAll("[data-pane]").forEach(function(pn){ pn.hidden=pn.dataset.pane!==admTab; }); return; }
     var stb=e.target.closest("[data-st]"); if(stb){ var rw=stb.closest(".ar"), pp=pById(rw.dataset.id); if(!pp) return; var k2=stb.dataset.k, z2=stb.dataset.z;
       pp.estoque=pp.estoque||{}; pp.estoque[k2]=Object.assign({},pp.estoque[k2]||{}); var nv=Math.max(0,(+pp.estoque[k2][z2]||0)+(+stb.dataset.st)); pp.estoque[k2][z2]=nv;
-      var box2=stb.parentElement; box2.querySelector("b").textContent=nv; box2.classList.toggle("zero",nv<=0); box2.classList.toggle("low",nv===1);
+      var box2=stb.parentElement; box2.querySelector("b").textContent=nv; box2.classList.toggle("zero",nv<=0); box2.classList.toggle("low",nv>0&&nv<=LOW); if(admOn){ renderAlert(); }
       var tt=rw.querySelector(".ar-tot b"); if(tt) tt.textContent=stockOf(pp).t; clearTimeout(pp._t); pp._t=setTimeout(function(){ saveProd(pp).then(function(){ renderKpis(); }); },700); return; }
     var row=e.target.closest(".ar"), act=e.target.closest("[data-act]");
     if(row && act){ var p=pById(row.dataset.id);
