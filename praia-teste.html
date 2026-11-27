@@ -435,6 +435,21 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .card:hover .more,.card a:active .more{background:var(--blue-d); color:#fff}
 .card .badge{font-size:9px; letter-spacing:.22em; padding:4px 9px; background:rgba(251,248,245,.92)}
 @container (max-width:700px){ .card h3{font-size:17px} .card .price{font-size:14px} .card .more{padding:7px 16px} }
+/* tamanhos: pílulas numa linha */
+.pdp .sizes{flex-wrap:nowrap; gap:8px}
+.pdp .sizes button{flex:1 1 0; min-width:0; max-width:64px; height:40px; padding:0; border-radius:22px; border:1px solid rgba(42,32,27,.22); background:rgba(255,255,255,.7); font-size:12.5px; letter-spacing:.06em; transition:all .2s}
+.pdp .sizes button:hover:not([disabled]):not([aria-pressed="true"]){border-color:var(--blue-d); color:var(--blue-d)}
+.pdp .sizes button[aria-pressed="true"]{background:var(--blue-d); border-color:var(--blue-d); color:#fff; box-shadow:0 4px 10px rgba(46,110,151,.28)}
+.pdp .sizes button[disabled]{background:transparent; color:rgba(42,32,27,.28); border-style:dashed; text-decoration:line-through}
+.pdp .opt-h{align-items:baseline; margin-bottom:8px}
+.pdp .opt-h span{font-size:10.5px; letter-spacing:.22em}
+.pdp .opt-h a{font-size:10.5px; color:var(--muted); text-underline-offset:3px; white-space:nowrap}
+@container (max-width:700px){
+  .pdp .split{grid-template-columns:1fr; gap:4px}
+  .pdp .split .opt{display:grid; grid-template-columns:96px 1fr; align-items:center; column-gap:10px; margin-top:12px}
+  .pdp .split .opt-h{margin:0; flex-direction:column; gap:2px}
+  .pdp .sizes{gap:6px} .pdp .sizes button{height:38px; max-width:none}
+}
 /* lembrete de tamanho na página do produto */
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
