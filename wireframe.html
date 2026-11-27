@@ -294,6 +294,75 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   .sticky-atc{display:flex; position:sticky; bottom:0; z-index:4; background:var(--paper); border-top:1px solid var(--sand); padding:10px 16px; gap:12px; align-items:center; justify-content:space-between}
   .sticky-atc .btn{padding:12px 18px}
 }
+
+/* ===== Animações ===== */
+.bk{display:inline-block; font-size:1.15em; line-height:1; transition:transform .25s}
+.arrow{width:auto; min-width:52px; padding:0 12px; border-radius:24px; gap:2px; display:flex; align-items:center; justify-content:center}
+.arrow .bk{font-size:20px}
+.arrow .chev{font-size:16px; color:var(--blue-d)}
+.arrow:hover .bk{animation:wiggle .5s ease}
+.btn:hover .bk{animation:hop .6s ease}
+.swipe-bk{animation:nudge 1.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-5px) rotate(-8deg)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+/* barra de anúncio rolando */
+.announce{overflow:hidden; display:block; padding-inline:0}
+.announce .track{display:flex; gap:56px; width:max-content; animation:marquee 26s linear infinite}
+.announce span+span::before{content:none}
+.announce span::after{content:"✦"; margin-left:56px; opacity:.55}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@container (max-width:700px){ .announce span:not(:first-child){display:inline} }
+
+/* sol do logo */
+.logo .rays{transform-origin:32px 19px; animation:sun 4s ease-in-out infinite}
+@keyframes sun{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.55; transform:scale(1.08)}}
+
+/* entrada do hero */
+.hero-copy > *{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy > :nth-child(2){animation-delay:.12s} .hero-copy > :nth-child(3){animation-delay:.45s}
+.hero-copy > :nth-child(4){animation-delay:.6s} .hero-copy > :nth-child(5){animation-delay:.75s} .hero-copy > :nth-child(6){animation-delay:.9s}
+.hero-copy .coll{animation:write 1.4s .45s ease-out both}
+.cutout{animation:rise 1s .1s cubic-bezier(.2,.7,.2,1) both}
+.hero-bg{animation:sway 9s ease-in-out infinite alternate}
+@keyframes rise{from{opacity:0; transform:translateY(18px)}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)}}
+@keyframes sway{from{background-position:0 0,0 0} to{background-position:40px 0,0 0}}
+@container (max-width:700px){ .cutout{animation-name:riseC} }
+@keyframes riseC{from{opacity:0; transform:translate(-50%,18px)} to{transform:translate(-50%,0)}}
+
+/* card: zoom na foto, coração com pulo */
+.card .ph, .style .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card a{display:block; overflow:hidden}
+.card .ph{overflow:hidden}
+.card:hover .ph, .style:hover .ph{transform:scale(1.03)}
+.heart.on svg{fill:#D2475E; stroke:#D2475E; animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.45)}}
+
+/* sacola: pula quando adiciona + biquíni voando */
+.cart.bump{animation:bump .5s ease}
+@keyframes bump{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95)}}
+.fly{position:fixed; z-index:50; font-size:26px; pointer-events:none; transition:transform .8s cubic-bezier(.5,-.3,.6,1), opacity .8s}
+
+/* água do banner */
+.water{overflow:hidden}
+.caustics{position:absolute; inset:-20%; background:
+  radial-gradient(circle at 20% 30%, rgba(255,255,255,.18) 0 2px, transparent 40px),
+  radial-gradient(circle at 70% 60%, rgba(255,255,255,.14) 0 2px, transparent 60px),
+  radial-gradient(circle at 40% 80%, rgba(255,255,255,.12) 0 2px, transparent 50px);
+  background-size:180px 140px, 240px 200px, 300px 220px; animation:caustic 14s linear infinite; pointer-events:none}
+@keyframes caustic{to{background-position:180px 140px,-240px 200px,300px -220px}}
+.water .in{position:relative}
+
+/* revelar ao rolar (só quando o JS liga) */
+.reveal-on .rv{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .rv.in{opacity:1; transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .reveal-on .rv{opacity:1; transform:none}
+}
 </style>
 
 <header class="tool">
@@ -316,7 +385,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
   <!-- 01 ANÚNCIO -->
   <div class="sec">
-    <div class="announce"><span>Frete para todo o Brasil</span><span>Até 6x sem juros</span><span>5% off no Pix</span></div>
+    <div class="announce"><div class="track"><span>Frete para todo o Brasil</span><span>Até 6x sem juros</span><span>5% off no Pix</span><span>Qualidade premium</span><span>Frete para todo o Brasil</span><span>Até 6x sem juros</span><span>5% off no Pix</span><span>Qualidade premium</span></div></div>
   </div>
 
   <!-- 02 HEADER -->
@@ -328,7 +397,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <svg class="ico" viewBox="0 0 24 24" aria-label="Buscar"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
       </div>
       <a class="logo" href="#home" data-go="home" aria-label="wmibeachwear, início">
-        <svg width="64" height="20" viewBox="0 0 64 20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1"><path d="M12 19h40"/><path d="M20 19a12 12 0 0 1 24 0"/><path d="M32 2v7M23 5l3 6M41 5l-3 6M16 10l5 4M48 10l-5 4"/></svg>
+        <svg width="64" height="20" viewBox="0 0 64 20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1"><path d="M12 19h40"/><path d="M20 19a12 12 0 0 1 24 0"/><path class="rays" d="M32 2v7M23 5l3 6M41 5l-3 6M16 10l5 4M48 10l-5 4"/></svg>
         <strong>wmibeachwear</strong><em>moda praia</em>
       </a>
       <div class="hr">
@@ -356,7 +425,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <p class="summer">SUMMER</p>
         <p class="coll">Collection</p>
         <p>Biquínis que valorizam o seu corpo, do bronze às produções de verão.</p>
-        <a class="btn" href="#colecao" data-go="colecao">Conheça a coleção →</a>
+        <a class="btn" href="#colecao" data-go="colecao">Conheça a coleção <span class="bk">👙</span></a>
         <div class="dots" role="group" aria-label="Slides">
           <button id="d1" aria-pressed="true" aria-label="Slide 1"></button><button id="d2" aria-pressed="false" aria-label="Slide 2"></button><button id="d3" aria-pressed="false" aria-label="Slide 3"></button>
         </div>
@@ -380,8 +449,8 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <section class="wrap sec">
       <span class="tag">05 · Destaques</span>
       <h2 class="ttl">Destaques da WMI</h2>
-      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior">‹</button><div class="rail" id="home-grid"></div><button class="arrow next" aria-label="Próximo">›</button></div>
-      <p class="swipe">← arraste para ver mais →</p>
+      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk">👙</span></button><div class="rail" id="home-grid"></div><button class="arrow next" aria-label="Próximo"><span class="bk">👙</span><span class="chev">›</span></button></div>
+      <p class="swipe">arraste para ver mais <span class="bk swipe-bk">👙</span></p>
       <div style="text-align:center;margin-top:32px"><a class="btn ghost" href="#colecao" data-go="colecao" style="color:var(--blue-d)">Ver todos</a></div>
       <div class="note"><b>Carrossel de produtos</b>Fotos no formato stories (9:16). Arrasta para o lado com o dedo ou o mouse; setas no desktop. 5 por vez no desktop, 2 e um pedaço no celular. Passar o mouse troca para a 2ª foto.</div>
     </section>
@@ -395,11 +464,11 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Tomara que caia</b></a>
         <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Best Sellers</b></a>
         <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Sale</b></a>
-      </div><button class="arrow prev" aria-label="Anterior">‹</button><button class="arrow next" aria-label="Próximo">›</button></div>
-      <p class="swipe">← arraste para ver mais →</p>
+      </div><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk">👙</span></button><button class="arrow next" aria-label="Próximo"><span class="bk">👙</span><span class="chev">›</span></button></div>
+      <p class="swipe">arraste para ver mais <span class="bk swipe-bk">👙</span></p>
     </section>
 
-    <section class="water sec">
+    <section class="water sec"><div class="caustics" aria-hidden="true"></div>
       <span class="tag">07 · Banner editorial</span>
       <div class="in">
         <p class="big">BRAZILIAN</p>
@@ -440,11 +509,11 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <section class="wrap sec">
       <span class="tag">10 · Instagram</span>
       <h2 class="ttl">#wmibeachwear</h2>
-      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior">‹</button><div class="rail six">
+      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk">👙</span></button><div class="rail six">
         <div class="ph"><i>post</i></div><div class="ph"><i>post</i></div><div class="ph"><i>reels</i></div>
         <div class="ph"><i>post</i></div><div class="ph"><i>cliente</i></div><div class="ph"><i>post</i></div>
         <div class="ph"><i>reels</i></div><div class="ph"><i>cliente</i></div>
-      </div><button class="arrow next" aria-label="Próximo">›</button></div>
+      </div><button class="arrow next" aria-label="Próximo"><span class="bk">👙</span><span class="chev">›</span></button></div>
       <div class="note"><b>Prova social</b>Reels e fotos de clientes no formato stories, arrastando para o lado. Cada foto pode levar para o produto marcado.</div>
     </section>
 
@@ -544,7 +613,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         </div>
 
         <div class="actions">
-          <button class="btn block" id="atc">Adicionar à sacola</button>
+          <button class="btn block add-cart" id="atc">Adicionar à sacola</button>
           <button class="heart" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
         </div>
         <div class="help"><span>Calcule o frete</span><span>Dúvida no tamanho? Fale no WhatsApp</span></div>
@@ -561,10 +630,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <section class="wrap sec" style="padding-top:0">
       <span class="tag">B · Complete o look</span>
       <h2 class="ttl">Complete o look</h2>
-      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior">‹</button><div class="rail four" id="pdp-grid"></div><button class="arrow next" aria-label="Próximo">›</button></div>
-      <p class="swipe">← arraste para ver mais →</p>
+      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk">👙</span></button><div class="rail four" id="pdp-grid"></div><button class="arrow next" aria-label="Próximo"><span class="bk">👙</span><span class="chev">›</span></button></div>
+      <p class="swipe">arraste para ver mais <span class="bk swipe-bk">👙</span></p>
     </section>
-    <div class="sticky-atc"><div><b style="font-weight:500">Minimal Black</b><div class="inst">R$ 139,90</div></div><button class="btn">Adicionar</button></div>
+    <div class="sticky-atc"><div><b style="font-weight:500">Minimal Black</b><div class="inst">R$ 139,90</div></div><button class="btn add-cart">Adicionar</button></div>
   </main>
 
   <!-- 13 FOOTER -->
@@ -620,6 +689,30 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     var w=r.parentElement;
     w.querySelectorAll(".arrow").forEach(function(a){ a.addEventListener("click", function(){ var step=r.firstElementChild.getBoundingClientRect().width+14; r.scrollBy({left:a.classList.contains("next")?step:-step}); }); });
   });
+  /* animações: coração, sacola, revelar ao rolar */
+  var cartN=0, cart=document.querySelector(".cart");
+  function addToCart(from){
+    cartN++; cart.querySelector("b").textContent=cartN;
+    cart.classList.remove("bump"); void cart.offsetWidth; cart.classList.add("bump");
+    var r1=from.getBoundingClientRect(), r2=cart.getBoundingClientRect(), f=document.createElement("span");
+    f.className="fly"; f.textContent="👙"; f.style.left=(r1.left+r1.width/2-13)+"px"; f.style.top=(r1.top-10)+"px";
+    document.body.appendChild(f);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.style.transform="translate("+(r2.left-r1.left-r1.width/2+13)+"px,"+(r2.top-r1.top+10)+"px) scale(.5)"; f.style.opacity=".2"; }); });
+    setTimeout(function(){ f.remove(); }, 850);
+  }
+  document.addEventListener("click", function(e){
+    var h=e.target.closest(".heart"); if(h){ e.preventDefault(); e.stopPropagation(); h.classList.toggle("on"); return; }
+    var q=e.target.closest(".quick span"); if(q){ e.preventDefault(); e.stopPropagation(); addToCart(q); return; }
+    var a=e.target.closest(".add-cart"); if(a){ addToCart(a); }
+  }, true);
+  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:.12});
+    var vh=window.innerHeight;
+    document.querySelectorAll(".ttl, .rail-wrap, .look, .perks > div, .rev, .news form").forEach(function(el){
+      if(el.getBoundingClientRect().top > vh){ el.classList.add("rv"); io.observe(el); }
+    });
+    document.body.classList.add("reveal-on");
+  }
   var pages = ["home","colecao","produto"];
   function show(pg){
     if(pages.indexOf(pg)<0) pg="home";
