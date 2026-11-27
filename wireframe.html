@@ -329,6 +329,16 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .bag-foot{padding:16px 20px 20px; border-top:1px solid var(--sand); display:grid; gap:8px}
 .bag-foot .row{display:flex; justify-content:space-between; font-size:15px}
 .linkb{background:none; border:0; text-decoration:underline; font-size:12px; color:var(--muted)}
+/* ===== Fotos reais ===== */
+.ph > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block}
+.ph.has-img{background:var(--sand)}
+.ph > img.alt{opacity:0; transition:opacity .45s ease}
+.card:hover .ph > img.alt{opacity:1}
+.ph > .badge,.ph > .heart,.ph > .quick{z-index:2}
+.thumbs .ph{cursor:pointer}
+.mini .ph{position:relative; overflow:hidden}
+.look .ph{overflow:hidden}
+.hot{z-index:2}
 /* ===== Animações ===== */
 .bkn{width:1em; height:1em; vertical-align:-.15em}
 .btn .bkn{filter:brightness(0) invert(1)}
@@ -504,11 +514,12 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       <span class="tag">06 · Escolha por estilo</span>
       <h2 class="ttl">Escolha por estilo</h2>
       <div class="rail-wrap"><div class="rail four styles-rail">
-        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Biquínis</b></a>
-        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Marquinha</b></a>
-        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Tomara que caia</b></a>
-        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Best Sellers</b></a>
-        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Sale</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p02.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Biquínis</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p04.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Marquinha</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p09.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Argola dourada</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p07.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Saias e conjuntos</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p08.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Best Sellers</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · aguardando</i></div><b>Tomara que caia</b></a>
       </div><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
       <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
     </section>
@@ -527,19 +538,19 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <section class="wrap sec">
       <span class="tag">08 · Compre o look</span>
       <div class="look">
-        <div class="ph" style="position:relative"><i>FOTO · look completo na praia</i>
-          <span class="hot" style="top:34%;left:46%"></span><span class="hot" style="top:62%;left:40%"></span><span class="hot" style="top:78%;left:58%"></span>
+        <div class="ph has-img"><img src="img/p07.webp" alt="" loading="lazy" style="object-position:50% 30%">
+          <span class="hot" style="top:40%;left:47%"></span><span class="hot" style="top:47%;left:66%"></span><span class="hot" style="top:66%;left:44%"></span>
         </div>
         <div>
           <p class="eyebrow">Shop the look</p>
-          <h3 class="h2">Do bronze ao pôr do sol</h3>
-          <div class="mini"><div class="ph"><i>top</i></div><div><b style="font-weight:500">Top Minimal Black</b><div class="inst">R$ 79,90</div></div><a class="caps" href="#produto" data-go="produto">Ver</a></div>
-          <div class="mini"><div class="ph"><i>calc.</i></div><div><b style="font-weight:500">Calcinha Minimal Black</b><div class="inst">R$ 69,90</div></div><a class="caps" href="#produto" data-go="produto">Ver</a></div>
-          <div class="mini"><div class="ph"><i>saída</i></div><div><b style="font-weight:500">Saída Linho Off White</b><div class="inst">R$ 159,90</div></div><a class="caps" href="#produto" data-go="produto">Ver</a></div>
-          <a class="btn block" href="#produto" data-go="produto" style="margin-top:22px">Adicionar o look</a>
+          <h3 class="h2">Da praia ao pôr do sol</h3>
+          <div class="mini"><div class="ph has-img"><img src="img/p07.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div><b style="font-weight:500">Top Argola Rosa</b><div class="inst">R$ 89,90</div></div><a class="caps" href="#produto" data-go="produto" data-p="argola-rosa">Ver</a></div>
+          <div class="mini"><div class="ph has-img"><img src="img/p05.webp" alt="" loading="lazy" style="object-position:50% 45%"></div><div><b style="font-weight:500">Calcinha Argola Rosa</b><div class="inst">R$ 59,90</div></div><a class="caps" href="#produto" data-go="produto" data-p="argola-rosa">Ver</a></div>
+          <div class="mini"><div class="ph has-img"><img src="img/p06.webp" alt="" loading="lazy" style="object-position:50% 60%"></div><div><b style="font-weight:500">Saia Rosa</b><div class="inst">R$ 69,90</div></div><a class="caps" href="#produto" data-go="produto" data-p="argola-rosa">Ver</a></div>
+          <a class="btn block" href="#produto" data-go="produto" data-p="argola-rosa" style="margin-top:22px">Ver o conjunto</a>
         </div>
       </div>
-      <div class="note"><b>Compre o look</b>Pontos clicáveis sobre a foto. Ideia muito usada em sites gringos: aumenta o ticket médio. Precisa da cliente confirmar se vende saída de praia.</div>
+      <div class="note"><b>Compre o look</b>Pontos clicáveis sobre a foto. Ideia muito usada em sites gringos: aumenta o ticket médio. Look com a saia rosa. Preços de top, calcinha e saia são exemplo.</div>
     </section>
 
     <section class="perks sec">
@@ -555,9 +566,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       <span class="tag">10 · Instagram</span>
       <h2 class="ttl">#wmibeachwear</h2>
       <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail six">
-        <div class="ph"><i>post</i></div><div class="ph"><i>post</i></div><div class="ph"><i>reels</i></div>
-        <div class="ph"><i>post</i></div><div class="ph"><i>cliente</i></div><div class="ph"><i>post</i></div>
-        <div class="ph"><i>reels</i></div><div class="ph"><i>cliente</i></div>
+<div class="ph has-img"><img src="img/p05.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p10.webp" alt="" loading="lazy" style="object-position:50% 25%"></div><div class="ph has-img"><img src="img/p13.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p06.webp" alt="" loading="lazy" style="object-position:50% 40%"></div><div class="ph has-img"><img src="img/p11.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p01.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div class="ph has-img"><img src="img/p14.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p03.webp" alt="" loading="lazy" style="object-position:50% 30%"></div>
       </div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
       <div class="note"><b>Prova social</b>Reels e fotos de clientes no formato stories, arrastando para o lado. Cada foto pode levar para o produto marcado.</div>
     </section>
@@ -575,7 +584,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
     <section class="news sec">
       <span class="tag">12 · Clube WMI</span>
-      <div class="ph"><i>FOTO · detalhe tecido / praia</i></div>
+      <div class="ph has-img"><img src="img/p10.webp" alt="" loading="lazy" style="object-position:50% 20%"></div>
       <form id="news-form">
         <p class="eyebrow">Clube WMI</p>
         <h3 class="h2" style="margin:0">Ganhe 10% na primeira compra</h3>
@@ -609,38 +618,32 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <section class="wrap sec" style="padding-top:28px">
       <span class="tag">B · Grade de produtos</span>
       <div class="grid" id="plp-grid"></div>
-      <div style="text-align:center;margin-top:36px"><p class="inst">Mostrando 9 de 32 produtos</p><button class="btn ghost" style="color:var(--blue-d)">Carregar mais</button></div>
+      <div style="text-align:center;margin-top:36px"><p class="inst">Mostrando 7 produtos</p><button class="btn ghost" style="color:var(--blue-d)">Carregar mais</button></div>
       <div class="note"><b>Coleção</b>Barra de filtros fica fixa ao rolar. Um card editorial no meio da grade quebra a repetição. 4 colunas no desktop, 2 no celular.</div>
     </section>
   </main>
 
   <!-- ===================== PRODUTO ===================== -->
   <main data-page="produto" hidden>
-    <div class="crumb">Início / Biquínis / Minimal Black</div>
+    <div class="crumb" id="pdp-crumb">Início / Biquínis / Minimal Black</div>
     <section class="pdp sec">
       <span class="tag">A · Galeria + compra</span>
       <div class="gal">
-        <div class="thumbs"><div class="ph on"><i>1</i></div><div class="ph"><i>2</i></div><div class="ph"><i>3</i></div><div class="ph"><i>vídeo</i></div></div>
-        <div class="ph main"><i>FOTO GRANDE · frente, costas, detalhe, vídeo</i></div>
+        <div class="thumbs" id="pdp-thumbs"></div>
+        <div class="ph main has-img" id="pdp-main"></div>
       </div>
       <div class="info">
-        <span class="badge" style="position:static;display:inline-block;background:var(--cream)">Best seller</span>
-        <h2>Biquíni Minimal Black</h2>
+        <span class="badge" id="pdp-badge" style="position:static;display:inline-block;background:var(--cream)">Best seller</span>
+        <h2 id="pdp-name">Biquíni Minimal Black</h2>
         <div class="rate"><span class="stars">★★★★★</span> 48 avaliações</div>
-        <div class="pp">R$ 139,90</div>
-        <div class="inst">ou 6x de R$ 23,32 sem juros</div>
-        <div class="pix">R$ 132,90 no Pix (5% off)</div>
+        <div class="pp" id="pdp-price">R$ 139,90</div>
+        <div class="inst" id="pdp-inst">ou 6x de R$ 23,32 sem juros</div>
+        <div class="pix" id="pdp-pix">R$ 132,90 no Pix (5% off)</div>
 
         <div class="opt">
-          <div class="opt-h"><span>Cor: Black</span></div>
-          <div class="colors" role="group" aria-label="Cor">
-            <button id="c1" aria-pressed="true" style="background:#1d1a19" aria-label="Black"></button>
-            <button id="c2" aria-pressed="false" style="background:#5ec4e0" aria-label="Ocean Blue"></button>
-            <button id="c3" aria-pressed="false" style="background:#7a1626" aria-label="Wine"></button>
-            <button id="c4" aria-pressed="false" style="background:#efcf47" aria-label="Lemon"></button>
-            <button id="c5" aria-pressed="false" style="background:#9c8676" aria-label="Nude"></button>
-          </div>
-        </div>
+          <div class="opt-h"><span id="pdp-cor">Cor: Black</span></div>
+          <div class="colors" role="group" aria-label="Cor" id="pdp-colors"></div>
+                </div>
 
         <div class="split">
           <div class="opt">
@@ -664,7 +667,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <div class="help"><span>Calcule o frete</span><span>Dúvida no tamanho? Fale no WhatsApp</span></div>
 
         <div style="margin-top:24px">
-          <details open><summary>Descrição</summary><p>Cortininha com amarração lateral e bojo removível. Calcinha asa delta com regulagem.</p></details>
+          <details open><summary>Descrição</summary><p id="pdp-desc"></p></details>
           <details><summary>Tecido e composição</summary><p>Preencher com a cliente: composição, forro, proteção UV.</p></details>
           <details><summary>Como cuidar</summary><p>Lavar à mão em água fria, secar à sombra.</p></details>
           <details><summary>Trocas e envio</summary><p>Preencher com a política da loja.</p></details>
@@ -678,7 +681,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail four" id="pdp-grid"></div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
       <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
     </section>
-    <div class="sticky-atc"><div><b style="font-weight:500">Minimal Black</b><div class="inst">R$ 139,90</div></div><button class="btn add-cart">Adicionar</button></div>
+    <div class="sticky-atc"><div><b style="font-weight:500" id="st-name">Minimal Black</b><div class="inst" id="st-price">R$ 139,90</div></div><button class="btn add-cart">Adicionar</button></div>
   </main>
 
   <!-- 13 FOOTER -->
@@ -697,12 +700,12 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 <aside class="drawer left" id="menu" aria-label="Menu" hidden>
   <div class="dh"><span class="caps">Menu</span><button class="icob x" data-close aria-label="Fechar">✕</button></div>
   <nav class="mlist">
-    <a href="#colecao" data-go="colecao"><span class="ph"><i>foto</i></span>New In</a>
-    <a href="#colecao" data-go="colecao"><span class="ph"><i>foto</i></span>Biquínis</a>
-    <a href="#colecao" data-go="colecao"><span class="ph"><i>foto</i></span>Marquinha</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p09.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>New In</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p02.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Biquínis</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p04.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Marquinha</a>
     <a href="#colecao" data-go="colecao"><span class="ph"><i>foto</i></span>Tomara que caia</a>
-    <a href="#colecao" data-go="colecao"><span class="ph"><i>foto</i></span>Best Sellers</a>
-    <a href="#colecao" data-go="colecao" class="sale"><span class="ph"><i>foto</i></span>Sale</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p08.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Best Sellers</a>
+    <a href="#colecao" data-go="colecao" class="sale"><span class="ph has-img"><img src="img/p15.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Sale</a>
   </nav>
   <div class="mfoot"><a href="#home">Minha conta</a><a href="#home">Favoritos</a><a href="#home">Guia de medidas</a><a href="#home">Fale no WhatsApp</a></div>
 </aside>
@@ -723,31 +726,55 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 <script>
 (function(){
   var P = [
-    {n:"Biquíni Minimal Black", c:"#1d1a19", b:"Best seller"},
-    {n:"Biquíni Ocean Blue", c:"#5ec4e0", b:"New"},
-    {n:"Biquíni Wine", c:"#7a1626", b:""},
-    {n:"Biquíni Lemon", c:"#efcf47", b:"New"},
-    {n:"Biquíni Nude", c:"#9c8676", b:""},
-    {n:"Tomara que caia Wine", c:"#7a1626", b:""},
-    {n:"Marquinha Ocean Blue", c:"#5ec4e0", b:"Best seller"},
-    {n:"Cortininha Black", c:"#1d1a19", b:""},
-    {n:"Marquinha Lemon", c:"#efcf47", b:"Últimas peças"}
+    {id:"black", n:"Biquíni Minimal Black", c:"#1d1a19", cor:"Black", f:"tri", img:["p08","p01"], b:"Best seller", d:"Cortininha com bojo removível e calcinha fio com regulagem lateral. Marca o bronze sem apertar."},
+    {id:"argola-offwhite", n:"Biquíni Argola Off White", c:"#efe6d8", cor:"Off White", f:"arg", img:["p09","p14","p10","p11"], b:"New", d:"Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável."},
+    {id:"nude", n:"Biquíni Minimal Nude", c:"#c9ad97", cor:"Nude", f:"tri", img:["p02","p03"], b:"New", d:"Cortininha franzida com calcinha fio e argolinhas laterais. Tom nude que some na pele bronzeada."},
+    {id:"argola-azul", n:"Biquíni Argola Azul", c:"#8fb8e0", cor:"Azul", f:"arg", img:["p12","p13"], b:"", d:"Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável."},
+    {id:"vermelho", n:"Biquíni Minimal Vermelho", c:"#d8262e", cor:"Vermelho", f:"tri", img:["p04"], b:"Best seller", d:"Cortininha franzida com calcinha fio regulável. Perfeito para a marquinha."},
+    {id:"argola-rosa", n:"Conjunto Argola Rosa com Saia", c:"#f07fb8", cor:"Rosa", f:"arg", img:["p07","p05","p06"], b:"Conjunto", pr:219.9, d:"Top meia-taça com argola dourada, calcinha com tira lateral e minissaia de tecido brilhante. Vai da praia ao bar."},
+    {id:"neon", n:"Biquíni Pink Neon", c:"#ec4f8c", cor:"Pink com laranja", f:"tri", img:["p15"], b:"Últimas peças", d:"Cortininha pink com vivo laranja e calcinha fio com argolinhas. O mais colorido da coleção."}
   ];
-  var sw = ["#1d1a19","#5ec4e0","#7a1626","#efcf47","#9c8676"];
+  P.forEach(function(p){ p.pr=p.pr||139.9; });
+  function byId(id){ return P.filter(function(p){return p.id===id})[0]||P[0]; }
+  function money(v){ return "R$ "+v.toFixed(2).replace(".",","); }
+  function im(n,cls){ return '<img src="img/'+n+'.webp" alt="" loading="lazy"'+(cls?' class="'+cls+'"':'')+'>'; }
   function card(p){
-    var s = sw.filter(function(x){return x!==p.c}).slice(0,3);
-    return '<article class="card"><a href="#produto" data-go="produto" style="text-decoration:none;display:block">'+
-      '<div class="ph"><i>FOTO · '+p.n.split(" ").slice(1).join(" ")+'</i>'+
+    var sib=P.filter(function(x){return x.f===p.f});
+    return '<article class="card"><a href="#produto" data-go="produto" data-p="'+p.id+'" style="text-decoration:none;display:block">'+
+      '<div class="ph has-img">'+im(p.img[0])+(p.img[1]?im(p.img[1],"alt"):"")+
       (p.b?'<span class="badge">'+p.b+'</span>':'')+
       '<span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>'+
       '<div class="quick">Adicionar rápido<div><span>P</span><span>M</span><span>G</span><span>GG</span></div></div></div>'+
-      '<h3>'+p.n+'</h3><div class="price">R$ 139,90</div><div class="inst">6x de R$ 23,32 sem juros</div>'+
-      '<div class="sw"><i style="background:'+p.c+'"></i>'+s.map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</div><span class="more">Ver mais</span></a></article>';
+      '<h3>'+p.n+'</h3><div class="price">'+money(p.pr)+'</div><div class="inst">6x de '+money(p.pr/6)+' sem juros</div>'+
+      '<div class="sw">'+sib.map(function(x){return '<i style="background:'+x.c+'"></i>'}).join("")+'</div><span class="more">Ver mais</span></a></article>';
   }
   document.getElementById("home-grid").innerHTML = P.map(card).join("");
-  var plp = P.map(card); plp.splice(5,0,'<div class="edit-tile"><div class="ph"><i>FOTO · editorial da coleção</i></div><div class="cap"><p class="eyebrow">Marquinha perfeita</p><b style="font-family:var(--display);font-size:24px;font-weight:500">Feito para o bronze</b></div></div>');
+  var plp = P.map(card); plp.splice(3,0,'<div class="edit-tile" style="grid-column:auto"><div class="ph has-img">'+im("p11")+'</div><div class="cap"><p class="eyebrow">Linha Argola</p><b style="font-family:var(--display);font-size:22px;font-weight:500">Detalhe dourado</b></div></div>');
   document.getElementById("plp-grid").innerHTML = plp.join("");
-  document.getElementById("pdp-grid").innerHTML = P.slice(2,9).map(card).join("");
+  var cur=P[0];
+  function renderPDP(id){
+    var p=cur=byId(id);
+    document.getElementById("pdp-crumb").textContent="Início / "+(p.f==="arg"?"Argola":"Biquínis")+" / "+p.n;
+    document.getElementById("pdp-thumbs").innerHTML=p.img.map(function(n,i){ return '<div class="ph has-img'+(i?'':' on')+'" data-img="'+n+'">'+im(n)+'</div>'; }).join("");
+    document.getElementById("pdp-main").innerHTML=im(p.img[0]);
+    var bd=document.getElementById("pdp-badge"); bd.textContent=p.b; bd.hidden=!p.b;
+    document.getElementById("pdp-name").textContent=p.n;
+    document.getElementById("pdp-price").textContent=money(p.pr);
+    document.getElementById("pdp-inst").textContent="ou 6x de "+money(p.pr/6)+" sem juros";
+    document.getElementById("pdp-pix").textContent=money(Math.floor(p.pr*95)/100)+" no Pix (5% off)";
+    document.getElementById("pdp-cor").textContent="Cor: "+p.cor;
+    document.getElementById("pdp-colors").innerHTML=P.filter(function(x){return x.f===p.f}).map(function(x){ return '<button data-color="'+x.id+'" aria-pressed="'+(x===p)+'" style="background:'+x.c+'" aria-label="'+x.cor+'"></button>'; }).join("");
+    document.getElementById("pdp-desc").textContent=p.d;
+    document.getElementById("st-name").textContent=p.n.replace(/^(Biquíni|Conjunto) /,"");
+    document.getElementById("st-price").textContent=money(p.pr);
+    document.getElementById("pdp-grid").innerHTML = P.filter(function(x){return x!==p}).map(card).join("");
+  }
+  renderPDP("black");
+  document.addEventListener("click", function(e){
+    var t=e.target.closest("#pdp-thumbs [data-img]"); if(t){ document.querySelectorAll("#pdp-thumbs .ph").forEach(function(x){x.classList.toggle("on",x===t)}); document.getElementById("pdp-main").innerHTML=im(t.dataset.img); return; }
+    var c=e.target.closest("[data-color]"); if(c){ renderPDP(c.dataset.color); return; }
+    var g=e.target.closest("[data-p]"); if(g){ renderPDP(g.dataset.p); }
+  }, true);
 
   document.querySelectorAll(".rail").forEach(function(r){
     var down=false, moved=false, x0=0, s0=0;
@@ -767,7 +794,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     var n=0, sub=0; items.forEach(function(it){ n+=it.q; sub+=it.q*it.p; });
     cart.querySelector("b").textContent=n; document.getElementById("bag-n").textContent=n;
     document.getElementById("bag-items").innerHTML=items.map(function(it,i){
-      return '<div class="it"><div class="ph"><i>foto</i></div><div><b style="font-weight:500">'+it.n+'</b><small>'+it.v+'</small><small>'+brl(it.p)+'</small>'+
+      return '<div class="it"><div class="ph'+(it.img?' has-img':'')+'">'+(it.img?'<img src="img/'+it.img+'.webp" alt="">':'<i>foto</i>')+'</div><div><b style="font-weight:500">'+it.n+'</b><small>'+it.v+'</small><small>'+brl(it.p)+'</small>'+
         '<div class="qty"><button data-q="-1" data-i="'+i+'" aria-label="Menos">−</button><span>'+it.q+'</span><button data-q="1" data-i="'+i+'" aria-label="Mais">+</button></div></div>'+
         '<button class="rm" data-rm="'+i+'">Remover</button></div>'; }).join("");
     document.getElementById("bag-empty").hidden=items.length>0;
@@ -788,7 +815,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   function closeD(){ ["menu","bag"].forEach(function(i){ document.getElementById(i).hidden=true; }); document.getElementById("scrim").hidden=true; }
   function addToCart(from, info){
     var ex=items.filter(function(it){ return it.n===info.n && it.v===info.v; })[0];
-    if(ex) ex.q++; else items.push({n:info.n, v:info.v, p:139.9, q:1});
+    if(ex) ex.q++; else items.push({n:info.n, v:info.v, p:info.p||139.9, img:info.img, q:1});
     renderBag();
     cart.classList.remove("bump"); void cart.offsetWidth; cart.classList.add("bump");
     var r1=from.getBoundingClientRect(), r2=cart.getBoundingClientRect(), f=document.createElement("span");
@@ -799,13 +826,12 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   }
   function pdpInfo(){
     var t=document.querySelector('[aria-label="Tamanho do top"] [aria-pressed="true"]'), c=document.querySelector('[aria-label="Tamanho da calcinha"] [aria-pressed="true"]');
-    var cor=document.querySelector('.colors [aria-pressed="true"]');
-    return {n:"Biquíni Minimal Black".replace("Black", cor?cor.getAttribute("aria-label"):"Black"), v:"Top "+(t?t.textContent:"-")+" · Calcinha "+(c?c.textContent:"-")};
+    return {n:cur.n, v:"Top "+(t?t.textContent:"-")+" · Calcinha "+(c?c.textContent:"-"), p:cur.pr, img:cur.img[0]};
   }
   renderBag();
   document.addEventListener("click", function(e){
     var h=e.target.closest(".heart"); if(h){ e.preventDefault(); e.stopPropagation(); h.classList.toggle("on"); return; }
-    var q=e.target.closest(".quick span"); if(q){ e.preventDefault(); e.stopPropagation(); addToCart(q,{n:q.closest(".card").querySelector("h3").textContent, v:"Tamanho "+q.textContent}); return; }
+    var q=e.target.closest(".quick span"); if(q){ e.preventDefault(); e.stopPropagation(); var pp=byId(q.closest("a").dataset.p); addToCart(q,{n:pp.n, v:"Tamanho "+q.textContent, p:pp.pr, img:pp.img[0]}); return; }
     var a=e.target.closest(".add-cart"); if(a){ addToCart(a, pdpInfo()); return; }
     if(e.target.closest("#open-menu")){ openD("menu"); return; }
     if(e.target.closest("#open-cart")){ openD("bag"); return; }
