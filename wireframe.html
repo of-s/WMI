@@ -424,6 +424,17 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   .mcol-sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
 }
 @container (max-width:700px){ body[data-page="produto"] .wa{bottom:86px} }
+/* card: acabamento elegante */
+.card h3{font-family:var(--display); font-weight:500; font-size:19px; letter-spacing:.01em; line-height:1.15; margin:16px 0 6px; color:var(--ink); text-wrap:balance; min-height:2.3em; display:flex; align-items:center; justify-content:center}
+.card .price{font-family:var(--sans); font-weight:400; font-size:15px; letter-spacing:.08em; color:var(--blue-d)}
+.card .inst{font-size:10.5px; letter-spacing:.06em; color:var(--muted); margin-top:2px}
+.card .sw{gap:7px; margin-top:12px; align-items:center}
+.card .sw i{width:11px; height:11px; border:0; box-shadow:0 0 0 1px rgba(255,255,255,.9), 0 0 0 2px rgba(42,32,27,.14)}
+.card .sw small{font-size:10px; letter-spacing:.04em; margin-left:2px}
+.card .more{margin-top:14px; background:transparent; color:var(--blue-d); border:1px solid rgba(46,110,151,.55); padding:8px 22px; font-size:10px; letter-spacing:.28em; transition:background .3s, color .3s}
+.card:hover .more,.card a:active .more{background:var(--blue-d); color:#fff}
+.card .badge{font-size:9px; letter-spacing:.22em; padding:4px 9px; background:rgba(251,248,245,.92)}
+@container (max-width:700px){ .card h3{font-size:17px} .card .price{font-size:14px} .card .more{padding:7px 16px} }
 /* lembrete de tamanho na página do produto */
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
