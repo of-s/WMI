@@ -225,14 +225,31 @@ body.no-notes .tag, body.no-notes .note{display:none}
 @container (max-width:700px){ .look{grid-template-columns:1fr; gap:24px} }
 
 /* ===== 09 Benefícios ===== */
-.perks{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; background:var(--cream); padding:36px 40px; text-align:center}
-.perks div{display:flex; flex-direction:column; align-items:center; gap:10px; font-size:11px; letter-spacing:.14em; text-transform:uppercase}
-.perks svg{width:34px; height:34px; stroke:var(--ink); fill:none; stroke-width:1.1}
-@container (max-width:700px){ .perks{grid-template-columns:repeat(2,minmax(0,1fr)); padding:28px 16px; gap:24px 10px} .perks div:last-child{grid-column:1/-1} }
+.perks{background:linear-gradient(180deg,var(--cream),#efe6dc); padding:64px 40px 60px; text-align:center; position:relative}
+.perks::before,.perks::after{content:""; position:absolute; left:50%; width:1px; height:28px; background:var(--blue); opacity:.5}
+.perks::before{top:0} .perks::after{bottom:0}
+.perks-eye{margin:0 0 34px; font-family:var(--script); font-size:34px; color:var(--blue-d); line-height:1}
+.perks-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); max-width:1180px; margin:0 auto}
+.perk{display:flex; flex-direction:column; align-items:center; gap:6px; padding:6px 18px; position:relative}
+.perk + .perk::before{content:""; position:absolute; left:0; top:18%; bottom:18%; width:1px; background:linear-gradient(transparent, rgba(46,110,151,.35), transparent)}
+.pi{width:62px; height:62px; border-radius:50%; border:1px solid rgba(46,110,151,.45); display:grid; place-items:center; margin-bottom:10px; background:rgba(255,255,255,.45); transition:transform .5s, background .5s}
+.pi svg{width:28px; height:28px; stroke:var(--blue-d); fill:none; stroke-width:1; stroke-linecap:round; stroke-linejoin:round}
+.perk:hover .pi{transform:translateY(-3px); background:#fff}
+.perk b{font-family:var(--display); font-weight:500; font-size:20px; line-height:1.15; letter-spacing:.01em}
+.perk small{font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted)}
+@container (max-width:700px){
+  .perks{padding:52px 20px 48px} .perks-eye{font-size:30px; margin-bottom:26px}
+  .perks-grid{grid-template-columns:1fr 1fr}
+  .perk{padding:22px 10px} .perk b{font-size:18px} .pi{width:54px; height:54px; margin-bottom:8px} .pi svg{width:24px; height:24px}
+  .perk + .perk::before{display:none}
+  .perk:nth-child(odd):not(:last-child)::after{content:""; position:absolute; right:0; top:22%; bottom:22%; width:1px; background:linear-gradient(transparent, rgba(46,110,151,.35), transparent)}
+  .perk:nth-child(n+3){border-top:1px solid rgba(46,110,151,.18)}
+  .perk:last-child{grid-column:1/-1}
+}
 
 /* ===== 10 Instagram ===== */
 .ugc{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
-.ugc .ph{aspect-ratio:9/16}
+.ugc .ph, .rail.six > .ph{aspect-ratio:9/16}
 @container (max-width:700px){ .ugc{grid-template-columns:repeat(3,minmax(0,1fr))} }
 
 /* ===== 11 Avaliações ===== */
@@ -588,11 +605,14 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     </section>
 
     <section class="perks sec">
-      <div><svg viewBox="0 0 34 34"><path d="M4 16a13 13 0 0 1 26 0zM17 3v28M17 31c0 1.5 3 1.5 3 0"/></svg>Biquínis exclusivos</div>
-      <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="6"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7 7l3 3M24 24l3 3M27 7l-3 3M10 24l-3 3"/></svg>Ideal para o bronze</div>
-      <div><svg viewBox="0 0 34 34"><path d="M5 13l5-7h14l5 7-12 15zM5 13h24"/></svg>Qualidade premium</div>
-      <div><svg viewBox="0 0 34 34"><path d="M3 9h17v14H3zM20 14h6l4 5v4H20z"/><circle cx="9" cy="25" r="2.5"/><circle cx="25" cy="25" r="2.5"/></svg>Envio para todo o Brasil</div>
-      <div><svg viewBox="0 0 34 34"><rect x="3" y="8" width="28" height="19" rx="2"/><path d="M3 14h28M8 21h6"/></svg>Até 6x sem juros</div>
+      <p class="perks-eye">A experiência WMI</p>
+      <div class="perks-grid">
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><path d="M5 17a12 12 0 0 1 24 0c-2-1.6-4-1.6-6 0-2-1.6-4-1.6-6 0-2-1.6-4-1.6-6 0-2-1.6-4-1.6-6 0z"/><path d="M17 5v-1.5M17 17v11a2.5 2.5 0 0 1-5 0"/></svg></span><b>Biquínis exclusivos</b><small>Modelagens próprias</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="5.5"/><path d="M17 5v3M17 26v3M5 17h3M26 17h3M8.5 8.5l2.1 2.1M23.4 23.4l2.1 2.1M25.5 8.5l-2.1 2.1M10.6 23.4l-2.1 2.1"/></svg></span><b>Ideal para o bronze</b><small>A marquinha perfeita</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><path d="M6 13l4.5-6h13L28 13 17 28z"/><path d="M6 13h22M13.5 7 12 13l5 15 5-15-1.5-6"/></svg></span><b>Qualidade premium</b><small>Tecidos selecionados</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><path d="M6 11.5 17 6l11 5.5v11L17 28 6 22.5z"/><path d="M6 11.5 17 17l11-5.5M17 17v11M11.5 8.8 22.5 14.3"/></svg></span><b>Envio para todo Brasil</b><small>Embalagem especial</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="16" rx="2"/><path d="M5 14h24M9 20.5h5"/></svg></span><b>Até 6x sem juros</b><small>Ou 5% off no Pix</small></div>
+      </div>
     </section>
 
     <section class="wrap sec">
@@ -897,7 +917,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:.12});
     var vh=window.innerHeight;
-    document.querySelectorAll(".ttl, .rail-wrap, .look, .perks > div, .rev, .news form").forEach(function(el){
+    document.querySelectorAll(".ttl, .rail-wrap, .look, .perk, .rev, .news form").forEach(function(el){
       if(el.getBoundingClientRect().top > vh){ el.classList.add("rv"); io.observe(el); }
     });
     document.body.classList.add("reveal-on");
