@@ -406,24 +406,14 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
 /* água do banner */
 .water{overflow:hidden}
-.water .in{position:relative; z-index:2; padding-block:110px 130px}
+.water .in{position:relative; z-index:2; padding-block:100px 190px}
+.water .in{text-shadow:0 1px 14px rgba(10,50,80,.35)}
 .water{background:#2f6f98}
 .sea{position:absolute; inset:0; width:100%; height:100%; display:block}
 .wave{position:absolute; left:0; width:200%; height:34px; z-index:1; pointer-events:none; animation:waveX 14s linear infinite}
 .wave.top{top:-1px; fill:var(--paper)}
-.shore{position:absolute; left:0; right:0; bottom:-1px; height:130px; z-index:1; overflow:hidden; pointer-events:none; -webkit-mask-image:linear-gradient(transparent, #000 38%); mask-image:linear-gradient(transparent, #000 38%)}
-.shore svg{position:absolute; left:0; bottom:0; width:200%; height:100%; animation:waveX 40s linear infinite}
-.shore .wet{fill:#e2d2bf}
-.shore .dry{fill:var(--cream)}
-.shore .shallow{fill:url(#shal)}
-.shore .trail{fill:none; stroke:rgba(255,255,255,.45); stroke-width:3; animation:trail 5.5s ease-in-out infinite}
-@keyframes trail{0%,100%{opacity:.2} 50%{opacity:.7}}
-.shore .foam{fill:none; stroke:#fff; stroke-width:7; stroke-linecap:round; opacity:.95}
-.shore .bubbles{fill:none; stroke:rgba(255,255,255,.8); stroke-width:3; stroke-dasharray:1 9; stroke-linecap:round}
-.shore .swash{animation:swash 5.5s ease-in-out infinite}
-@keyframes swash{0%{transform:translateY(-16px)} 45%{transform:translateY(10px)} 60%{transform:translateY(10px)} 100%{transform:translateY(-16px)}}
 @keyframes waveX{to{transform:translateX(-50%)}}
-@container (max-width:700px){ .wave{height:22px} .water .in{padding-block:80px 100px} .shore{height:95px} .shore svg{width:400%} }
+@container (max-width:700px){ .wave{height:22px} .water .in{padding-block:70px 150px} }
 
 /* revelar ao rolar (só quando o JS liga) */
 .reveal-on .rv{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -527,12 +517,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
     <section class="water sec">
       <canvas class="sea" aria-hidden="true"></canvas>
-      <div class="shore" aria-hidden="true"><svg viewBox="0 0 2400 90" preserveAspectRatio="none">
-        <defs><linearGradient id="shal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="56"><stop offset="0" stop-color="#8cd4e8" stop-opacity="0"/><stop offset=".55" stop-color="#8cd4e8" stop-opacity=".3"/><stop offset="1" stop-color="#a9e2ef" stop-opacity=".7"/></linearGradient><filter id="foamf" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs>
-        <path class="wet" d="M0 90 L0 45.4 20 44.5 40 42.5 60 40.7 80 40.4 100 41.5 120 42.3 140 42.1 160 41.2 180 40.7 200 41.0 220 40.9 240 39.3 260 36.6 280 34.3 300 33.7 320 34.6 340 35.5 360 35.9 380 36.2 400 37.5 420 39.8 440 41.6 460 41.9 480 40.7 500 39.7 520 39.9 540 41.1 560 41.9 580 42.0 600 42.0 620 43.2 640 45.1 660 46.5 680 46.1 700 44.0 720 41.9 740 40.7 760 40.1 780 38.9 800 37.1 820 35.7 840 35.9 860 37.4 880 38.9 900 38.9 920 37.7 940 36.8 960 36.9 980 37.3 1000 37.0 1020 36.0 1040 35.6 1060 36.9 1080 39.6 1100 42.2 1120 43.5 1140 43.7 1160 44.0 1180 44.9 1200 45.4 1220 44.5 1240 42.5 1260 40.7 1280 40.4 1300 41.5 1320 42.3 1340 42.1 1360 41.2 1380 40.7 1400 41.0 1420 40.9 1440 39.3 1460 36.6 1480 34.3 1500 33.7 1520 34.6 1540 35.5 1560 35.9 1580 36.2 1600 37.5 1620 39.8 1640 41.6 1660 41.9 1680 40.7 1700 39.7 1720 39.9 1740 41.1 1760 41.9 1780 42.0 1800 42.0 1820 43.2 1840 45.1 1860 46.5 1880 46.1 1900 44.0 1920 41.9 1940 40.7 1960 40.1 1980 38.9 2000 37.1 2020 35.7 2040 35.9 2060 37.4 2080 38.9 2100 38.9 2120 37.7 2140 36.8 2160 36.9 2180 37.3 2200 37.0 2220 36.0 2240 35.6 2260 36.9 2280 39.6 2300 42.2 2320 43.5 2340 43.7 2360 44.0 2380 44.9 2400 45.4 L2400 90Z"/>
-        <g class="swash"><path class="trail" filter="url(#foamf)" d="M0 37.3 20 36.7 40 35.9 60 35.9 80 36.2 100 35.7 120 34.0 140 31.8 160 30.5 180 30.8 200 31.9 220 32.7 240 33.0 260 33.7 280 35.3 300 37.4 320 38.5 340 38.1 360 37.0 380 36.4 400 37.0 420 37.8 440 38.1 460 37.9 480 38.1 500 39.3 520 40.7 540 41.2 560 40.0 580 37.9 600 36.3 620 35.6 640 34.9 660 33.6 680 32.1 700 31.5 720 32.4 740 34.0 760 35.0 780 34.6 800 33.8 820 33.5 840 34.0 860 34.3 880 33.8 900 33.0 920 33.3 940 35.1 960 37.5 980 39.3 1000 39.8 1020 39.8 1040 40.1 1060 40.7 1080 40.5 1100 39.1 1120 37.1 1140 35.9 1160 36.1 1180 36.9 1200 37.3 1220 36.7 1240 35.9 1260 35.9 1280 36.2 1300 35.7 1320 34.0 1340 31.8 1360 30.5 1380 30.8 1400 31.9 1420 32.7 1440 33.0 1460 33.7 1480 35.3 1500 37.4 1520 38.5 1540 38.1 1560 37.0 1580 36.4 1600 37.0 1620 37.8 1640 38.1 1660 37.9 1680 38.1 1700 39.3 1720 40.7 1740 41.2 1760 40.0 1780 37.9 1800 36.3 1820 35.6 1840 34.9 1860 33.6 1880 32.1 1900 31.5 1920 32.4 1940 34.0 1960 35.0 1980 34.6 2000 33.8 2020 33.5 2040 34.0 2060 34.3 2080 33.8 2100 33.0 2120 33.3 2140 35.1 2160 37.5 2180 39.3 2200 39.8 2220 39.8 2240 40.1 2260 40.7 2280 40.5 2300 39.1 2320 37.1 2340 35.9 2360 36.1 2380 36.9 2400 37.3"/><path class="shallow" d="M0 0 L0 51.8 20 54.1 40 54.1 60 52.7 80 51.5 100 51.3 120 51.5 140 50.9 160 49.5 180 48.6 200 49.3 220 51.1 240 52.0 260 51.0 280 48.7 300 46.7 320 45.8 340 45.1 360 43.4 380 41.3 400 40.2 420 41.3 440 43.9 460 46.1 480 46.9 500 46.8 520 47.3 540 48.6 560 49.5 580 49.0 600 47.6 620 47.0 640 48.3 660 50.8 680 52.8 700 53.4 720 53.2 740 53.5 760 54.2 780 54.1 800 52.0 820 48.7 840 46.0 860 45.2 880 45.7 900 45.8 920 45.2 940 44.5 960 45.0 980 46.4 1000 47.1 1020 46.0 1040 43.7 1060 42.2 1080 42.5 1100 43.9 1120 45.0 1140 45.4 1160 46.3 1180 48.7 1200 51.8 1220 54.1 1240 54.1 1260 52.7 1280 51.5 1300 51.3 1320 51.5 1340 50.9 1360 49.5 1380 48.6 1400 49.3 1420 51.1 1440 52.0 1460 51.0 1480 48.7 1500 46.7 1520 45.8 1540 45.1 1560 43.4 1580 41.3 1600 40.2 1620 41.3 1640 43.9 1660 46.1 1680 46.9 1700 46.8 1720 47.3 1740 48.6 1760 49.5 1780 49.0 1800 47.6 1820 47.0 1840 48.3 1860 50.8 1880 52.8 1900 53.4 1920 53.2 1940 53.5 1960 54.2 1980 54.1 2000 52.0 2020 48.7 2040 46.0 2060 45.2 2080 45.7 2100 45.8 2120 45.2 2140 44.5 2160 45.0 2180 46.4 2200 47.1 2220 46.0 2240 43.7 2260 42.2 2280 42.5 2300 43.9 2320 45.0 2340 45.4 2360 46.3 2380 48.7 2400 51.8 L2400 0Z"/><path class="foam" filter="url(#foamf)" d="M0 51.8 20 54.1 40 54.1 60 52.7 80 51.5 100 51.3 120 51.5 140 50.9 160 49.5 180 48.6 200 49.3 220 51.1 240 52.0 260 51.0 280 48.7 300 46.7 320 45.8 340 45.1 360 43.4 380 41.3 400 40.2 420 41.3 440 43.9 460 46.1 480 46.9 500 46.8 520 47.3 540 48.6 560 49.5 580 49.0 600 47.6 620 47.0 640 48.3 660 50.8 680 52.8 700 53.4 720 53.2 740 53.5 760 54.2 780 54.1 800 52.0 820 48.7 840 46.0 860 45.2 880 45.7 900 45.8 920 45.2 940 44.5 960 45.0 980 46.4 1000 47.1 1020 46.0 1040 43.7 1060 42.2 1080 42.5 1100 43.9 1120 45.0 1140 45.4 1160 46.3 1180 48.7 1200 51.8 1220 54.1 1240 54.1 1260 52.7 1280 51.5 1300 51.3 1320 51.5 1340 50.9 1360 49.5 1380 48.6 1400 49.3 1420 51.1 1440 52.0 1460 51.0 1480 48.7 1500 46.7 1520 45.8 1540 45.1 1560 43.4 1580 41.3 1600 40.2 1620 41.3 1640 43.9 1660 46.1 1680 46.9 1700 46.8 1720 47.3 1740 48.6 1760 49.5 1780 49.0 1800 47.6 1820 47.0 1840 48.3 1860 50.8 1880 52.8 1900 53.4 1920 53.2 1940 53.5 1960 54.2 1980 54.1 2000 52.0 2020 48.7 2040 46.0 2060 45.2 2080 45.7 2100 45.8 2120 45.2 2140 44.5 2160 45.0 2180 46.4 2200 47.1 2220 46.0 2240 43.7 2260 42.2 2280 42.5 2300 43.9 2320 45.0 2340 45.4 2360 46.3 2380 48.7 2400 51.8"/><path class="bubbles" filter="url(#foamf)" d="M0 45.8 20 48.1 40 48.1 60 46.7 80 45.5 100 45.3 120 45.5 140 44.9 160 43.5 180 42.6 200 43.3 220 45.1 240 46.0 260 45.0 280 42.7 300 40.7 320 39.8 340 39.1 360 37.4 380 35.3 400 34.2 420 35.3 440 37.9 460 40.1 480 40.9 500 40.8 520 41.3 540 42.6 560 43.5 580 43.0 600 41.6 620 41.0 640 42.3 660 44.8 680 46.8 700 47.4 720 47.2 740 47.5 760 48.2 780 48.1 800 46.0 820 42.7 840 40.0 860 39.2 880 39.7 900 39.8 920 39.2 940 38.5 960 39.0 980 40.4 1000 41.1 1020 40.0 1040 37.7 1060 36.2 1080 36.5 1100 37.9 1120 39.0 1140 39.4 1160 40.3 1180 42.7 1200 45.8 1220 48.1 1240 48.1 1260 46.7 1280 45.5 1300 45.3 1320 45.5 1340 44.9 1360 43.5 1380 42.6 1400 43.3 1420 45.1 1440 46.0 1460 45.0 1480 42.7 1500 40.7 1520 39.8 1540 39.1 1560 37.4 1580 35.3 1600 34.2 1620 35.3 1640 37.9 1660 40.1 1680 40.9 1700 40.8 1720 41.3 1740 42.6 1760 43.5 1780 43.0 1800 41.6 1820 41.0 1840 42.3 1860 44.8 1880 46.8 1900 47.4 1920 47.2 1940 47.5 1960 48.2 1980 48.1 2000 46.0 2020 42.7 2040 40.0 2060 39.2 2080 39.7 2100 39.8 2120 39.2 2140 38.5 2160 39.0 2180 40.4 2200 41.1 2220 40.0 2240 37.7 2260 36.2 2280 36.5 2300 37.9 2320 39.0 2340 39.4 2360 40.3 2380 42.7 2400 45.8"/></g>
-        <path class="dry" d="M0 90 L0 73.5 20 72.8 40 72.0 60 72.0 80 72.8 100 73.6 120 73.3 140 71.9 160 70.3 180 69.5 200 69.2 220 68.8 240 68.0 260 67.4 280 67.9 300 69.6 320 71.5 340 72.4 360 72.4 380 72.3 400 72.8 420 73.4 440 73.5 460 72.8 480 72.1 500 72.5 520 73.9 540 75.3 560 75.8 580 75.5 600 75.0 620 74.9 640 74.7 660 73.7 680 71.8 700 69.8 720 69.0 740 69.4 760 70.0 780 70.1 800 69.8 820 69.8 840 70.5 860 71.2 880 71.0 900 69.9 920 68.9 940 68.8 960 69.9 980 71.1 1000 71.8 1020 72.3 1040 73.3 1060 74.9 1080 76.3 1100 76.5 1120 75.5 1140 74.2 1160 73.5 1180 73.6 1200 73.5 1220 72.8 1240 72.0 1260 72.0 1280 72.8 1300 73.6 1320 73.3 1340 71.9 1360 70.3 1380 69.5 1400 69.2 1420 68.8 1440 68.0 1460 67.4 1480 67.9 1500 69.6 1520 71.5 1540 72.4 1560 72.4 1580 72.3 1600 72.8 1620 73.4 1640 73.5 1660 72.8 1680 72.1 1700 72.5 1720 73.9 1740 75.3 1760 75.8 1780 75.5 1800 75.0 1820 74.9 1840 74.7 1860 73.7 1880 71.8 1900 69.8 1920 69.0 1940 69.4 1960 70.0 1980 70.1 2000 69.8 2020 69.8 2040 70.5 2060 71.2 2080 71.0 2100 69.9 2120 68.9 2140 68.8 2160 69.9 2180 71.1 2200 71.8 2220 72.3 2240 73.3 2260 74.9 2280 76.3 2300 76.5 2320 75.5 2340 74.2 2360 73.5 2380 73.6 2400 73.5 L2400 90Z"/>
-      </svg></div>
       <svg class="wave top" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H2400V22C2300 42 2200 42 2100 22S1900 2 1800 22 1600 42 1500 22 1300 2 1200 22 1000 42 900 22 700 2 600 22 400 42 300 22 100 2 0 22Z"/></svg>
       <div class="in">
         <p class="big">BRAZILIAN</p>
@@ -877,26 +861,48 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   window.addEventListener("resize", function(){ ["menu","bag"].forEach(function(i){ var d=document.getElementById(i); if(!d.hidden) place(d); }); });
   var hd=document.querySelector(".header"); window.addEventListener("scroll", function(){ hd.classList.toggle("shrink", scrollY>80); }, {passive:true});
   (function(){
-    var cv=document.querySelector(".sea"); if(!cv||!cv.getContext) return;
-    var ctx=cv.getContext("2d"), W=160, H=90, off=document.createElement("canvas"); off.width=W; off.height=H;
-    var octx=off.getContext("2d"), img=octx.createImageData(W,H), d=img.data, TAU=6.2831853, run=true, t0=performance.now(), last=0;
-    var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function size(){ var r=cv.getBoundingClientRect(), k=Math.min(devicePixelRatio||1,1.5); cv.width=Math.max(1,r.width*k|0); cv.height=Math.max(1,r.height*k|0); }
-    function frame(now){
-      if(run && now-last>40){ last=now; var time=(now-t0)/1000*.45+23;
-        for(var y=0;y<H;y++){ for(var x=0;x<W;x++){
-          var px=(x/W*1.6*TAU)%TAU-250, py=(y/H*0.9*TAU)%TAU-250, ix=px, iy=py, c=1, inten=.005;
-          for(var n=0;n<4;n++){ var t=time*(1-3.5/(n+1)); var nx=px+Math.cos(t-ix)+Math.sin(t+iy), ny=py+Math.sin(t-iy)+Math.cos(t+ix); ix=nx; iy=ny;
-            c+=1/Math.hypot(px/(Math.sin(ix+t)/inten), py/(Math.cos(iy+t)/inten)); }
-          c/=4; c=1.17-Math.pow(c,1.4); var v=Math.pow(Math.abs(c),8); if(v>1)v=1;
-          var g=y/H, i=(y*W+x)*4;
-          d[i]=(84-40*g)+v*180; d[i+1]=(150-50*g)+v*150; d[i+2]=(196-60*g)+v*90; d[i+3]=255; } }
-        octx.putImageData(img,0,0); ctx.imageSmoothingEnabled=true; ctx.drawImage(off,0,0,cv.width,cv.height); }
-      if(!still) requestAnimationFrame(frame);
-    }
-    size(); addEventListener("resize",size);
+    var cv=document.querySelector(".sea"); if(!cv) return;
+    var gl=cv.getContext("webgl",{antialias:false,premultipliedAlpha:false}); if(!gl) return;
+    var vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    var fs=["precision mediump float;uniform vec2 R;uniform float T;",
+    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+    "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}",
+    "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}",
+    "float cau(vec2 uv,float t){vec2 p=mod(uv*6.2831,6.2831)-250.;vec2 i=p;float c=1.;for(int k=0;k<4;k++){float tt=t*(1.-(3.5/float(k+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}c/=4.;c=1.17-pow(c,1.4);return clamp(pow(abs(c),8.),0.,1.);}",
+    "void main(){vec2 uv=vec2(gl_FragCoord.x/R.x,1.-gl_FragCoord.y/R.y);float asp=R.x/R.y;vec2 q=vec2(uv.x*asp,uv.y);float t=T;",
+    "float ph=fract(t/7.);float sw=ph<.42?smoothstep(0.,.42,ph):1.-smoothstep(.42,1.,ph);",
+    "float wob=fbm(vec2(q.x*2.2,3.1))-.5;float base=.80+.05*wob;",
+    "float edge=base-.045+.075*sw+.012*(fbm(vec2(q.x*7.,t*.3))-.5);float reach=base+.035;",
+    "vec3 col;if(uv.y<edge){",
+    "float depth=clamp((edge-uv.y)/edge,0.,1.);",
+    "vec3 deep=vec3(.07,.30,.50),mid=vec3(.10,.50,.66),sh=vec3(.42,.80,.82);",
+    "col=mix(sh,mid,smoothstep(0.,.28,depth));col=mix(col,deep,smoothstep(.28,.95,depth));",
+    "float c=cau(vec2(q.x*.7,uv.y*.8),t*.45+23.);col+=c*(.18+.42*(1.-depth))*vec3(.8,.95,1.);",
+    "float wv=uv.y*7.-t*.42+fbm(vec2(q.x*1.3,uv.y*1.5))*1.4;float cr=pow(.5+.5*sin(wv*6.2831),22.);",
+    "float near=smoothstep(.5,1.,1.-depth);float ft=fbm(q*vec2(12.,36.)+vec2(0.,-t*.5));",
+    "col=mix(col,vec3(1.),cr*near*smoothstep(.3,.62,ft)*.95);",
+    "float d=edge-uv.y;float lace=fbm(q*vec2(26.,44.)+vec2(t*.06,-t*.4));float surf=smoothstep(.16,0.,d)*smoothstep(.42,.6,lace)+smoothstep(.05,0.,d)*.6;",
+    "col=mix(col,vec3(.97,.99,1.),clamp(surf,0.,1.)*(.7+.25*sw));col=mix(col,vec3(1.),smoothstep(.022,0.,d));",
+    "col=mix(col,vec3(.86,.80,.68),smoothstep(.05,0.,d)*.22);",
+    "}else{vec3 sand=vec3(.90,.83,.73);float wet=1.-smoothstep(edge,reach+.015,uv.y);",
+    "col=mix(sand,sand*.80,wet*.9);float bub=smoothstep(.72,.8,fbm(q*vec2(40.,60.)))*smoothstep(.03,0.,uv.y-edge)*(1.-sw);",
+    "col=mix(col,vec3(1.),bub*.7);col+=(h(gl_FragCoord.xy)-.5)*.05;",
+    "col=mix(col,vec3(.957,.933,.910),smoothstep(.93,1.,uv.y));}",
+    "gl_FragColor=vec4(col,1.);}"].join("\n");
+    function sh(type,src){ var o=gl.createShader(type); gl.shaderSource(o,src); gl.compileShader(o); return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null; }
+    var v=sh(gl.VERTEX_SHADER,vs), fr=sh(gl.FRAGMENT_SHADER,fs); if(!v||!fr) return;
+    var pr=gl.createProgram(); gl.attachShader(pr,v); gl.attachShader(pr,fr); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var uR=gl.getUniformLocation(pr,"R"), uT=gl.getUniformLocation(pr,"T");
+    var run=true, t0=performance.now(), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size(){ var r=cv.getBoundingClientRect(), k=Math.min(devicePixelRatio||1,1.25); cv.width=Math.max(1,r.width*k|0); cv.height=Math.max(1,r.height*k|0); gl.viewport(0,0,cv.width,cv.height); }
+    function draw(now){ gl.uniform2f(uR,cv.width,cv.height); gl.uniform1f(uT,still?3:(now-t0)/1000); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    function loop(now){ if(run) draw(now); if(!still) requestAnimationFrame(loop); }
+    size(); addEventListener("resize",function(){ size(); draw(performance.now()); });
     if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ run=es[0].isIntersecting; },{rootMargin:"100px"}).observe(cv); }
-    requestAnimationFrame(frame);
+    requestAnimationFrame(loop);
   })();
   var pages = ["home","colecao","produto"];
   function show(pg){
