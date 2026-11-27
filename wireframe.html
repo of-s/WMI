@@ -412,6 +412,58 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .rv-prod img{width:34px; height:46px; object-fit:cover; object-position:50% 25%}
 .rv-prod small{font-size:11.5px; letter-spacing:.04em}
 @container (max-width:700px){ .rv-rail > *{flex-basis:84%} .rv-card blockquote{font-size:19px} .rv-sum b{font-size:34px} }
+/* ===== Monte seu biquíni ===== */
+.kit{padding:64px 40px; text-align:center; background:linear-gradient(180deg,rgba(244,238,232,.85),rgba(251,248,245,.85))}
+.kit-sub{margin:0 auto 34px; color:var(--muted); max-width:46ch}
+.kit-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:40px; max-width:1100px; margin:0 auto; text-align:left; align-items:start}
+.kit-stage{position:sticky; top:150px; display:flex; flex-direction:column; align-items:center; gap:14px; background:radial-gradient(60% 60% at 50% 45%, #fff, rgba(255,255,255,0)); padding:10px}
+.mq{width:100%; max-width:330px; height:auto; overflow:visible}
+.mq-body{fill:url(#skin)} .mq-line{fill:none; stroke:rgba(120,80,60,.25); stroke-width:1.2; stroke-linecap:round}
+.pc .fl{fill:var(--pc,#222); transition:fill .45s ease; filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.pc .str{fill:none; stroke:var(--pc,#222); stroke-width:2; stroke-linecap:round; transition:stroke .45s}
+.pc:not([hidden]){animation:pcIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pcIn{from{opacity:0; transform:translateY(-6px)}}
+.pc-ghost path{fill:rgba(255,255,255,.35); stroke:var(--blue-d); stroke-width:1.3; stroke-dasharray:4 4; animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.tagz rect{fill:var(--blue-d)} .tagz text{fill:#fff; font:500 12px var(--sans); text-anchor:middle}
+.tagz g:not([hidden]){animation:pcIn .4s}
+.kit-sum{margin:0; text-align:center; font-size:13px; color:var(--muted); min-height:2.6em; max-width:34ch}
+.kit-step{border:0; border-top:1px solid rgba(46,110,151,.2); margin:0 0 8px; padding:18px 0 6px}
+.kit-step legend{display:flex; align-items:center; gap:10px; width:100%; font-family:var(--display); font-size:24px; padding:0 0 8px}
+.kit-step legend span{width:28px; height:28px; border-radius:50%; border:1px solid var(--blue-d); color:var(--blue-d); font:500 13px var(--sans); display:grid; place-items:center}
+.kit-price{margin-left:auto; font:400 14px var(--sans); color:var(--muted)}
+.kit-row{margin-bottom:16px; border-radius:6px; transition:background .3s}
+.kit-l{margin:0 0 8px; font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
+.kit-l i{font-style:normal; letter-spacing:.06em; text-transform:none; color:var(--ink)}
+.kit-ch{display:flex; flex-wrap:wrap; gap:8px}
+.kit-ch button{border:1px solid var(--line); background:rgba(255,255,255,.7); padding:9px 16px; font-size:12px; letter-spacing:.06em; transition:all .2s}
+.kit-ch.sz button{min-width:50px; padding-inline:0}
+.kit-ch button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.kit-sw{display:flex; flex-wrap:wrap; gap:10px}
+.kit-sw button{width:32px; height:32px; border-radius:50%; border:1px solid rgba(0,0,0,.15); padding:0; transition:transform .2s}
+.kit-sw button:hover{transform:scale(1.1)}
+.kit-sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
+.kit-same{margin-top:10px; background:none; border:0; padding:0; font-size:12px; color:var(--blue-d); text-decoration:underline}
+.kit-row.need{background:rgba(214,77,77,.07); box-shadow:0 0 0 1px rgba(214,77,77,.55); animation:shake .45s}
+.kit-row.need .kit-l{color:#b8443f}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.kit-foot{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid rgba(46,110,151,.2); padding-top:18px}
+.kit-foot div{display:flex; flex-direction:column}
+.kit-foot small{font-size:11px; color:var(--muted)} .kit-foot b{font-family:var(--display); font-weight:400; font-size:28px}
+.kit-warn{margin:12px 0 0; color:#b8443f; font-size:13px; display:flex; align-items:center; gap:8px}
+.kit-warn::before{content:"!"; width:18px; height:18px; border-radius:50%; background:#b8443f; color:#fff; display:grid; place-items:center; font-size:11px; font-weight:600}
+/* lembrete de tamanho na página do produto */
+.opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
+.size-warn{margin:10px 0 0; color:#b8443f; font-size:13px}
+@container (max-width:700px){
+  .kit{padding:48px 16px}
+  .kit-grid{grid-template-columns:1fr; gap:12px}
+  .kit-stage{position:sticky; top:62px; z-index:3; background:var(--paper); margin-inline:-16px; padding:8px 16px; flex-direction:row; justify-content:center; border-bottom:1px solid var(--sand)}
+  .mq{max-width:none; width:auto; height:180px}
+  .kit-sum{text-align:left; font-size:12px; max-width:22ch}
+  .kit-step legend{font-size:21px}
+  .kit-foot .btn{flex:1; justify-content:center}
+}
 /* ===== Fitness ===== */
 .fit{display:grid; grid-template-columns:1.15fr 1fr; background:#efe8df; align-items:stretch}
 .fit-hero{position:relative; overflow:hidden; min-height:640px}
@@ -648,6 +700,47 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       </div>
     </section>
 
+    <section class="kit sec" id="kit">
+      <p class="rv-eye">Exclusivo WMI</p>
+      <h2 class="rv-title">Monte seu <em>biquíni</em></h2>
+      <p class="kit-sub">Escolha o modelo, a cor e o tamanho de cada peça. Pode misturar cores.</p>
+      <div class="kit-grid">
+        <div class="kit-stage">
+          <svg class="mq" viewBox="0 0 220 360" role="img" aria-label="Prévia do seu biquíni">
+            <defs><linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#d9b195"/><stop offset=".5" stop-color="#ecd0b8"/><stop offset="1" stop-color="#d2a586"/></linearGradient></defs>
+            <path class="mq-body" d="M92 18C92 8 128 8 128 18L128 40C150 46 178 52 186 70C192 86 186 120 176 150C170 170 160 190 160 205C160 225 176 250 180 280C184 310 178 340 172 352L48 352C42 340 36 310 40 280C44 250 60 225 60 205C60 190 50 170 44 150C34 120 28 86 34 70C42 52 70 46 92 40Z"/>
+            <path class="mq-line" d="M110 196v6M98 300q12 8 24 0"/>
+            <g class="pc pc-top" data-m="tri" hidden><path d="M96 44 104 96M124 44 116 96" class="str"/><path d="M68 142Q110 154 152 142" class="str"/><path class="fl" d="M72 136 104 96 106 150Q88 152 72 136Z"/><path class="fl" d="M148 136 116 96 114 150Q132 152 148 136Z"/></g>
+            <g class="pc pc-top" data-m="bal" hidden><path d="M80 126 72 54M140 126 148 54" class="str"/><path class="fl" d="M66 126Q70 154 108 152L108 124Q86 116 66 126Z"/><path class="fl" d="M154 126Q150 154 112 152L112 124Q134 116 154 126Z"/><path class="fl" d="M106 128h8v22h-8z"/></g>
+            <g class="pc pc-top" data-m="tqc" hidden><path class="fl" d="M64 120Q110 110 156 120L154 152Q110 160 66 152Z"/><circle cx="110" cy="136" r="5" fill="none" stroke="#c9a24a" stroke-width="2.5"/></g>
+            <g class="pc pc-top pc-ghost" data-m="ghost"><path d="M72 136 104 96 106 150Q88 152 72 136ZM148 136 116 96 114 150Q132 152 148 136Z"/></g>
+            <g class="pc pc-bot" data-m="fio" hidden><path d="M66 252 72 264M154 252 148 264" class="str"/><path class="fl" d="M70 262Q110 272 150 262L117 318Q110 323 103 318Z"/></g>
+            <g class="pc pc-bot" data-m="amr" hidden><path class="fl" d="M68 266Q110 276 152 266L121 316Q110 323 99 316Z"/><path class="str" d="M66 268l-6 20M66 268l4 20M154 268l6 20M154 268l-4 20"/><circle class="fl" cx="66" cy="268" r="4"/><circle class="fl" cx="154" cy="268" r="4"/></g>
+            <g class="pc pc-bot pc-ghost" data-m="ghost"><path d="M70 262Q110 272 150 262L117 318Q110 323 103 318Z"/></g>
+            <g class="tagz"><g id="tag-top" hidden><rect x="168" y="112" width="38" height="22" rx="11"/><text x="187" y="127" id="tag-top-t"></text></g><g id="tag-bot" hidden><rect x="168" y="262" width="38" height="22" rx="11"/><text x="187" y="277" id="tag-bot-t"></text></g></g>
+          </svg>
+          <p class="kit-sum" id="kit-sum">Seu biquíni aparece aqui conforme você escolhe.</p>
+        </div>
+        <div class="kit-opts">
+          <fieldset class="kit-step" data-part="top"><legend><span>1</span> Top <b class="kit-price">R$ 79,90</b></legend>
+            <div class="kit-row" data-k="tm" data-label="o modelo do top"><p class="kit-l">Modelo</p><div class="kit-ch">
+              <button data-v="tri">Cortininha</button><button data-v="bal">Balconet</button><button data-v="tqc">Tomara que caia</button></div></div>
+            <div class="kit-row" data-k="tc" data-label="a cor do top"><p class="kit-l">Cor <i class="kit-cn"></i></p><div class="kit-sw"></div></div>
+            <div class="kit-row" data-k="ts" data-label="o tamanho do top"><p class="kit-l">Tamanho</p><div class="kit-ch sz"><button data-v="P">P</button><button data-v="M">M</button><button data-v="G">G</button><button data-v="GG">GG</button></div></div>
+          </fieldset>
+          <fieldset class="kit-step" data-part="bot"><legend><span>2</span> Calcinha <b class="kit-price">R$ 69,90</b></legend>
+            <div class="kit-row" data-k="bm" data-label="o modelo da calcinha"><p class="kit-l">Modelo</p><div class="kit-ch">
+              <button data-v="fio">Fio regulável</button><button data-v="amr">De amarrar</button></div></div>
+            <div class="kit-row" data-k="bc" data-label="a cor da calcinha"><p class="kit-l">Cor <i class="kit-cn"></i></p><div class="kit-sw"></div><button class="kit-same" type="button">Mesma cor do top</button></div>
+            <div class="kit-row" data-k="bs" data-label="o tamanho da calcinha"><p class="kit-l">Tamanho</p><div class="kit-ch sz"><button data-v="P">P</button><button data-v="M">M</button><button data-v="G">G</button><button data-v="GG">GG</button></div></div>
+          </fieldset>
+          <div class="kit-foot"><div><small>Total do seu biquíni</small><b id="kit-total">R$ 149,80</b><small>ou 6x sem juros</small></div>
+            <button class="btn" id="kit-add">Adicionar à sacola <span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button></div>
+          <p class="kit-warn" id="kit-warn" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap sec">
       <div class="look">
         <div class="ph has-img look-ph" id="look-ph"><img src="img/p07.webp" alt="Conjunto Argola Rosa com saia" loading="lazy" style="object-position:50% 30%">
@@ -761,13 +854,13 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
           <div class="opt">
             <div class="opt-h"><span>Top</span><a href="#produto">Guia de medidas</a></div>
             <div class="sizes" role="group" aria-label="Tamanho do top">
-              <button id="st-p" aria-pressed="false">P</button><button id="st-m" aria-pressed="true">M</button><button id="st-g" aria-pressed="false">G</button><button id="st-gg" aria-pressed="false" disabled>GG</button>
+              <button id="st-p" aria-pressed="false">P</button><button id="st-m" aria-pressed="false">M</button><button id="st-g" aria-pressed="false">G</button><button id="st-gg" aria-pressed="false" disabled>GG</button>
             </div>
           </div>
           <div class="opt">
             <div class="opt-h"><span id="lbl-bottom">Calcinha</span></div>
             <div class="sizes" role="group" aria-label="Tamanho da calcinha">
-              <button id="sb-p" aria-pressed="false">P</button><button id="sb-m" aria-pressed="false">M</button><button id="sb-g" aria-pressed="true">G</button><button id="sb-gg" aria-pressed="false">GG</button>
+              <button id="sb-p" aria-pressed="false">P</button><button id="sb-m" aria-pressed="false">M</button><button id="sb-g" aria-pressed="false">G</button><button id="sb-gg" aria-pressed="false">GG</button>
             </div>
           </div>
         </div>
@@ -776,6 +869,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
           <button class="btn block add-cart" id="atc">Adicionar à sacola</button>
           <button class="heart" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
         </div>
+        <p class="size-warn" id="size-warn" role="alert" hidden></p>
         <div class="help"><span>Calcule o frete</span><span>Dúvida no tamanho? Fale no WhatsApp</span></div>
 
         <div style="margin-top:24px">
@@ -896,6 +990,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     document.getElementById("pdp-pix").textContent=money(Math.floor(p.pr*95)/100)+" no Pix (5% off)";
     document.getElementById("pdp-cor").textContent="Cor: "+p.cor;
     document.getElementById("pdp-colors").innerHTML=P.filter(function(x){return x.f===p.f}).map(function(x){ return '<button data-color="'+x.id+'" aria-pressed="'+(x===p)+'" style="background:'+x.c+'" aria-label="'+x.cor+'"></button>'; }).join("");
+    document.querySelectorAll(".sizes button").forEach(function(b){b.setAttribute("aria-pressed","false")}); var sw0=document.getElementById("size-warn"); if(sw0) sw0.hidden=true;
     document.getElementById("pdp-desc").textContent=p.d; document.getElementById("lbl-bottom").textContent=p.f==="fit"?"Calça":"Calcinha";
     document.getElementById("st-name").textContent=p.n.replace(/^(Biquíni|Conjunto) /,"");
     document.getElementById("st-price").textContent=money(p.pr);
@@ -916,6 +1011,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   document.addEventListener("click", function(e){
     var t=e.target.closest("#pdp-thumbs [data-img]"); if(t){ var k=[].indexOf.call(t.parentNode.children,t); showPdp(k); pdpHold=Date.now(); return; }
     var c=e.target.closest("[data-color]"); if(c){ renderPDP(c.dataset.color); return; }
+    var szb=e.target.closest(".sizes button"); if(szb){ var oo=szb.closest(".opt"); if(oo) oo.classList.remove("need"); if(!document.querySelector(".opt.need")){ var w0=document.getElementById("size-warn"); if(w0) w0.hidden=true; } }
     var g=e.target.closest("[data-p]"); if(g){ renderPDP(g.dataset.p); }
   }, true);
 
@@ -975,7 +1071,14 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   document.addEventListener("click", function(e){
     var h=e.target.closest(".heart"); if(h){ e.preventDefault(); e.stopPropagation(); h.classList.toggle("on"); return; }
     var q=e.target.closest(".quick span"); if(q){ e.preventDefault(); e.stopPropagation(); var pp=byId(q.closest("a").dataset.p); addToCart(q,{n:pp.n, v:"Tamanho "+q.textContent, p:pp.pr, img:pp.img[0]}); return; }
-    var a=e.target.closest(".add-cart"); if(a){ addToCart(a, pdpInfo()); return; }
+    var a=e.target.closest(".add-cart"); if(a){
+      var groups=[["Tamanho do top","st"],[cur.f==="fit"?"Tamanho da calça":"Tamanho da calcinha","sb"]].map(function(x){ return document.querySelector('[aria-label="'+(x[1]==="st"?"Tamanho do top":"Tamanho da calcinha")+'"]'); });
+      var miss=groups.filter(function(g){ return !g.querySelector('[aria-pressed="true"]'); });
+      var wn=document.getElementById("size-warn");
+      if(miss.length){ miss.forEach(function(g){ var o=g.closest(".opt"); o.classList.remove("need"); void o.offsetWidth; o.classList.add("need"); });
+        wn.textContent = miss.length===2 ? "Escolha o tamanho do top e "+(cur.f==="fit"?"da calça":"da calcinha")+" para continuar." : (miss[0].getAttribute("aria-label")==="Tamanho do top" ? "Escolha o tamanho do top para continuar." : "Escolha o tamanho "+(cur.f==="fit"?"da calça":"da calcinha")+" para continuar.");
+        wn.hidden=false; miss[0].scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      wn.hidden=true; document.querySelectorAll(".opt.need").forEach(function(o){o.classList.remove("need")}); addToCart(a, pdpInfo()); return; }
     if(e.target.closest("#open-menu")){ openD("menu"); return; }
     if(e.target.closest("#open-cart")){ openD("bag"); return; }
     if(e.target.closest("[data-close]") || e.target.id==="scrim"){ closeD(); return; }
@@ -1101,6 +1204,41 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     document.querySelectorAll(".fc").forEach(function(c){ c.addEventListener("click",function(){ var on=c.classList.contains("on");
       document.querySelectorAll(".fc").forEach(function(x){x.classList.remove("on")}); if(on){ hero.classList.remove("z"); return; }
       c.classList.add("on"); im.style.transformOrigin=c.dataset.o; hero.classList.add("z"); }); }); })();
+  (function(){
+    var root=document.getElementById("kit"); if(!root) return;
+    var C=[["Preto","#141214"],["Off White","#efe6d8"],["Nude","#c9ad97"],["Mocha","#8c7563"],["Chocolate","#5a3424"],["Vermelho","#d8262e"],["Rosa","#f07fb8"],["Rosa bebê","#f3c3cf"],["Lilás","#9b5fd0"],["Azul bebê","#8fd3ea"],["Turquesa","#1aa7d6"],["Azul royal","#2240c4"],["Oliva","#8a8a2c"],["Laranja","#f07a1a"],["Amarelo","#f0e27a"],["Prata","#b9b8c4"]];
+    var NM={tri:"Cortininha",bal:"Balconet",tqc:"Tomara que caia",fio:"Fio regulável",amr:"De amarrar"};
+    var st={tm:null,tc:null,ts:null,bm:null,bc:null,bs:null}, PT=79.9, PB=69.9;
+    root.querySelectorAll(".kit-sw").forEach(function(w){ w.innerHTML=C.map(function(c,i){return '<button type="button" data-v="'+i+'" aria-pressed="false" aria-label="'+c[0]+'" style="background:'+c[1]+'"></button>'}).join(""); });
+    root.querySelectorAll(".kit-ch button").forEach(function(b){ b.type="button"; b.setAttribute("aria-pressed","false"); });
+    var svg=root.querySelector(".mq");
+    function draw(){
+      ["top","bot"].forEach(function(p){ var m=st[p==="top"?"tm":"bm"], c=st[p==="top"?"tc":"bc"];
+        svg.querySelectorAll(".pc-"+p).forEach(function(g){ var d=g.dataset.m; g.toggleAttribute("hidden", m ? d!==m : d!=="ghost"); if(c!==null) g.style.setProperty("--pc",C[c][1]); else g.style.setProperty("--pc","#b9a99a"); });
+        var sz=st[p==="top"?"ts":"bs"], tg=document.getElementById("tag-"+p); tg.toggleAttribute("hidden",!sz); document.getElementById("tag-"+p+"-t").textContent=sz||""; });
+      root.querySelectorAll(".kit-row").forEach(function(r){ var k=r.dataset.k, v=st[k];
+        r.querySelectorAll(".kit-ch button,.kit-sw button").forEach(function(b){ b.setAttribute("aria-pressed", String(v!==null && b.dataset.v===String(v))); });
+        var cn=r.querySelector(".kit-cn"); if(cn) cn.textContent = v!==null ? "· "+C[v][0] : ""; if(v!==null) r.classList.remove("need"); });
+      var parts=[]; if(st.tm) parts.push("Top "+NM[st.tm]+(st.tc!==null?" "+C[st.tc][0]:"")+(st.ts?" · "+st.ts:""));
+      if(st.bm) parts.push("Calcinha "+NM[st.bm]+(st.bc!==null?" "+C[st.bc][0]:"")+(st.bs?" · "+st.bs:""));
+      document.getElementById("kit-sum").textContent = parts.length? parts.join(" + ") : "Seu biquíni aparece aqui conforme você escolhe.";
+      if(!root.querySelector(".kit-row.need")) document.getElementById("kit-warn").hidden=true;
+    }
+    root.addEventListener("click",function(e){
+      var b=e.target.closest(".kit-ch button,.kit-sw button"); if(b){ var k=b.closest(".kit-row").dataset.k; st[k]= /c$/.test(k)? +b.dataset.v : b.dataset.v; draw(); return; }
+      if(e.target.closest(".kit-same")){ if(st.tc===null){ need(root.querySelector('[data-k="tc"]')); return; } st.bc=st.tc; draw(); return; }
+      if(e.target.closest("#kit-add")){
+        var miss=["tm","tc","ts","bm","bc","bs"].filter(function(k){return st[k]===null}); 
+        if(miss.length){ miss.forEach(function(k){ need(root.querySelector('[data-k="'+k+'"]'),true); });
+          var first=root.querySelector('[data-k="'+miss[0]+'"]'), w=document.getElementById("kit-warn");
+          w.textContent="Falta escolher "+first.dataset.label+(miss.length>1?" e mais "+(miss.length-1)+(miss.length>2?" opções":" opção"):"")+".";
+          w.hidden=false; first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+        addToCart(e.target.closest("#kit-add"),{n:"Monte seu biquíni: "+NM[st.tm]+" "+C[st.tc][0]+" + "+NM[st.bm]+" "+C[st.bc][0], v:"Top "+st.ts+" · Calcinha "+st.bs, p:PT+PB, img:"p08"});
+      }
+    });
+    function need(r){ r.classList.remove("need"); void r.offsetWidth; r.classList.add("need"); }
+    draw();
+  })();
   var pages = ["home","colecao","produto"];
   function show(pg){
     if(pages.indexOf(pg)<0) pg="home";
