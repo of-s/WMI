@@ -359,6 +359,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .arrow .bk{font-size:15px}
 .arrow .chev{font-size:16px; color:var(--blue-d)}
 .arrow:hover .bk{animation:wiggle .5s ease}
+@container (max-width:700px){ .arrow{display:none} }
 .btn:hover .bk{animation:hop .6s ease}
 .swipe-bk{animation:nudge 1.6s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
@@ -405,13 +406,15 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
 /* água do banner */
 .water{overflow:hidden}
-.caustics{position:absolute; inset:-20%; background:
-  radial-gradient(circle at 20% 30%, rgba(255,255,255,.18) 0 2px, transparent 40px),
-  radial-gradient(circle at 70% 60%, rgba(255,255,255,.14) 0 2px, transparent 60px),
-  radial-gradient(circle at 40% 80%, rgba(255,255,255,.12) 0 2px, transparent 50px);
-  background-size:180px 140px, 240px 200px, 300px 220px; animation:caustic 14s linear infinite; pointer-events:none}
-@keyframes caustic{to{background-position:180px 140px,-240px 200px,300px -220px}}
-.water .in{position:relative}
+.water .in{position:relative; z-index:2; padding-block:110px}
+.water{background:#2f6f98}
+.sea{position:absolute; inset:0; width:100%; height:100%; display:block}
+.wave{position:absolute; left:0; width:200%; height:34px; z-index:1; pointer-events:none; animation:waveX 14s linear infinite}
+.wave.top{top:-1px; fill:var(--paper)}
+.wave.bot{bottom:-1px; fill:var(--cream)}
+.wave.b2{opacity:.45; animation-duration:9s; animation-direction:reverse; height:40px}
+@keyframes waveX{to{transform:translateX(-50%)}}
+@container (max-width:700px){ .wave{height:22px} .water .in{padding-block:80px} }
 
 /* revelar ao rolar (só quando o JS liga) */
 .reveal-on .rv{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -513,7 +516,11 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
     </section>
 
-    <section class="water sec"><div class="caustics" aria-hidden="true"></div>
+    <section class="water sec">
+      <canvas class="sea" aria-hidden="true"></canvas>
+      <svg class="wave top" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H2400V22C2300 42 2200 42 2100 22S1900 2 1800 22 1600 42 1500 22 1300 2 1200 22 1000 42 900 22 700 2 600 22 400 42 300 22 100 2 0 22Z"/></svg>
+      <svg class="wave bot" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H2400V30C2300 10 2200 10 2100 30S1900 50 1800 30 1600 10 1500 30 1300 50 1200 30 1000 10 900 30 700 50 600 30 400 10 300 30 100 50 0 30Z"/></svg>
+      <svg class="wave bot b2" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H2400V36C2250 18 2150 18 2000 36S1750 54 1600 36 1350 18 1200 36 950 54 800 36 550 18 400 36 150 54 0 36Z"/></svg>
       <div class="in">
         <p class="big">BRAZILIAN</p>
         <p class="scr">Beachwear</p>
@@ -856,6 +863,28 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeD(); });
   window.addEventListener("resize", function(){ ["menu","bag"].forEach(function(i){ var d=document.getElementById(i); if(!d.hidden) place(d); }); });
   var hd=document.querySelector(".header"); window.addEventListener("scroll", function(){ hd.classList.toggle("shrink", scrollY>80); }, {passive:true});
+  (function(){
+    var cv=document.querySelector(".sea"); if(!cv||!cv.getContext) return;
+    var ctx=cv.getContext("2d"), W=160, H=90, off=document.createElement("canvas"); off.width=W; off.height=H;
+    var octx=off.getContext("2d"), img=octx.createImageData(W,H), d=img.data, TAU=6.2831853, run=true, t0=performance.now(), last=0;
+    var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size(){ var r=cv.getBoundingClientRect(), k=Math.min(devicePixelRatio||1,1.5); cv.width=Math.max(1,r.width*k|0); cv.height=Math.max(1,r.height*k|0); }
+    function frame(now){
+      if(run && now-last>40){ last=now; var time=(now-t0)/1000*.45+23;
+        for(var y=0;y<H;y++){ for(var x=0;x<W;x++){
+          var px=(x/W*1.6*TAU)%TAU-250, py=(y/H*0.9*TAU)%TAU-250, ix=px, iy=py, c=1, inten=.005;
+          for(var n=0;n<4;n++){ var t=time*(1-3.5/(n+1)); var nx=px+Math.cos(t-ix)+Math.sin(t+iy), ny=py+Math.sin(t-iy)+Math.cos(t+ix); ix=nx; iy=ny;
+            c+=1/Math.hypot(px/(Math.sin(ix+t)/inten), py/(Math.cos(iy+t)/inten)); }
+          c/=4; c=1.17-Math.pow(c,1.4); var v=Math.pow(Math.abs(c),8); if(v>1)v=1;
+          var g=y/H, i=(y*W+x)*4;
+          d[i]=(84-40*g)+v*180; d[i+1]=(150-50*g)+v*150; d[i+2]=(196-60*g)+v*90; d[i+3]=255; } }
+        octx.putImageData(img,0,0); ctx.imageSmoothingEnabled=true; ctx.drawImage(off,0,0,cv.width,cv.height); }
+      if(!still) requestAnimationFrame(frame);
+    }
+    size(); addEventListener("resize",size);
+    if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ run=es[0].isIntersecting; },{rootMargin:"100px"}).observe(cv); }
+    requestAnimationFrame(frame);
+  })();
   var pages = ["home","colecao","produto"];
   function show(pg){
     if(pages.indexOf(pg)<0) pg="home";
