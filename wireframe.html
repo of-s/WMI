@@ -97,9 +97,16 @@ body.no-notes .tag, body.no-notes .note{display:none}
 }
 
 /* ===== 03 Hero ===== */
-.hero{display:grid; grid-template-columns:1.05fr 1fr; min-height:540px; background:#EADFD5}
-.hero .ph{min-height:540px}
-.hero-copy{display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:48px 32px}
+.hero{position:relative; display:grid; grid-template-columns:1.05fr 1fr; min-height:540px; isolation:isolate}
+.hero-bg{position:absolute; inset:0; z-index:-1; background:
+  repeating-linear-gradient(118deg, transparent 0 46px, rgba(120,100,85,.045) 46px 60px),
+  radial-gradient(120% 90% at 15% 20%, #EFE6DC, #E2D5C8)}
+.hero-bg i{position:absolute; left:50%; bottom:14px; font-style:normal; font-family:var(--mono); font-size:10px; color:var(--muted); background:var(--paper); padding:2px 6px; border-radius:2px}
+.cutout{position:absolute; z-index:2; left:7%; width:34%; max-width:420px; top:-22px; bottom:0;
+  border:1.5px dashed var(--blue-d); border-bottom:0; border-radius:48% 48% 18% 18% / 16% 16% 6% 6%;
+  background:rgba(74,141,183,.10); display:grid; place-items:center}
+.cutout i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--blue-d); background:var(--paper); padding:3px 7px; border-radius:2px; text-align:center}
+.hero-copy{grid-column:2; position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:48px 32px}
 .hero-copy .caps{letter-spacing:.42em; font-size:12px}
 .hero-copy .summer{letter-spacing:-.01em; text-transform:none; max-width:none; font-family:var(--display); font-weight:500; color:var(--cocoa); font-size:clamp(64px,10cqi,128px); line-height:.85; margin:14px 0 0; letter-spacing:-.01em}
 .hero-copy .coll{letter-spacing:0; text-transform:none; max-width:none; font-family:var(--script); color:var(--blue-d); font-size:clamp(46px,6.6cqi,86px); line-height:.8; margin:-10px 0 26px 60px}
@@ -108,8 +115,10 @@ body.no-notes .tag, body.no-notes .note{display:none}
 .dots button{width:9px; height:9px; padding:0; border-radius:50%; border:1px solid var(--blue); background:transparent}
 .dots button[aria-pressed="true"]{background:var(--blue)}
 @container (max-width:700px){
-  .hero{grid-template-columns:1fr; min-height:0} .hero .ph{min-height:420px}
-  .hero-copy{padding:32px 16px 36px} .hero-copy .coll{margin-left:30px}
+  .hero{grid-template-columns:1fr; min-height:0}
+  .cutout{left:50%; transform:translateX(-50%); width:62%; top:-36px; bottom:auto; height:420px; border-bottom:1.5px dashed var(--blue-d)}
+  .hero-copy{grid-column:1; padding:408px 16px 36px} .hero-copy .coll{margin-left:30px}
+  .hero-bg i{left:16px}
 }
 
 /* ===== 04 Categorias em bolha ===== */
@@ -340,7 +349,8 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
     <section class="hero sec">
       <span class="tag">03 · Hero em carrossel</span>
-      <div class="ph"><i>FOTO · modelo corpo inteiro<br>(trocar a cada slide)</i></div>
+      <div class="hero-bg" aria-hidden="true"><i>CAMADA 1 · banner de fundo (areia com sombra de palmeira, pedra, mar)</i></div>
+      <div class="cutout"><i>CAMADA 2 · foto da modelo<br>recortada (PNG sem fundo)<br>cabeça passa da borda</i></div>
       <div class="hero-copy">
         <span class="caps">Nova coleção</span>
         <p class="summer">SUMMER</p>
@@ -351,7 +361,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
           <button id="d1" aria-pressed="true" aria-label="Slide 1"></button><button id="d2" aria-pressed="false" aria-label="Slide 2"></button><button id="d3" aria-pressed="false" aria-label="Slide 3"></button>
         </div>
       </div>
-      <div class="note" style="top:auto;bottom:8px"><b>Hero</b>3 slides: Summer, Marquinha, Sale. No celular a foto fica em cima e o texto embaixo. Opção: vídeo curto em loop no lugar da foto.</div>
+      <div class="note"><b>Hero em 2 camadas</b>Fundo de ponta a ponta + modelo recortada por cima, com a cabeça saindo do banner (como na referência). Texto fica sobre o fundo. Cada slide troca fundo e modelo. No celular a modelo fica centralizada e o texto embaixo.</div>
     </section>
 
     <section class="sec">
