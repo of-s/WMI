@@ -1,0 +1,598 @@
+<title>WMI Beachwear Wireframe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ferramenta de wireframe (barra fixa) + moldura do site que alterna desktop/celular via container queries */
+:root{
+  --cream:#F4EEE8; --paper:#FBF8F5; --sand:#E6DDD3; --line:#CBBDB0;
+  --ink:#2A201B; --muted:#7B6C61; --blue:#4A8DB7; --blue-d:#2E6E97;
+  --cocoa:#3A1D10; --note:#FFF3BF; --note-ink:#5C4A00; --desk:#D9D2CB;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+  --script:"Allura", "Brush Script MT", cursive;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--desk); color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:0 48px}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--ink)}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+a{color:inherit}
+
+/* ===== Barra da ferramenta ===== */
+.tool{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px))) 24px;
+  padding:10px max(16px, env(safe-area-inset-left,0px)); background:var(--ink); color:var(--cream);
+  display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between}
+.tool h1{margin:0; font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.04em}
+.tool h1 span{color:#B9AEA5}
+.seg{display:flex; gap:2px; background:#43372F; padding:2px; border-radius:6px}
+.seg button{background:none; border:0; color:#D8CEC5; font-family:var(--mono); font-size:11px; padding:5px 10px; border-radius:4px}
+.seg button[aria-pressed="true"]{background:var(--cream); color:var(--ink)}
+.tool .grp{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+
+/* ===== Moldura do site ===== */
+.frame{max-width:1280px; margin:0 auto; background:var(--paper); container-type:inline-size;
+  box-shadow:0 1px 0 rgba(0,0,0,.05), 0 20px 50px -20px rgba(42,32,27,.35); transition:max-width .35s ease}
+.frame.mobile{max-width:390px; border-radius:28px; overflow:hidden; border:8px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){.frame{transition:none}}
+
+/* Anotações */
+.sec{position:relative}
+.tag{position:absolute; z-index:5; top:8px; left:8px; font-family:var(--mono); font-size:10px; letter-spacing:.03em;
+  background:var(--ink); color:var(--cream); padding:2px 7px; border-radius:3px; pointer-events:none}
+.note{position:absolute; z-index:5; top:8px; right:8px; max-width:260px; background:var(--note); color:var(--note-ink);
+  font-family:var(--mono); font-size:10.5px; line-height:1.45; padding:8px 10px; border-radius:3px;
+  box-shadow:0 2px 6px rgba(0,0,0,.12); transform:rotate(.6deg)}
+.note b{display:block; font-weight:500; margin-bottom:2px}
+body.no-notes .tag, body.no-notes .note{display:none}
+@container (max-width:700px){ .note{position:static; max-width:none; margin:8px; transform:none} }
+
+/* Placeholder de foto */
+.ph{position:relative; background:
+  linear-gradient(to top right, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)),
+  linear-gradient(to top left, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)), var(--sand);
+  display:grid; place-items:center; max-width:100%}
+.ph > i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--muted); background:var(--paper);
+  padding:2px 6px; border-radius:2px; text-align:center; max-width:80%}
+
+.caps{text-transform:uppercase; letter-spacing:.18em; font-size:11px; font-weight:400}
+.btn{display:inline-flex; align-items:center; gap:10px; background:var(--blue); color:#fff; border:0; padding:13px 26px;
+  text-transform:uppercase; letter-spacing:.2em; font-size:11px; text-decoration:none}
+.btn.ghost{background:transparent; border:1px solid currentColor; color:inherit}
+.btn.block{width:100%; justify-content:center}
+.ttl{display:flex; align-items:center; justify-content:center; gap:28px; margin:0 0 28px; font-family:var(--sans);
+  font-weight:300; font-size:clamp(18px,2.4cqi,26px); letter-spacing:.32em; text-transform:uppercase; text-align:center; text-wrap:balance}
+.ttl::before,.ttl::after{content:""; width:80px; height:1px; background:var(--blue); flex:none}
+@container (max-width:700px){ .ttl{gap:12px; letter-spacing:.2em} .ttl::before,.ttl::after{width:24px} }
+.wrap{padding:56px 40px}
+@container (max-width:700px){ .wrap{padding:40px 16px} }
+
+/* ===== 01 Barra de anúncio ===== */
+.announce{background:var(--blue); color:#fff; display:flex; justify-content:center; gap:40px; padding:9px 16px; font-size:11px; letter-spacing:.14em; text-transform:uppercase}
+.announce span+span::before{content:"·"; margin-right:40px; opacity:.6}
+@container (max-width:700px){ .announce span:not(:first-child){display:none} }
+
+/* ===== 02 Header ===== */
+.header{background:var(--cream); border-bottom:1px solid var(--sand)}
+.hbar{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:18px 40px 10px}
+.hl,.hr{display:flex; gap:18px; align-items:center}
+.hr{justify-content:flex-end}
+.ico{width:22px; height:22px; flex:none; stroke:var(--ink); fill:none; stroke-width:1.4}
+.cart{position:relative}
+.cart b{position:absolute; top:-6px; right:-8px; background:var(--blue); color:#fff; font-size:9px; width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-weight:500}
+.logo{text-align:center; color:var(--blue-d); line-height:1}
+.logo svg{display:block; margin:0 auto 2px}
+.logo strong{display:block; font-family:var(--display); font-weight:500; font-size:34px; letter-spacing:.01em}
+.logo em{font-family:var(--script); font-style:normal; font-size:20px; color:var(--blue)}
+.nav{display:flex; justify-content:center; flex-wrap:wrap; gap:6px 34px; padding:8px 16px 14px}
+.nav a{text-decoration:none; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase}
+.nav a.sale{color:#B0412E}
+.only-m{display:none}
+@container (max-width:700px){
+  .hbar{padding:14px 16px} .nav,.only-d{display:none} .only-m{display:inline-flex}
+  .logo strong{font-size:24px} .logo em{font-size:16px} .hl,.hr{gap:12px}
+}
+
+/* ===== 03 Hero ===== */
+.hero{display:grid; grid-template-columns:1.05fr 1fr; min-height:540px; background:#EADFD5}
+.hero .ph{min-height:540px}
+.hero-copy{display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:48px 32px}
+.hero-copy .caps{letter-spacing:.42em; font-size:12px}
+.hero-copy .summer{letter-spacing:-.01em; text-transform:none; max-width:none; font-family:var(--display); font-weight:500; color:var(--cocoa); font-size:clamp(64px,10cqi,128px); line-height:.85; margin:14px 0 0; letter-spacing:-.01em}
+.hero-copy .coll{letter-spacing:0; text-transform:none; max-width:none; font-family:var(--script); color:var(--blue-d); font-size:clamp(46px,6.6cqi,86px); line-height:.8; margin:-10px 0 26px 60px}
+.hero-copy p{letter-spacing:.26em; text-transform:uppercase; font-size:12px; max-width:34ch; margin:0 0 26px}
+.dots{display:flex; gap:8px; justify-content:center; margin-top:30px}
+.dots button{width:9px; height:9px; padding:0; border-radius:50%; border:1px solid var(--blue); background:transparent}
+.dots button[aria-pressed="true"]{background:var(--blue)}
+@container (max-width:700px){
+  .hero{grid-template-columns:1fr; min-height:0} .hero .ph{min-height:420px}
+  .hero-copy{padding:32px 16px 36px} .hero-copy .coll{margin-left:30px}
+}
+
+/* ===== 04 Categorias em bolha ===== */
+.bubbles{display:flex; justify-content:center; gap:36px; flex-wrap:wrap; padding:36px 16px 8px}
+.bubble{display:flex; flex-direction:column; align-items:center; gap:10px; text-decoration:none; width:96px; text-align:center; font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+.bubble span{width:88px; height:88px; border-radius:50%; background:var(--blue); display:grid; place-items:center}
+.bubble svg{width:40px; height:40px; stroke:#fff; fill:none; stroke-width:1.2}
+@container (max-width:700px){
+  .bubbles{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; gap:14px; padding-inline:16px; scrollbar-width:none}
+  .bubble{width:72px; flex:none; font-size:9.5px} .bubble span{width:66px; height:66px} .bubble svg{width:30px; height:30px}
+}
+
+/* ===== Cards de produto ===== */
+.grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 18px}
+.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (max-width:900px){ .grid.five{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container (max-width:700px){ .grid,.grid.five{grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 10px} }
+.card{min-width:0}
+.card .ph{aspect-ratio:3/4}
+.heart{position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.85); border:0; display:grid; place-items:center}
+.heart svg{width:16px; height:16px; stroke:var(--ink); fill:none; stroke-width:1.5}
+.badge{position:absolute; top:10px; left:10px; background:var(--paper); font-size:9.5px; letter-spacing:.16em; padding:3px 8px; text-transform:uppercase}
+.quick{position:absolute; left:8px; right:8px; bottom:8px; background:rgba(251,248,245,.94); padding:8px; text-align:center; font-size:10px; letter-spacing:.14em; text-transform:uppercase; opacity:0; transition:opacity .2s}
+.quick div{display:flex; justify-content:center; gap:6px; margin-top:6px}
+.quick div span{border:1px solid var(--line); min-width:28px; padding:3px 0; font-size:10px}
+.card:hover .quick,.card:focus-within .quick{opacity:1}
+.card h3{font-family:var(--sans); font-weight:400; font-size:13.5px; margin:12px 0 2px}
+.price{font-variant-numeric:tabular-nums; font-size:14px; font-weight:500}
+.inst{font-size:11.5px; color:var(--muted)}
+.sw{display:flex; gap:6px; margin-top:8px}
+.sw i{width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+@container (max-width:700px){ .quick{display:none} .card h3{font-size:12.5px} }
+
+/* ===== 05 Escolha por estilo ===== */
+.styles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.style{position:relative; text-decoration:none; border-radius:14px; overflow:hidden}
+.style .ph{aspect-ratio:4/5}
+.style::after{content:""; position:absolute; inset:50% 0 0; background:linear-gradient(transparent,rgba(42,32,27,.55))}
+.style b{z-index:1}
+.style b{position:absolute; left:0; right:0; bottom:22px; text-align:center; color:#fff; font-weight:400; letter-spacing:.2em; text-transform:uppercase; font-size:13px; text-shadow:0 1px 6px rgba(0,0,0,.35)}
+@container (max-width:700px){ .styles{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} .style b{font-size:11px} }
+
+/* ===== 07 Banner editorial ===== */
+.water{position:relative; color:#fff; text-align:center; background:linear-gradient(160deg,#5E9EC2,#2F6F98 60%,#245a7d)}
+.water .in{padding:80px 16px}
+.water .big{font-family:var(--display); font-weight:400; font-size:clamp(30px,5cqi,58px); letter-spacing:.38em; margin:0; padding-left:.38em}
+.water .scr{text-transform:none; letter-spacing:0; font-family:var(--script); font-size:clamp(48px,7cqi,88px); line-height:.7; margin:-12px 0 22px}
+.water p{letter-spacing:.2em; text-transform:uppercase; font-size:12px; margin:0 0 26px}
+
+/* ===== 08 Shop the look ===== */
+.look{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center}
+.look .ph{aspect-ratio:4/5}
+.hot{position:absolute; width:26px; height:26px; border-radius:50%; background:var(--paper); border:6px solid rgba(255,255,255,.55); background-clip:padding-box; box-shadow:0 0 0 1px var(--blue)}
+.mini{display:grid; grid-template-columns:72px 1fr auto; gap:14px; align-items:center; padding:14px 0; border-bottom:1px solid var(--sand)}
+.mini .ph{aspect-ratio:3/4}
+.eyebrow{font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--blue-d); margin:0 0 8px}
+.h2{font-family:var(--display); font-weight:500; font-size:clamp(30px,3.6cqi,44px); line-height:1.05; margin:0 0 18px; text-wrap:balance}
+@container (max-width:700px){ .look{grid-template-columns:1fr; gap:24px} }
+
+/* ===== 09 Benefícios ===== */
+.perks{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; background:var(--cream); padding:36px 40px; text-align:center}
+.perks div{display:flex; flex-direction:column; align-items:center; gap:10px; font-size:11px; letter-spacing:.14em; text-transform:uppercase}
+.perks svg{width:34px; height:34px; stroke:var(--ink); fill:none; stroke-width:1.1}
+@container (max-width:700px){ .perks{grid-template-columns:repeat(2,minmax(0,1fr)); padding:28px 16px; gap:24px 10px} .perks div:last-child{grid-column:1/-1} }
+
+/* ===== 10 Instagram ===== */
+.ugc{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+.ugc .ph{aspect-ratio:1}
+@container (max-width:700px){ .ugc{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+/* ===== 11 Avaliações ===== */
+.revs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.rev{background:var(--cream); padding:24px; display:flex; flex-direction:column; gap:10px}
+.stars{color:var(--blue-d); letter-spacing:.2em; font-size:13px}
+.rev q{font-family:var(--display); font-size:19px; line-height:1.3; quotes:none}
+.rev small{font-size:11px; color:var(--muted); letter-spacing:.08em}
+@container (max-width:700px){ .revs{grid-template-columns:1fr} }
+
+/* ===== 12 Newsletter ===== */
+.news{display:grid; grid-template-columns:1fr 1fr; background:var(--cream)}
+.news .ph{min-height:320px}
+.news form{display:flex; flex-direction:column; justify-content:center; gap:14px; padding:40px}
+.news input{font:inherit; border:0; border-bottom:1px solid var(--ink); background:transparent; padding:10px 2px; min-width:0}
+@container (max-width:700px){ .news{grid-template-columns:1fr} .news .ph{min-height:200px} .news form{padding:28px 16px} }
+
+/* ===== 13 Footer ===== */
+.foot{background:var(--blue-d); color:#EAF2F7; padding:56px 40px 24px}
+.fcols{display:grid; grid-template-columns:1.4fr repeat(3,minmax(0,1fr)); gap:32px}
+.foot h4{margin:0 0 12px; font-weight:500; font-size:11px; letter-spacing:.2em; text-transform:uppercase}
+.foot ul{list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:13px}
+.fbase{border-top:1px solid rgba(255,255,255,.2); margin-top:40px; padding-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:11px; letter-spacing:.08em}
+.pay{display:flex; gap:6px; flex-wrap:wrap} .pay span{border:1px solid rgba(255,255,255,.4); padding:2px 8px; border-radius:3px; font-family:var(--mono); font-size:10px}
+@container (max-width:700px){ .foot{padding:40px 16px 20px} .fcols{grid-template-columns:1fr 1fr} .fcols > :first-child{grid-column:1/-1} }
+
+/* ===== WhatsApp flutuante ===== */
+.wa{position:sticky; bottom:16px; margin:-64px 16px 16px auto; width:52px; height:52px; border-radius:50%; background:#2FA866; display:grid; place-items:center; z-index:4; box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.wa svg{width:26px; height:26px; fill:#fff}
+
+/* ===== Coleção (PLP) ===== */
+.crumb{font-size:11px; color:var(--muted); letter-spacing:.08em; padding:18px 40px 0}
+.plp-head{display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:24px; padding:16px 40px 28px}
+.plp-head h2{font-family:var(--display); font-weight:500; font-size:clamp(38px,5cqi,60px); margin:0; line-height:1}
+.plp-head p{margin:0; color:var(--muted); max-width:46ch; justify-self:end}
+.filters{position:sticky; top:0; z-index:3; background:var(--paper); border-block:1px solid var(--sand); padding:12px 40px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{border:1px solid var(--line); background:transparent; padding:6px 14px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border-radius:20px}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.edit-tile{grid-column:span 2; position:relative}
+.edit-tile .ph{height:100%; min-height:300px}
+.edit-tile div.cap{position:absolute; left:20px; bottom:20px; background:var(--paper); padding:14px 18px; max-width:70%}
+@container (max-width:700px){
+  .crumb{padding:14px 16px 0} .plp-head{grid-template-columns:1fr; padding:12px 16px 20px} .plp-head p{justify-self:start}
+  .filters{padding:10px 16px} .chips .chip:nth-child(n+3){display:none}
+}
+
+/* ===== Produto (PDP) ===== */
+.pdp{display:grid; grid-template-columns:1.25fr 1fr; gap:48px; padding:24px 40px 56px}
+.gal{display:grid; grid-template-columns:72px 1fr; gap:12px; align-self:start; position:sticky; top:16px}
+.thumbs{display:flex; flex-direction:column; gap:10px}
+.thumbs .ph{aspect-ratio:3/4}
+.thumbs .ph.on{outline:1px solid var(--ink); outline-offset:2px}
+.gal .main{aspect-ratio:4/5}
+.info h2{font-family:var(--display); font-weight:500; font-size:clamp(32px,3.6cqi,42px); margin:4px 0 6px; line-height:1.05}
+.rate{font-size:12px; color:var(--muted); display:flex; gap:8px; align-items:center}
+.pp{margin:18px 0 4px; font-size:22px; font-variant-numeric:tabular-nums}
+.pix{font-size:12.5px; color:var(--blue-d)}
+.opt{margin-top:24px}
+.opt-h{display:flex; justify-content:space-between; font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px}
+.opt-h a{letter-spacing:.06em; text-transform:none; font-size:12px}
+.colors{display:flex; gap:10px}
+.colors button{width:30px; height:30px; border-radius:50%; border:1px solid rgba(0,0,0,.15); padding:0}
+.colors button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper), 0 0 0 3px var(--ink)}
+.sizes{display:flex; gap:8px; flex-wrap:wrap}
+.sizes button{min-width:48px; padding:10px 0; border:1px solid var(--line); background:transparent; font-size:12px}
+.sizes button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.sizes button[disabled]{color:var(--line); text-decoration:line-through; cursor:not-allowed}
+.split{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.actions{display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:28px}
+.actions .heart{position:static; width:48px; height:100%; border-radius:0; border:1px solid var(--line); background:transparent}
+.help{margin-top:12px; font-size:12px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap}
+details{border-top:1px solid var(--sand); padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--sand)}
+summary{cursor:pointer; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; list-style:none; display:flex; justify-content:space-between}
+summary::after{content:"+"} details[open] summary::after{content:"–"}
+details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
+.sticky-atc{display:none}
+@container (max-width:700px){
+  .pdp{grid-template-columns:1fr; gap:22px; padding:12px 0 32px}
+  .gal{position:static; grid-template-columns:1fr} .thumbs{order:2; flex-direction:row; padding:0 16px} .thumbs .ph{width:56px}
+  .info{padding:0 16px}
+  .sticky-atc{display:flex; position:sticky; bottom:0; z-index:4; background:var(--paper); border-top:1px solid var(--sand); padding:10px 16px; gap:12px; align-items:center; justify-content:space-between}
+  .sticky-atc .btn{padding:12px 18px}
+}
+</style>
+
+<header class="tool">
+  <h1>WMI BEACHWEAR <span>/ wireframe v1 · baixa fidelidade</span></h1>
+  <div class="grp">
+    <div class="seg" role="group" aria-label="Página">
+      <button id="t-home" data-page="home" aria-pressed="true">Home</button>
+      <button id="t-colecao" data-page="colecao" aria-pressed="false">Coleção</button>
+      <button id="t-produto" data-page="produto" aria-pressed="false">Produto</button>
+    </div>
+    <div class="seg" role="group" aria-label="Tamanho da tela">
+      <button id="v-desk" data-view="desk" aria-pressed="true">Desktop</button>
+      <button id="v-mob" data-view="mob" aria-pressed="false">Celular</button>
+    </div>
+    <div class="seg"><button id="notes" aria-pressed="true">Notas</button></div>
+  </div>
+</header>
+
+<div class="frame" id="frame">
+
+  <!-- 01 ANÚNCIO -->
+  <div class="sec">
+    <div class="announce"><span>Frete para todo o Brasil</span><span>Até 6x sem juros</span><span>5% off no Pix</span></div>
+  </div>
+
+  <!-- 02 HEADER -->
+  <header class="header sec">
+    <span class="tag">02 · Header fixo</span>
+    <div class="hbar">
+      <div class="hl">
+        <svg class="ico" viewBox="0 0 24 24" aria-label="Menu"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-label="Buscar"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      </div>
+      <a class="logo" href="#home" data-go="home" aria-label="wmibeachwear, início">
+        <svg width="64" height="20" viewBox="0 0 64 20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1"><path d="M12 19h40"/><path d="M20 19a12 12 0 0 1 24 0"/><path d="M32 2v7M23 5l3 6M41 5l-3 6M16 10l5 4M48 10l-5 4"/></svg>
+        <strong>wmibeachwear</strong><em>moda praia</em>
+      </a>
+      <div class="hr">
+        <svg class="ico only-d" viewBox="0 0 24 24" aria-label="Conta"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <svg class="ico only-d" viewBox="0 0 24 24" aria-label="Favoritos"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span class="cart"><svg class="ico" viewBox="0 0 24 24" aria-label="Sacola"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Categorias">
+      <a href="#colecao" data-go="colecao">New In</a><a href="#colecao" data-go="colecao">Biquínis</a><a href="#colecao" data-go="colecao">Marquinha</a>
+      <a href="#colecao" data-go="colecao">Tomara que caia</a><a href="#colecao" data-go="colecao">Best Sellers</a><a href="#colecao" data-go="colecao" class="sale">Sale</a>
+    </nav>
+    <div class="note"><b>Header</b>Logo centralizado, ícones finos. Ao rolar, encolhe e fica fixo. No celular o menu vira gaveta lateral com fotos das categorias.</div>
+  </header>
+
+  <!-- ===================== HOME ===================== -->
+  <main data-page="home">
+
+    <section class="hero sec">
+      <span class="tag">03 · Hero em carrossel</span>
+      <div class="ph"><i>FOTO · modelo corpo inteiro<br>(trocar a cada slide)</i></div>
+      <div class="hero-copy">
+        <span class="caps">Nova coleção</span>
+        <p class="summer">SUMMER</p>
+        <p class="coll">Collection</p>
+        <p>Biquínis que valorizam o seu corpo, do bronze às produções de verão.</p>
+        <a class="btn" href="#colecao" data-go="colecao">Conheça a coleção →</a>
+        <div class="dots" role="group" aria-label="Slides">
+          <button id="d1" aria-pressed="true" aria-label="Slide 1"></button><button id="d2" aria-pressed="false" aria-label="Slide 2"></button><button id="d3" aria-pressed="false" aria-label="Slide 3"></button>
+        </div>
+      </div>
+      <div class="note" style="top:auto;bottom:8px"><b>Hero</b>3 slides: Summer, Marquinha, Sale. No celular a foto fica em cima e o texto embaixo. Opção: vídeo curto em loop no lugar da foto.</div>
+    </section>
+
+    <section class="sec">
+      <span class="tag">04 · Atalhos de categoria</span>
+      <div class="bubbles">
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M20 6l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L20 27.6l-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.4z"/></svg></span>New In</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M10 8c0 6 2 9 9 10M30 8c0 6-2 9-9 10M19 18l1 2 1-2M9 26h22l-4 7h-14z"/></svg></span>Biquínis</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4M10 10l3 3M27 27l3 3M30 10l-3 3M13 27l-3 3"/></svg></span>Marquinha</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M7 15c8 3 18 3 26 0v10c-8 3-18 3-26 0z"/></svg></span>Tomara que caia</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M8 15l6-7h12l6 7-12 17zM8 15h24M16 8l-2 7 6 17 6-17-2-7"/></svg></span>Best Sellers</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M10 30L30 10"/><circle cx="13" cy="13" r="3.5"/><circle cx="27" cy="27" r="3.5"/></svg></span>Sale</a>
+      </div>
+      <div class="note" style="top:auto;bottom:8px"><b>Atalhos</b>Estilo "stories". No celular rolam de lado. Podem ter foto no lugar do ícone.</div>
+    </section>
+
+    <section class="wrap sec">
+      <span class="tag">05 · Destaques</span>
+      <h2 class="ttl">Destaques da WMI</h2>
+      <div class="grid five" id="home-grid"></div>
+      <div style="text-align:center;margin-top:32px"><a class="btn ghost" href="#colecao" data-go="colecao" style="color:var(--blue-d)">Ver todos</a></div>
+      <div class="note"><b>Card de produto</b>Passar o mouse troca para a 2ª foto e mostra os tamanhos para adicionar rápido. Coração salva nos favoritos. Sempre mostrar parcelamento.</div>
+    </section>
+
+    <section class="wrap sec" style="padding-top:0">
+      <span class="tag">06 · Escolha por estilo</span>
+      <h2 class="ttl">Escolha por estilo</h2>
+      <div class="styles">
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Biquínis</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Marquinha</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Tomara que caia</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph"><i>FOTO · recorte busto</i></div><b>Best Sellers</b></a>
+      </div>
+    </section>
+
+    <section class="water sec">
+      <span class="tag">07 · Banner editorial</span>
+      <div class="in">
+        <p class="big">BRAZILIAN</p>
+        <p class="scr">Beachwear</p>
+        <p>Moda praia com a essência do verão brasileiro.</p>
+        <a class="btn ghost" href="#colecao" data-go="colecao">Ver lançamentos</a>
+      </div>
+      <div class="note"><b>Editorial</b>Fundo de água com sombra de palmeira (foto ou vídeo). Respiro entre os blocos de venda.</div>
+    </section>
+
+    <section class="wrap sec">
+      <span class="tag">08 · Compre o look</span>
+      <div class="look">
+        <div class="ph" style="position:relative"><i>FOTO · look completo na praia</i>
+          <span class="hot" style="top:34%;left:46%"></span><span class="hot" style="top:62%;left:40%"></span><span class="hot" style="top:78%;left:58%"></span>
+        </div>
+        <div>
+          <p class="eyebrow">Shop the look</p>
+          <h3 class="h2">Do bronze ao pôr do sol</h3>
+          <div class="mini"><div class="ph"><i>top</i></div><div><b style="font-weight:500">Top Minimal Black</b><div class="inst">R$ 79,90</div></div><a class="caps" href="#produto" data-go="produto">Ver</a></div>
+          <div class="mini"><div class="ph"><i>calc.</i></div><div><b style="font-weight:500">Calcinha Minimal Black</b><div class="inst">R$ 69,90</div></div><a class="caps" href="#produto" data-go="produto">Ver</a></div>
+          <div class="mini"><div class="ph"><i>saída</i></div><div><b style="font-weight:500">Saída Linho Off White</b><div class="inst">R$ 159,90</div></div><a class="caps" href="#produto" data-go="produto">Ver</a></div>
+          <a class="btn block" href="#produto" data-go="produto" style="margin-top:22px">Adicionar o look</a>
+        </div>
+      </div>
+      <div class="note"><b>Compre o look</b>Pontos clicáveis sobre a foto. Ideia muito usada em sites gringos: aumenta o ticket médio. Precisa da cliente confirmar se vende saída de praia.</div>
+    </section>
+
+    <section class="perks sec">
+      <span class="tag">09 · Benefícios</span>
+      <div><svg viewBox="0 0 34 34"><path d="M4 16a13 13 0 0 1 26 0zM17 3v28M17 31c0 1.5 3 1.5 3 0"/></svg>Biquínis exclusivos</div>
+      <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="6"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7 7l3 3M24 24l3 3M27 7l-3 3M10 24l-3 3"/></svg>Ideal para o bronze</div>
+      <div><svg viewBox="0 0 34 34"><path d="M5 13l5-7h14l5 7-12 15zM5 13h24"/></svg>Qualidade premium</div>
+      <div><svg viewBox="0 0 34 34"><path d="M3 9h17v14H3zM20 14h6l4 5v4H20z"/><circle cx="9" cy="25" r="2.5"/><circle cx="25" cy="25" r="2.5"/></svg>Envio para todo o Brasil</div>
+      <div><svg viewBox="0 0 34 34"><rect x="3" y="8" width="28" height="19" rx="2"/><path d="M3 14h28M8 21h6"/></svg>Até 6x sem juros</div>
+    </section>
+
+    <section class="wrap sec">
+      <span class="tag">10 · Instagram</span>
+      <h2 class="ttl">#wmibeachwear</h2>
+      <div class="ugc">
+        <div class="ph"><i>post</i></div><div class="ph"><i>post</i></div><div class="ph"><i>reels</i></div>
+        <div class="ph"><i>post</i></div><div class="ph"><i>cliente</i></div><div class="ph"><i>post</i></div>
+      </div>
+      <div class="note"><b>Prova social</b>Fotos de clientes usando a peça. Cada foto pode levar para o produto marcado.</div>
+    </section>
+
+    <section class="wrap sec" style="padding-top:0">
+      <span class="tag">11 · Avaliações</span>
+      <h2 class="ttl">Quem usa, ama</h2>
+      <div class="revs">
+        <div class="rev"><span class="stars">★★★★★</span><q>Valoriza muito o corpo e não marca. Já quero de outra cor.</q><small>EXEMPLO · Biquíni Minimal Black · tam. M</small></div>
+        <div class="rev"><span class="stars">★★★★★</span><q>Chegou rápido e o tecido é grosso, não fica transparente.</q><small>EXEMPLO · Biquíni Ocean Blue · tam. P</small></div>
+        <div class="rev"><span class="stars">★★★★★</span><q>A marquinha ficou perfeita, exatamente como no vídeo.</q><small>EXEMPLO · Marquinha Lemon · tam. G</small></div>
+      </div>
+      <div class="note"><b>Avaliações</b>Textos de exemplo. Trocar por avaliações reais da cliente.</div>
+    </section>
+
+    <section class="news sec">
+      <span class="tag">12 · Clube WMI</span>
+      <div class="ph"><i>FOTO · detalhe tecido / praia</i></div>
+      <form id="news-form">
+        <p class="eyebrow">Clube WMI</p>
+        <h3 class="h2" style="margin:0">Ganhe 10% na primeira compra</h3>
+        <p style="margin:0;color:var(--muted)">Receba lançamentos antes de todo mundo.</p>
+        <label for="news-email" class="caps" style="margin-top:6px">Seu e-mail</label>
+        <input id="news-email" type="email" placeholder="nome@email.com">
+        <button class="btn" type="submit">Quero meu cupom</button>
+        <small id="news-msg" class="inst" hidden>Exemplo: aqui aparece o cupom.</small>
+      </form>
+      <div class="note"><b>Captação</b>Pode virar pop-up depois de 10s. Definir com a cliente: e-mail, WhatsApp ou os dois.</div>
+    </section>
+  </main>
+
+  <!-- ===================== COLEÇÃO ===================== -->
+  <main data-page="colecao" hidden>
+    <div class="crumb sec">Início / Biquínis</div>
+    <div class="plp-head sec">
+      <span class="tag">A · Topo da coleção</span>
+      <h2>Biquínis</h2>
+      <p>Modelagens pensadas para o corpo brasileiro, com tecido de toque macio e secagem rápida.</p>
+    </div>
+    <div class="filters sec">
+      <div class="chips" role="group" aria-label="Filtros">
+        <button class="chip" id="f-all" aria-pressed="true">Todos</button>
+        <button class="chip" id="f-tri" aria-pressed="false">Cortininha</button>
+        <button class="chip" id="f-tq" aria-pressed="false">Tomara que caia</button>
+        <button class="chip" id="f-mq" aria-pressed="false">Marquinha</button>
+      </div>
+      <div class="chips"><button class="chip" id="f-filt" aria-pressed="false">Filtrar ⌄</button><button class="chip" id="f-ord" aria-pressed="false">Ordenar ⌄</button></div>
+    </div>
+    <section class="wrap sec" style="padding-top:28px">
+      <span class="tag">B · Grade de produtos</span>
+      <div class="grid" id="plp-grid"></div>
+      <div style="text-align:center;margin-top:36px"><p class="inst">Mostrando 9 de 32 produtos</p><button class="btn ghost" style="color:var(--blue-d)">Carregar mais</button></div>
+      <div class="note"><b>Coleção</b>Barra de filtros fica fixa ao rolar. Um card editorial no meio da grade quebra a repetição. 4 colunas no desktop, 2 no celular.</div>
+    </section>
+  </main>
+
+  <!-- ===================== PRODUTO ===================== -->
+  <main data-page="produto" hidden>
+    <div class="crumb">Início / Biquínis / Minimal Black</div>
+    <section class="pdp sec">
+      <span class="tag">A · Galeria + compra</span>
+      <div class="gal">
+        <div class="thumbs"><div class="ph on"><i>1</i></div><div class="ph"><i>2</i></div><div class="ph"><i>3</i></div><div class="ph"><i>vídeo</i></div></div>
+        <div class="ph main"><i>FOTO GRANDE · frente, costas, detalhe, vídeo</i></div>
+      </div>
+      <div class="info">
+        <span class="badge" style="position:static;display:inline-block;background:var(--cream)">Best seller</span>
+        <h2>Biquíni Minimal Black</h2>
+        <div class="rate"><span class="stars">★★★★★</span> 48 avaliações</div>
+        <div class="pp">R$ 139,90</div>
+        <div class="inst">ou 6x de R$ 23,32 sem juros</div>
+        <div class="pix">R$ 132,90 no Pix (5% off)</div>
+
+        <div class="opt">
+          <div class="opt-h"><span>Cor: Black</span></div>
+          <div class="colors" role="group" aria-label="Cor">
+            <button id="c1" aria-pressed="true" style="background:#1d1a19" aria-label="Black"></button>
+            <button id="c2" aria-pressed="false" style="background:#5ec4e0" aria-label="Ocean Blue"></button>
+            <button id="c3" aria-pressed="false" style="background:#7a1626" aria-label="Wine"></button>
+            <button id="c4" aria-pressed="false" style="background:#efcf47" aria-label="Lemon"></button>
+            <button id="c5" aria-pressed="false" style="background:#9c8676" aria-label="Nude"></button>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="opt">
+            <div class="opt-h"><span>Top</span><a href="#produto">Guia de medidas</a></div>
+            <div class="sizes" role="group" aria-label="Tamanho do top">
+              <button id="st-p" aria-pressed="false">P</button><button id="st-m" aria-pressed="true">M</button><button id="st-g" aria-pressed="false">G</button><button id="st-gg" aria-pressed="false" disabled>GG</button>
+            </div>
+          </div>
+          <div class="opt">
+            <div class="opt-h"><span>Calcinha</span></div>
+            <div class="sizes" role="group" aria-label="Tamanho da calcinha">
+              <button id="sb-p" aria-pressed="false">P</button><button id="sb-m" aria-pressed="false">M</button><button id="sb-g" aria-pressed="true">G</button><button id="sb-gg" aria-pressed="false">GG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn block" id="atc">Adicionar à sacola</button>
+          <button class="heart" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        </div>
+        <div class="help"><span>Calcule o frete</span><span>Dúvida no tamanho? Fale no WhatsApp</span></div>
+
+        <div style="margin-top:24px">
+          <details open><summary>Descrição</summary><p>Cortininha com amarração lateral e bojo removível. Calcinha asa delta com regulagem.</p></details>
+          <details><summary>Tecido e composição</summary><p>Preencher com a cliente: composição, forro, proteção UV.</p></details>
+          <details><summary>Como cuidar</summary><p>Lavar à mão em água fria, secar à sombra.</p></details>
+          <details><summary>Trocas e envio</summary><p>Preencher com a política da loja.</p></details>
+        </div>
+      </div>
+      <div class="note" style="top:auto;bottom:8px"><b>Produto</b>Top e calcinha com tamanhos separados (padrão das marcas gringas, reduz troca). Tamanho esgotado aparece riscado. No celular, botão de compra fica fixo embaixo.</div>
+    </section>
+    <section class="wrap sec" style="padding-top:0">
+      <span class="tag">B · Complete o look</span>
+      <h2 class="ttl">Complete o look</h2>
+      <div class="grid" id="pdp-grid"></div>
+    </section>
+    <div class="sticky-atc"><div><b style="font-weight:500">Minimal Black</b><div class="inst">R$ 139,90</div></div><button class="btn">Adicionar</button></div>
+  </main>
+
+  <!-- 13 FOOTER -->
+  <footer class="foot sec">
+    <span class="tag">13 · Rodapé</span>
+    <div class="fcols">
+      <div><div class="logo" style="color:#fff;text-align:left"><strong>wmibeachwear</strong><em style="color:#cfe3ef">moda praia</em></div><p style="font-size:13px;max-width:30ch">Moda praia com a essência do verão brasileiro.</p></div>
+      <div><h4>Loja</h4><ul><li>New In</li><li>Biquínis</li><li>Marquinha</li><li>Sale</li></ul></div>
+      <div><h4>Ajuda</h4><ul><li>Guia de medidas</li><li>Trocas e devoluções</li><li>Rastrear pedido</li><li>Fale conosco</li></ul></div>
+      <div><h4>Siga</h4><ul><li>Instagram</li><li>TikTok</li><li>WhatsApp</li></ul></div>
+    </div>
+    <div class="fbase"><span>© 2026 WMI Beachwear · CNPJ a preencher</span><div class="pay"><span>PIX</span><span>VISA</span><span>MASTER</span><span>ELO</span><span>BOLETO</span></div></div>
+  </footer>
+  <a class="wa" href="#home" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></a>
+</div>
+
+<script>
+(function(){
+  var P = [
+    {n:"Biquíni Minimal Black", c:"#1d1a19", b:"Best seller"},
+    {n:"Biquíni Ocean Blue", c:"#5ec4e0", b:"New"},
+    {n:"Biquíni Wine", c:"#7a1626", b:""},
+    {n:"Biquíni Lemon", c:"#efcf47", b:"New"},
+    {n:"Biquíni Nude", c:"#9c8676", b:""},
+    {n:"Tomara que caia Wine", c:"#7a1626", b:""},
+    {n:"Marquinha Ocean Blue", c:"#5ec4e0", b:"Best seller"},
+    {n:"Cortininha Black", c:"#1d1a19", b:""},
+    {n:"Marquinha Lemon", c:"#efcf47", b:"Últimas peças"}
+  ];
+  var sw = ["#1d1a19","#5ec4e0","#7a1626","#efcf47","#9c8676"];
+  function card(p){
+    var s = sw.filter(function(x){return x!==p.c}).slice(0,3);
+    return '<article class="card"><a href="#produto" data-go="produto" style="text-decoration:none;display:block">'+
+      '<div class="ph" style="aspect-ratio:3/4"><i>FOTO · '+p.n.split(" ").slice(1).join(" ")+'</i>'+
+      (p.b?'<span class="badge">'+p.b+'</span>':'')+
+      '<span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>'+
+      '<div class="quick">Adicionar rápido<div><span>P</span><span>M</span><span>G</span><span>GG</span></div></div></div>'+
+      '<h3>'+p.n+'</h3><div class="price">R$ 139,90</div><div class="inst">6x de R$ 23,32 sem juros</div>'+
+      '<div class="sw"><i style="background:'+p.c+'"></i>'+s.map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+'</div></a></article>';
+  }
+  document.getElementById("home-grid").innerHTML = P.slice(0,5).map(card).join("");
+  var plp = P.map(card); plp.splice(5,0,'<div class="edit-tile"><div class="ph"><i>FOTO · editorial da coleção</i></div><div class="cap"><p class="eyebrow">Marquinha perfeita</p><b style="font-family:var(--display);font-size:24px;font-weight:500">Feito para o bronze</b></div></div>');
+  document.getElementById("plp-grid").innerHTML = plp.join("");
+  document.getElementById("pdp-grid").innerHTML = P.slice(5,9).map(card).join("");
+
+  var pages = ["home","colecao","produto"];
+  function show(pg){
+    if(pages.indexOf(pg)<0) pg="home";
+    document.querySelectorAll("main[data-page]").forEach(function(m){ m.hidden = m.dataset.page!==pg; });
+    document.querySelectorAll(".tool [data-page]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.page===pg); });
+  }
+  document.addEventListener("click", function(e){
+    var g = e.target.closest("[data-go]");
+    if(g){ e.preventDefault(); location.hash = g.dataset.go; show(g.dataset.go); document.getElementById("frame").scrollIntoView({behavior:"smooth"}); return; }
+    var t = e.target.closest(".tool [data-page]");
+    if(t){ location.hash = t.dataset.page; show(t.dataset.page); return; }
+    var v = e.target.closest("[data-view]");
+    if(v){ document.getElementById("frame").classList.toggle("mobile", v.dataset.view==="mob");
+      document.querySelectorAll("[data-view]").forEach(function(b){ b.setAttribute("aria-pressed", b===v); }); return; }
+    if(e.target.id==="notes"){ var on = document.body.classList.toggle("no-notes"); e.target.setAttribute("aria-pressed", !on); return; }
+    var opt = e.target.closest(".sizes button, .colors button, .dots button, .chips:first-child .chip");
+    if(opt && !opt.disabled){ opt.parentElement.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b===opt); }); }
+  });
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+  document.getElementById("news-form").addEventListener("submit", function(e){ e.preventDefault(); document.getElementById("news-msg").hidden=false; });
+})();
+</script>
