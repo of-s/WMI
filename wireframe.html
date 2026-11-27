@@ -1,4 +1,6 @@
 <title>WMI Beachwear</title>
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -331,6 +333,12 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .header.shrink .logo svg,.header.shrink .logo em{display:none}
 .header.shrink .logo strong{font-size:26px}
 .header.shrink .nav{padding-bottom:10px}
+/* logo oficial */
+.logo{display:block; line-height:0}
+.logo img{display:block; height:86px; width:auto; transition:height .25s}
+.header.shrink .logo img{height:46px}
+.flogo{display:block; height:74px; width:auto; margin-bottom:10px}
+@container (max-width:700px){ .logo img{height:54px} .header.shrink .logo img{height:40px} }
 /* ===== Fitness ===== */
 .fit{display:grid; grid-template-columns:1.1fr 1fr; background:var(--cream)}
 .fit .ph{min-height:560px}
@@ -449,10 +457,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <button class="icob" id="open-menu" aria-label="Abrir menu"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
         <svg class="ico" viewBox="0 0 24 24" aria-label="Buscar"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
       </div>
-      <a class="logo" href="#home" data-go="home" aria-label="wmibeachwear, início">
-        <svg width="64" height="20" viewBox="0 0 64 20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1"><path d="M12 19h40"/><path d="M20 19a12 12 0 0 1 24 0"/><path class="rays" d="M32 2v7M23 5l3 6M41 5l-3 6M16 10l5 4M48 10l-5 4"/></svg>
-        <strong>wmibeachwear</strong><em>moda praia</em>
-      </a>
+      <a class="logo" href="#home" data-go="home" aria-label="wmibeachwear, início"><img src="img/logo-azul.webp" alt="wmibeachwear moda praia" width="900" height="414"></a>
       <div class="hr">
         <svg class="ico only-d" viewBox="0 0 24 24" aria-label="Conta"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
         <svg class="ico only-d" viewBox="0 0 24 24" aria-label="Favoritos"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
@@ -674,7 +679,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   <!-- 13 FOOTER -->
   <footer class="foot sec">
     <div class="fcols">
-      <div><div class="logo" style="color:#fff;text-align:left"><strong>wmibeachwear</strong><em style="color:#cfe3ef">moda praia</em></div><p style="font-size:13px;max-width:30ch">Moda praia com a essência do verão brasileiro.</p></div>
+      <div><img class="flogo" src="img/logo-branco.webp" alt="wmibeachwear moda praia" width="900" height="414"><p style="font-size:13px;max-width:30ch">Moda praia com a essência do verão brasileiro.</p></div>
       <div><h4>Loja</h4><ul><li>New In</li><li>Biquínis</li><li>Marquinha</li><li>Sale</li></ul></div>
       <div><h4>Ajuda</h4><ul><li>Guia de medidas</li><li>Trocas e devoluções</li><li>Rastrear pedido</li><li>Fale conosco</li></ul></div>
       <div><h4>Siga</h4><ul><li>Instagram</li><li>TikTok</li><li>WhatsApp</li></ul></div>
