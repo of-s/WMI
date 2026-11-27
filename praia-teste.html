@@ -393,13 +393,38 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .flogo{display:block; height:74px; width:auto; margin-bottom:10px}
 @container (max-width:700px){ .logo img{height:54px} .header.shrink .logo img{height:40px} }
 /* ===== Fitness ===== */
-.fit{display:grid; grid-template-columns:1.1fr 1fr; background:var(--cream)}
-.fit .ph{min-height:560px}
-.fit-copy{display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:14px; padding:48px}
-.fit-copy p{margin:0; max-width:40ch; color:var(--muted)}
-.fit-copy .eyebrow{color:var(--blue-d)}
-.fit-sw{display:flex; gap:8px} .fit-sw i{width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.12)}
-@container (max-width:700px){ .fit{grid-template-columns:1fr} .fit .ph{min-height:420px} .fit-copy{padding:28px 16px 36px} }
+.fit{display:grid; grid-template-columns:1.15fr 1fr; background:#efe8df; align-items:stretch}
+.fit-hero{position:relative; overflow:hidden; min-height:640px}
+.fit-hero > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; transition:transform 1.1s cubic-bezier(.2,.7,.2,1), transform-origin 0s}
+.fit-hero.z > img{transform:scale(1.4)}
+.fit-over{position:absolute; inset:auto 0 0; padding:120px 40px 34px; background:linear-gradient(transparent, rgba(30,24,30,.55)); color:#fff}
+.fit-eye{margin:0 0 6px; font-size:11px; letter-spacing:.42em; text-transform:uppercase}
+.fit-t{margin:0; font-family:var(--display); font-weight:400; font-size:clamp(56px,7cqi,96px); line-height:.85; letter-spacing:.08em}
+.fit-s{margin:-6px 0 0 70px; font-family:var(--script); font-size:clamp(46px,5.4cqi,74px); line-height:.9}
+.fit-side{display:flex; flex-direction:column; justify-content:center; gap:22px; padding:48px 44px; min-width:0}
+.fit-lead{margin:0; font-family:var(--display); font-size:26px; line-height:1.25; max-width:24ch; text-wrap:balance}
+.fit-feat{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid rgba(46,110,151,.2)}
+.fit-feat li{padding:14px 10px; text-align:center; display:flex; flex-direction:column; gap:2px}
+.fit-feat li+li{border-left:1px solid rgba(46,110,151,.2)}
+.fit-feat b{font-weight:500; font-size:13px} .fit-feat span{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.fit-pick{margin:0; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--blue-d)}
+.fit-cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.fc{background:none; border:0; padding:0; text-align:left; cursor:pointer}
+.fc-ph{display:block; aspect-ratio:3/4; overflow:hidden; position:relative; outline:1px solid transparent; outline-offset:3px; transition:outline-color .3s}
+.fc-ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s}
+.fc:hover .fc-ph img{transform:scale(1.06)}
+.fc.on .fc-ph{outline-color:var(--blue-d)}
+.fc-d{display:grid; grid-template-columns:auto 1fr; column-gap:6px; align-items:center; margin-top:8px}
+.fc-d i{width:10px; height:10px; border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+.fc-d b{font-weight:500; font-size:12.5px} .fc-d small{grid-column:2; font-size:10.5px; color:var(--muted)}
+.fit-side .btn{align-self:flex-start}
+@container (max-width:700px){
+  .fit{grid-template-columns:1fr} .fit-hero{min-height:0; aspect-ratio:4/5}
+  .fit-over{padding:90px 20px 22px} .fit-s{margin-left:46px}
+  .fit-side{padding:30px 16px 40px; gap:20px} .fit-lead{font-size:22px}
+  .fit-cards{grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px} .fc-d b{font-size:11.5px} .fc-d small{display:none}
+  .fit-side .btn{align-self:stretch; justify-content:center}
+}
 /* ===== Fotos reais ===== */
 .ph{overflow:hidden}
 .ph > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block}
@@ -609,12 +634,19 @@ body{background:transparent}
     </section>
 
     <section class="fit sec">
-      <div class="ph has-img"><img src="img/p46.webp" alt="Linha fitness WMI: calças flare, tops e macacões" loading="lazy" style="object-position:50% 40%"></div>
-      <div class="fit-copy">
-        <p class="eyebrow">Novidade</p>
-        <h3 class="h2">WMI Fitness</h3>
-        <p>Calça flare de cintura alta, top frente única e macacão tomara que caia. Rosa, nude, preto e azul bebê.</p>
-        <div class="fit-sw"><i style="background:#f29bb3"></i><i style="background:#cbb9a0"></i><i style="background:#1d1a24"></i><i style="background:#a9c9ea"></i></div>
+      <div class="fit-hero" id="fit-hero"><img src="img/p46.webp" alt="Linha fitness WMI: calças flare, tops e macacões" loading="lazy">
+        <div class="fit-over"><p class="fit-eye">Nova linha</p><p class="fit-t">WMI</p><p class="fit-s">Fitness</p></div>
+      </div>
+      <div class="fit-side">
+        <p class="fit-lead">Da academia ao café, com a mesma modelagem que valoriza o corpo.</p>
+        <ul class="fit-feat"><li><b>Cintura alta</b><span>que modela</span></li><li><b>Tecido macio</b><span>que não marca</span></li><li><b>Logo WMI</b><span>bordado</span></li></ul>
+        <p class="fit-pick">Escolha sua cor</p>
+        <div class="fit-cards">
+          <button class="fc" data-o="21% 60%" aria-label="Conjunto Flare Nude"><span class="fc-ph"><img src="img/fit-nude.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#cbb9a0"></i><b>Nude</b><small>Conjunto Flare</small></span></button>
+          <button class="fc" data-o="41% 36%" aria-label="Macacão Flare Preto"><span class="fc-ph"><img src="img/fit-preto.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#1d1a24"></i><b>Preto</b><small>Macacão Flare</small></span></button>
+          <button class="fc" data-o="64% 38%" aria-label="Conjunto Flare Rosa"><span class="fc-ph"><img src="img/fit-rosa.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#f29bb3"></i><b>Rosa</b><small>Conjunto Flare</small></span></button>
+          <button class="fc" data-o="78% 56%" aria-label="Macacão Flare Azul bebê"><span class="fc-ph"><img src="img/fit-azul.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#a9c9ea"></i><b>Azul bebê</b><small>Macacão Flare</small></span></button>
+        </div>
         <a class="btn" href="#produto" data-go="produto" data-p="fit-nude">Conhecer a linha <span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></a>
       </div>
     </section>
@@ -1095,6 +1127,10 @@ body{background:transparent}
     function loop(now){gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000+3);gl.uniform1f(uS,scrollY/innerHeight);gl.uniform1f(uP,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!still)requestAnimationFrame(loop);}
     size();addEventListener("resize",size);requestAnimationFrame(loop);
   })();
+  (function(){ var hero=document.getElementById("fit-hero"); if(!hero) return; var im=hero.querySelector("img");
+    document.querySelectorAll(".fc").forEach(function(c){ c.addEventListener("click",function(){ var on=c.classList.contains("on");
+      document.querySelectorAll(".fc").forEach(function(x){x.classList.remove("on")}); if(on){ hero.classList.remove("z"); return; }
+      c.classList.add("on"); im.style.transformOrigin=c.dataset.o; hero.classList.add("z"); }); }); })();
   var pages = ["home","colecao","produto"];
   function show(pg){
     if(pages.indexOf(pg)<0) pg="home";
