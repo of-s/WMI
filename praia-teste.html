@@ -487,7 +487,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 }
 
 /* ===== TESTE: praia no fundo da página ===== */
-html{background:#e8d9c3}
+html{background:#f6efe6}
 body{background:transparent}
 #beach-bg{position:fixed; inset:0; width:100vw; height:100vh; z-index:-1; display:block}
 .frame{background:transparent}
@@ -500,7 +500,8 @@ body{background:transparent}
 .water{display:none}
 .hero-copy{text-shadow:0 1px 18px rgba(255,250,240,.9)}
 .hero-copy .caps,.hero-copy p{color:#2a201b}
-.cutout img{filter:drop-shadow(0 18px 30px rgba(20,40,50,.35))}
+.cutout img{filter:drop-shadow(0 18px 30px rgba(20,40,50,.25))}
+@container (max-width:700px){ .cutout img{filter:none} }
 </style>
 
 
@@ -1067,18 +1068,18 @@ body{background:transparent}
     "float edge=shore-.02+.07*sw+.012*(fbm(vec2(q.x*6.,t*.2))-.5);",
     "vec3 col;",
     "if(uv.y<edge){float depth=clamp((edge-uv.y)/edge,0.,1.);",
-    " col=mix(vec3(.45,.84,.84),vec3(.10,.52,.68),smoothstep(0.,.35,depth));col=mix(col,vec3(.05,.30,.50),smoothstep(.35,1.,depth));",
-    " col+=cau(vec2(q.x*.8,uv.y*.9+S*.1),t*.4+20.)*(.12+.4*(1.-depth))*vec3(.8,.97,1.);",
+    " col=mix(vec3(.72,.93,.92),vec3(.47,.80,.86),smoothstep(0.,.35,depth));col=mix(col,vec3(.38,.68,.80),smoothstep(.35,1.,depth));",
+    " col+=cau(vec2(q.x*.8,uv.y*.9+S*.1),t*.4+20.)*(.10+.25*(1.-depth))*vec3(.8,.97,1.);",
     " col*=.92+.16*fbm(q*vec2(3.,8.)+vec2(t*.05,-t*.15));",
     " for(int k=0;k<3;k++){float fk=float(k);float wp=fract(t/7.+fk/3.);float wy=edge-.42*(1.-wp)-.02;",
     "  float band=smoothstep(.016,0.,abs(uv.y-wy-.012*sin(q.x*2.5+fk*2.)-.01*(fbm(vec2(q.x*5.,fk))-.5)))*smoothstep(0.,.2,wp)*(1.-smoothstep(.85,1.,wp));",
     "  float lace=smoothstep(.38,.6,fbm(vec2(q.x*18.,(uv.y-wy)*60.)+vec2(fk*7.,0.)));col=mix(col,vec3(.97,.99,1.),band*lace*.85*smoothstep(.0,.3,wp));",
     "  float trail=smoothstep(.0,.03,wy-uv.y)*smoothstep(.09,.0,wy-uv.y)*smoothstep(.62,.8,fbm(vec2(q.x*22.,uv.y*50.)+vec2(fk,-t*.2)));col=mix(col,vec3(.95,.98,1.),trail*.4*wp);}",
     " float d=edge-uv.y;col=mix(col,vec3(.98,.99,1.),clamp(smoothstep(.035,0.,d)*smoothstep(.45,.65,fbm(q*vec2(30.,50.)+vec2(t*.05,-t*.35)))+smoothstep(.008,0.,d),0.,1.));",
-    "}else{vec3 sand=vec3(.93,.86,.76);float wet=1.-smoothstep(edge,shore+.08,uv.y);col=mix(sand,sand*.8,wet*.9);",
+    "}else{vec3 sand=vec3(.97,.93,.87);float wet=1.-smoothstep(edge,shore+.08,uv.y);col=mix(sand,sand*.9,wet*.9);",
     " col=mix(col,vec3(1.),smoothstep(.72,.8,fbm(q*vec2(40.,60.)))*smoothstep(.03,0.,uv.y-edge)*(1.-sw)*.7);",
     " col*=.96+.08*fbm(q*vec2(6.,14.)+S*.3);col+=(h(f)-.5)*.05;}",
-    "gl_FragColor=vec4(col,1.);}"].join("\n");
+    "col=mix(col,vec3(.99,.98,.96),.12);gl_FragColor=vec4(col,1.);}"].join("\n");
     function sh(ty,src){var o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
     var a=sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"),b=sh(gl.FRAGMENT_SHADER,FS); if(!a||!b) return;
     var pr=gl.createProgram();gl.attachShader(pr,a);gl.attachShader(pr,b);gl.linkProgram(pr);gl.useProgram(pr);
