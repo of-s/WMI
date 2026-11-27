@@ -412,6 +412,18 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .rv-prod img{width:34px; height:46px; object-fit:cover; object-position:50% 25%}
 .rv-prod small{font-size:11.5px; letter-spacing:.04em}
 @container (max-width:700px){ .rv-rail > *{flex-basis:84%} .rv-card blockquote{font-size:19px} .rv-sum b{font-size:34px} }
+/* cores em cima da foto (celular) */
+.main-wrap{position:relative; min-width:0}
+.mcol{display:none}
+@container (max-width:700px){
+  .mcol{display:flex; align-items:center; gap:10px; position:absolute; left:12px; right:12px; bottom:12px; z-index:3; padding:8px 10px 8px 16px; border-radius:30px; background:rgba(251,248,245,.9); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 6px 18px rgba(42,32,27,.15)}
+  .mcol-l{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; flex:none}
+  .mcol-sw{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:3px; min-width:0}
+  .mcol-sw::-webkit-scrollbar{display:none}
+  .mcol-sw button{flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(0,0,0,.15); padding:0}
+  .mcol-sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+}
+@container (max-width:700px){ body[data-page="produto"] .wa{bottom:86px} }
 /* lembrete de tamanho na página do produto */
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
@@ -746,7 +758,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <section class="pdp sec">
       <div class="gal">
         <div class="thumbs" id="pdp-thumbs"></div>
-        <div class="ph main has-img" id="pdp-main"></div>
+        <div class="main-wrap"><div class="ph main has-img" id="pdp-main"></div><div class="mcol" id="pdp-colors-m" role="group" aria-label="Cor"></div></div>
       </div>
       <div class="info">
         <span class="badge" id="pdp-badge" style="position:static;display:inline-block;background:var(--cream)">Best seller</span>
@@ -901,6 +913,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     document.getElementById("pdp-pix").textContent=money(Math.floor(p.pr*95)/100)+" no Pix (5% off)";
     document.getElementById("pdp-cor").textContent="Cor: "+p.cor;
     document.getElementById("pdp-colors").innerHTML=P.filter(function(x){return x.f===p.f}).map(function(x){ return '<button data-color="'+x.id+'" aria-pressed="'+(x===p)+'" style="background:'+x.c+'" aria-label="'+x.cor+'"></button>'; }).join("");
+    document.getElementById("pdp-colors-m").innerHTML='<span class="mcol-l">'+p.cor+'</span><span class="mcol-sw">'+document.getElementById("pdp-colors").innerHTML+'</span>';
     document.querySelectorAll(".sizes button").forEach(function(b){b.setAttribute("aria-pressed","false")}); var sw0=document.getElementById("size-warn"); if(sw0) sw0.hidden=true;
     document.getElementById("pdp-desc").textContent=p.d; document.getElementById("lbl-bottom").textContent=p.f==="fit"?"Calça":"Calcinha";
     document.getElementById("st-name").textContent=p.n.replace(/^(Biquíni|Conjunto) /,"");
@@ -1119,6 +1132,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   function show(pg){
     if(pages.indexOf(pg)<0) pg="home";
     document.querySelectorAll("main[data-page]").forEach(function(m){ m.hidden = m.dataset.page!==pg; });
+    document.body.dataset.page=pg;
     document.querySelectorAll(".tool [data-page]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.page===pg); });
   }
   document.addEventListener("click", function(e){
