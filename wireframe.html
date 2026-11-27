@@ -249,6 +249,7 @@ body.no-notes .tag, body.no-notes .note{display:none}
 .chip{border:1px solid var(--line); background:transparent; padding:6px 14px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border-radius:20px}
 .chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
 .edit-tile{grid-column:span 2; position:relative}
+#plp-grid{grid-auto-flow:dense}
 .edit-tile .ph{height:100%; min-height:300px}
 .edit-tile div.cap{position:absolute; left:20px; bottom:20px; background:var(--paper); padding:14px 18px; max-width:70%}
 @container (max-width:700px){
@@ -641,7 +642,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     <section class="wrap sec" style="padding-top:28px">
       <span class="tag">B · Grade de produtos</span>
       <div class="grid" id="plp-grid"></div>
-      <div style="text-align:center;margin-top:36px"><p class="inst">Mostrando 26 produtos</p><button class="btn ghost" style="color:var(--blue-d)">Carregar mais</button></div>
+      <div style="text-align:center;margin-top:36px"><p class="inst">Mostrando 28 produtos</p><button class="btn ghost" style="color:var(--blue-d)">Carregar mais</button></div>
       <div class="note"><b>Coleção</b>Barra de filtros fica fixa ao rolar. Um card editorial no meio da grade quebra a repetição. 4 colunas no desktop, 2 no celular.</div>
     </section>
   </main>
@@ -774,7 +775,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     {id:"amarracao-chocolate", n:"Biquíni Amarração Chocolate", c:"#5a3424", cor:"Chocolate", f:"amr", img:["p39","p40"], b:"New", d:"Cortininha com tira que amarra na cintura e calcinha de amarrar com laço."},
     {id:"rosa-creme", n:"Biquíni Rosa Vivo Creme", c:"#f4b9cf", cor:"Rosa e creme", f:"viv", img:["p36"], b:"", d:"Cortininha rosa bebê com vivo creme e calcinha fio com argolinhas."},
     {id:"balconet-preto", n:"Biquíni Balconet Preto", c:"#141214", cor:"Preto", f:"bal", img:["p54","p53","p56","p50"], b:"New", d:"Top balconet com aro e alcinha fina, calcinha cavada de cós largo. O preto básico que valoriza a marquinha."},
-    {id:"argola-branco", n:"Biquíni Argola Branco", c:"#ffffff", cor:"Branco", f:"arg", img:["p59","p55"], b:"New", d:"Top com aro e argola dourada no centro, calcinha com argolinhas laterais reguláveis."},
+    {id:"argola-branco", n:"Biquíni Argola Branco", c:"#ffffff", cor:"Branco", f:"arg", img:["p59","p64","p65","p66","p55"], b:"New", d:"Top com aro e argola dourada no centro, calcinha com argolinhas laterais reguláveis."},
+    {id:"azul-creme", n:"Biquíni Azul Bebê Vivo Creme", c:"#8fd3ea", cor:"Azul bebê e creme", f:"viv", img:["p61"], b:"New", d:"Cortininha azul bebê com vivo creme e calcinha fio cavada."},
+    {id:"amarelo-creme", n:"Biquíni Amarelo Vivo Creme", c:"#f0e27a", cor:"Amarelo e creme", f:"viv", img:["p63","p62"], b:"New", d:"Cortininha amarelo limão com vivo creme e calcinha fio cavada."},
     {id:"rosa-bebe", n:"Biquíni Rosa Bebê", c:"#f3c3cf", cor:"Rosa bebê", f:"viv", img:["p57","p51"], b:"", d:"Cortininha rosa bebê com vivo rosê e alças reguláveis, calcinha fio cavada."},
     {id:"fit-nude", n:"Conjunto Fitness Flare Nude", c:"#cbb9a0", cor:"Nude", f:"fit", img:["p52","p49","p46"], b:"Fitness", pr:249.9, d:"Top frente única com logo WMI e calça flare de cintura alta que modela. Também em rosa, preto e azul bebê."}
   ];
@@ -793,7 +796,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       '<div class="sw">'+sib.slice(0,5).map(function(x){return '<i style="background:'+x.c+'"></i>'}).join("")+(sib.length>5?'<small class="inst">+'+(sib.length-5)+'</small>':'')+'</div><span class="more">Ver mais</span></a></article>';
   }
   document.getElementById("home-grid").innerHTML = P.filter(function(p){return p.b && p.f!=="fit"}).slice(0,12).map(card).join("");
-  var BK=P.filter(function(p){return p.f!=="fit"}); var plp = BK.map(card); plp.splice(17,0,'<div class="edit-tile" style="grid-column:auto"><div class="ph has-img">'+im("p48","","50% 60%")+'</div><div class="cap"><p class="eyebrow">Detalhe</p><b style="font-family:var(--display);font-size:22px;font-weight:500">Feito para a marquinha</b></div></div>'); plp.splice(5,0,'<div class="edit-tile" style="grid-column:auto"><div class="ph has-img">'+im("p11")+'</div><div class="cap"><p class="eyebrow">Linha Argola</p><b style="font-family:var(--display);font-size:22px;font-weight:500">Detalhe dourado</b></div></div>');
+  var BK=P.filter(function(p){return p.f!=="fit"}); var plp = BK.map(card); plp.splice(17,0,'<div class="edit-tile"><div class="ph has-img">'+im("p48","","50% 60%")+'</div><div class="cap"><p class="eyebrow">Detalhe</p><b style="font-family:var(--display);font-size:22px;font-weight:500">Feito para a marquinha</b></div></div>'); plp.splice(5,0,'<div class="edit-tile"><div class="ph has-img">'+im("p11")+'</div><div class="cap"><p class="eyebrow">Linha Argola</p><b style="font-family:var(--display);font-size:22px;font-weight:500">Detalhe dourado</b></div></div>');
   document.getElementById("plp-grid").innerHTML = plp.join("");
   var cur=P[0];
   function renderPDP(id){
