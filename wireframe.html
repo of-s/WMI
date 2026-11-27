@@ -566,8 +566,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .stp i{font-style:normal; font-size:10px; color:var(--muted); padding-left:7px; width:20px; flex:none}
 .stp button{border:0; background:var(--cream); width:26px; height:32px; font-size:16px; line-height:1; flex:none; color:var(--blue-d)}
 .stp button:active{background:var(--sand)}
-.stp b{flex:1; text-align:center; font-weight:500; font-size:13px; font-variant-numeric:tabular-nums}
-.stp.zero{border-color:#e0a7a3; background:#fbefee} .stp.zero b{color:#b8443f} .stp.low{border-color:#e7c98a; background:#fdf6e6}
+.stp-n{flex:1; min-width:0; width:100%; border:0; background:transparent; text-align:center; font:inherit; font-weight:500; font-size:13px; padding:0; font-variant-numeric:tabular-nums; -moz-appearance:textfield}
+.stp-n::-webkit-outer-spin-button,.stp-n::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.stp-n:focus{outline:2px solid var(--blue); outline-offset:-2px; background:#fff}
+.stp.zero{border-color:#e0a7a3; background:#fbefee} .stp.zero .stp-n{color:#b8443f} .stp.low{border-color:#e7c98a; background:#fdf6e6}
 .rs-st{display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end} .rs-st.busy{opacity:.5; pointer-events:none}
 .rs-st button{border:1px solid var(--line); background:#fff; border-radius:16px; padding:6px 11px; font-size:11.5px}
 .rs-st button[aria-pressed="true"].sv-nova{background:#b07a12; border-color:#b07a12; color:#fff}
@@ -1522,7 +1524,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     if(!L.length){ box.innerHTML='<div class="empty">Nenhum produto encontrado.</div>'; return; }
     box.innerHTML=L.map(function(p){ var s=stockOf(p), e=p.estoque||{};
       function g(k,lab){ return '<div class="ar-g"><span>'+lab+'</span>'+SIZES.map(function(z){ var v=e[k]&&e[k][z]!=null?e[k][z]:""; var cl=v===""?"":(+v<=0?" zero":(+v<=LOW?" low":"")); if(fl==="esgotado"&&!(v!==""&&+v<=0)) cl+=" dim"; if(fl==="baixo"&&!(v!==""&&+v>0&&+v<=LOW)) cl+=" dim";
-        return '<div class="stp'+cl+'"><i>'+z+'</i><button type="button" data-st="-1" data-k="'+k+'" data-z="'+z+'" aria-label="Menos '+lab+' '+z+'">−</button><b>'+(v===""?0:esc(v))+'</b><button type="button" data-st="1" data-k="'+k+'" data-z="'+z+'" aria-label="Mais '+lab+' '+z+'">+</button></div>'; }).join("")+'</div>'; }
+        return '<div class="stp'+cl+'"><i>'+z+'</i><button type="button" data-st="-1" data-k="'+k+'" data-z="'+z+'" aria-label="Menos '+lab+' '+z+'">−</button><input type="number" inputmode="numeric" min="0" class="stp-n" value="'+(v===""?0:esc(v))+'" data-k="'+k+'" data-z="'+z+'" aria-label="Quantidade '+lab+' '+z+'"><button type="button" data-st="1" data-k="'+k+'" data-z="'+z+'" aria-label="Mais '+lab+' '+z+'">+</button></div>'; }).join("")+'</div>'; }
       return '<div class="ar'+(p.ativo===false?' off':'')+'" data-id="'+esc(p.id)+'"><img class="ar-img" src="'+esc(imgSrc(p.img&&p.img[0]))+'" alt="">'+
         '<div class="ar-info"><b>'+esc(p.n)+'</b><small>'+esc(p.cor)+' · '+esc(money(+p.pr||0))+'</small><span class="pill'+(p.ativo===false?' no':'')+'">'+(p.ativo===false?'Desativado':'Na loja')+'</span></div>'+
         '<div class="ar-stock">'+g("top","Top")+g("bot",p.f==="fit"?"Calça":"Calcinha")+'</div>'+
@@ -1534,14 +1536,15 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   admRoot.addEventListener("change",function(e){
     var row=e.target.closest(".ar"); if(!row) return; var p=pById(row.dataset.id); if(!p) return;
     if(e.target.matches("[data-k]")){ var v=Math.max(0,parseInt(e.target.value,10)||0); e.target.value=v; p.estoque=p.estoque||{}; p.estoque[e.target.dataset.k]=Object.assign({},p.estoque[e.target.dataset.k]||{}); p.estoque[e.target.dataset.k][e.target.dataset.z]=v;
-      var lab=e.target.closest(".sz-in"); lab.classList.toggle("zero",v<=0); lab.classList.toggle("low",v===1); saveProd(p).then(function(){ renderKpis(); }); return; }
+      var lab=e.target.closest(".stp"); if(lab){ lab.classList.toggle("zero",v<=0); lab.classList.toggle("low",v>0&&v<=LOW); }
+      var tt=row.querySelector(".ar-tot b"); if(tt) tt.textContent=stockOf(p).t; clearTimeout(p._t); saveProd(p).then(function(){ renderKpis(); }); return; }
     if(e.target.matches('[data-act="ativo"]')){ p.ativo=e.target.checked; saveProd(p); renderList(); renderKpis(); }
   });
   admRoot.addEventListener("click",function(e){
     var tb=e.target.closest("[data-tab]"); if(tb){ admTab=tb.dataset.tab; admRoot.querySelectorAll("[data-tab]").forEach(function(b){ b.setAttribute("aria-selected",String(b===tb)); }); admRoot.querySelectorAll("[data-pane]").forEach(function(pn){ pn.hidden=pn.dataset.pane!==admTab; }); return; }
     var stb=e.target.closest("[data-st]"); if(stb){ var rw=stb.closest(".ar"), pp=pById(rw.dataset.id); if(!pp) return; var k2=stb.dataset.k, z2=stb.dataset.z;
       pp.estoque=pp.estoque||{}; pp.estoque[k2]=Object.assign({},pp.estoque[k2]||{}); var nv=Math.max(0,(+pp.estoque[k2][z2]||0)+(+stb.dataset.st)); pp.estoque[k2][z2]=nv;
-      var box2=stb.parentElement; box2.querySelector("b").textContent=nv; box2.classList.toggle("zero",nv<=0); box2.classList.toggle("low",nv>0&&nv<=LOW); if(admOn){ renderAlert(); }
+      var box2=stb.parentElement; box2.querySelector(".stp-n").value=nv; box2.classList.toggle("zero",nv<=0); box2.classList.toggle("low",nv>0&&nv<=LOW); if(admOn){ renderAlert(); }
       var tt=rw.querySelector(".ar-tot b"); if(tt) tt.textContent=stockOf(pp).t; clearTimeout(pp._t); pp._t=setTimeout(function(){ saveProd(pp).then(function(){ renderKpis(); }); },700); return; }
     var row=e.target.closest(".ar"), act=e.target.closest("[data-act]");
     if(row && act){ var p=pById(row.dataset.id);
@@ -1554,6 +1557,8 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       return; }
   });
   document.getElementById("adm-q").addEventListener("input",renderList);
+  admRoot.addEventListener("focusin",function(e){ if(e.target.classList&&e.target.classList.contains("stp-n")) setTimeout(function(){ e.target.select(); },0); });
+  admRoot.addEventListener("keydown",function(e){ if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("stp-n")){ e.preventDefault(); e.target.blur(); } });
 
   /* editar / novo produto */
   var EDIT=null, EIMG=[];
