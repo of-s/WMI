@@ -549,6 +549,53 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   .rs{grid-template-columns:1fr} .rs-side{align-items:flex-start; flex-direction:row; flex-wrap:wrap} .rs-tot{text-align:left}
   .cp{grid-template-columns:1fr auto}
 }
+/* ===== Painel: prático e legível ===== */
+.adm, .adm-dlg{font-family:var(--sans)}
+.adm-h{font-family:var(--sans); font-weight:400; font-size:clamp(24px,3cqi,32px); letter-spacing:-.005em}
+.kpi b{font-family:var(--sans); font-weight:500; font-size:26px; letter-spacing:-.01em}
+.kpi small{font-size:9.5px}
+.rep-box h3,.adm-dh b{font-family:var(--sans); font-weight:500; font-size:18px}
+.rs-tot{font-family:var(--sans); font-weight:500; font-size:18px}
+.ar-tot b{font-family:var(--sans); font-weight:500; font-size:20px}
+.rk em{font-family:var(--sans); font-size:14px}
+.adm-tabs button{font-size:11.5px; letter-spacing:.08em}
+.chips-f{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; align-items:center}
+.chips-f button{border:1px solid var(--line); background:#fff; border-radius:20px; padding:8px 14px; font-size:12.5px; transition:all .15s}
+.chips-f button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+.stp{display:flex; align-items:center; border:1px solid var(--line); background:#fff; border-radius:8px; overflow:hidden; min-width:0}
+.stp i{font-style:normal; font-size:10px; color:var(--muted); padding-left:7px; width:20px; flex:none}
+.stp button{border:0; background:var(--cream); width:26px; height:32px; font-size:16px; line-height:1; flex:none; color:var(--blue-d)}
+.stp button:active{background:var(--sand)}
+.stp b{flex:1; text-align:center; font-weight:500; font-size:13px; font-variant-numeric:tabular-nums}
+.stp.zero{border-color:#e0a7a3; background:#fbefee} .stp.zero b{color:#b8443f} .stp.low{border-color:#e7c98a; background:#fdf6e6}
+.rs-st{display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end} .rs-st.busy{opacity:.5; pointer-events:none}
+.rs-st button{border:1px solid var(--line); background:#fff; border-radius:16px; padding:6px 11px; font-size:11.5px}
+.rs-st button[aria-pressed="true"].sv-nova{background:#b07a12; border-color:#b07a12; color:#fff}
+.rs-st button[aria-pressed="true"].sv-confirmada{background:var(--blue-d); border-color:var(--blue-d); color:#fff}
+.rs-st button[aria-pressed="true"].sv-entregue{background:#2e7d55; border-color:#2e7d55; color:#fff}
+.rs-st button[aria-pressed="true"].sv-cancelada{background:#9c8f86; border-color:#9c8f86; color:#fff}
+.cf{background:#fff; border:1px solid var(--sand); padding:18px; margin-bottom:16px; display:grid; gap:12px}
+.cf-t{margin:0; font-weight:500; font-size:15px}
+.cf-row{display:grid; grid-template-columns:78px 1fr; gap:10px; align-items:start} .cf-row .chips-f{margin:0}
+.cf-l{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); padding-top:10px}
+.cf-code{display:flex; border:1px solid var(--line)} .cf-code input{flex:1; min-width:0; border:0; padding:9px 12px; font:inherit; text-transform:uppercase; letter-spacing:.08em}
+.cf-code button{border:0; border-left:1px solid var(--line); background:var(--cream); padding:0 14px; font-size:12px}
+.cf-date{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)} .cf-date input{font:inherit; font-size:12px; border:1px solid var(--line); padding:6px 8px; border-radius:16px}
+.cf .btn{justify-self:start}
+.cp.off{opacity:.65} .exp{color:#b8443f}
+.qk{display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; text-transform:none; letter-spacing:0}
+.qk button{border:1px solid var(--line); background:#fff; border-radius:14px; padding:4px 10px; font-size:11.5px; color:var(--ink)}
+.qc button{width:24px; height:24px; padding:0; border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+.pf-cr{display:flex; gap:8px; margin-top:6px} .pf-cr input:first-child{flex:1}
+.fld{display:grid; gap:6px} .fld > span{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)} .fld .chips-f{margin:0}
+@container (max-width:700px){
+  .adm-h{font-size:24px} .adm-kpis{gap:8px} .kpi{padding:12px 14px} .kpi b{font-size:22px}
+  .ar-g{grid-template-columns:50px repeat(4,minmax(0,1fr)); gap:4px} .ar-g > span{font-size:8.5px; letter-spacing:.06em}
+  #adm-f,#adm-rf{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:-14px; padding-inline:14px} #adm-f button,#adm-rf button{flex:none}
+  .stp i{width:auto; padding-left:5px} .stp button{width:22px; height:30px}
+  .rs-st{justify-content:flex-start}
+  .cf-row{grid-template-columns:1fr} .cf-l{padding-top:0}
+}
 /* lembrete de tamanho na página do produto */
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
@@ -951,16 +998,23 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         </nav>
         <p class="adm-note" id="adm-status" hidden></p>
         <div class="adm-pane" data-pane="estoque">
-          <div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar por nome ou cor"><select id="adm-f" aria-label="Filtrar"><option value="">Todos os produtos</option><option value="ativos">Ativos na loja</option><option value="inativos">Desativados</option><option value="baixo">Estoque baixo</option><option value="esgotado">Com tamanho esgotado</option></select><button class="btn" id="adm-new" type="button">+ Novo produto</button></div>
+          <div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar biquíni"><button class="btn" id="adm-new" type="button">+ Novo</button></div>
+          <div class="chips-f" id="adm-f" role="group" aria-label="Filtrar"><button data-v="" aria-pressed="true">Todos</button><button data-v="ativos" aria-pressed="false">Na loja</button><button data-v="inativos" aria-pressed="false">Desativados</button><button data-v="baixo" aria-pressed="false">Acabando</button><button data-v="esgotado" aria-pressed="false">Esgotados</button></div>
           <div class="adm-list" id="adm-list"></div>
         </div>
         <div class="adm-pane" data-pane="reservas" hidden>
-          <div class="adm-bar"><select id="adm-rf" aria-label="Filtrar reservas"><option value="">Todas as reservas</option><option value="nova">Novas</option><option value="confirmada">Confirmadas</option><option value="entregue">Entregues</option><option value="cancelada">Canceladas</option></select></div>
+          <div class="chips-f" id="adm-rf" role="group" aria-label="Filtrar reservas"><button data-v="" aria-pressed="true">Todas</button><button data-v="nova" aria-pressed="false">Novas</button><button data-v="confirmada" aria-pressed="false">Confirmadas</button><button data-v="entregue" aria-pressed="false">Entregues</button><button data-v="cancelada" aria-pressed="false">Canceladas</button></div>
           <div id="adm-res"></div>
         </div>
         <div class="adm-pane" data-pane="relatorio" hidden><div id="adm-rep"></div></div>
         <div class="adm-pane" data-pane="cupons" hidden>
-          <form class="adm-bar" id="cf"><input id="cf-cod" placeholder="Código, ex: VERAO15" required maxlength="20"><input id="cf-pct" type="number" min="1" max="90" placeholder="% de desconto" required><button class="btn" type="submit">Criar cupom</button></form>
+          <form class="cf" id="cf">
+            <p class="cf-t">Novo cupom</p>
+            <div class="cf-row"><span class="cf-l">Código</span><div class="cf-code"><input id="cf-cod" placeholder="VERAO15" required maxlength="20" autocomplete="off"><button type="button" id="cf-gen">Gerar</button></div></div>
+            <div class="cf-row"><span class="cf-l">Desconto</span><div class="chips-f" id="cf-pct"><button type="button" data-v="5" aria-pressed="false">5%</button><button type="button" data-v="10" aria-pressed="true">10%</button><button type="button" data-v="15" aria-pressed="false">15%</button><button type="button" data-v="20" aria-pressed="false">20%</button><button type="button" data-v="30" aria-pressed="false">30%</button></div></div>
+            <div class="cf-row"><span class="cf-l">Validade</span><div class="chips-f" id="cf-val"><button type="button" data-v="7" aria-pressed="false">7 dias</button><button type="button" data-v="15" aria-pressed="false">15 dias</button><button type="button" data-v="30" aria-pressed="true">30 dias</button><button type="button" data-v="0" aria-pressed="false">Sem prazo</button><label class="cf-date">ou até <input type="date" id="cf-date"></label></div></div>
+            <button class="btn" type="submit">Criar cupom</button>
+          </form>
           <div id="adm-cup"></div>
         </div>
       </div>
@@ -970,11 +1024,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <div class="adm-dh"><b id="pf-t">Editar produto</b><button type="button" class="icob x" id="pf-x" aria-label="Fechar">✕</button></div>
         <div class="pf-grid">
           <label>Nome do produto<input id="pf-n" required maxlength="80"></label>
-          <label>Preço (R$)<input id="pf-pr" type="number" min="0" step="0.01" required></label>
-          <label>Nome da cor<input id="pf-cor" required maxlength="40"></label>
-          <label>Cor da bolinha<input id="pf-c" type="color"></label>
-          <label>Linha<select id="pf-f"><option value="tri">Cortininha</option><option value="arg">Argola</option><option value="bal">Balconet</option><option value="viv">Com vivo</option><option value="amr">Amarração</option><option value="tqc">Tomara que caia</option><option value="bra">Edição Brasil</option><option value="fit">Fitness</option></select></label>
-          <label>Etiqueta<select id="pf-b"><option value="">Nenhuma</option><option>New</option><option>Best seller</option><option>Últimas peças</option><option>Conjunto</option><option>Edição Brasil</option><option>Fitness</option><option>Sale</option></select></label>
+          <label>Preço (R$)<input id="pf-pr" type="number" min="0" step="0.01" required><span class="qk" id="pf-prq"><button type="button" data-v="119.90">119,90</button><button type="button" data-v="139.90">139,90</button><button type="button" data-v="159.90">159,90</button><button type="button" data-v="219.90">219,90</button></span></label>
+          <label class="wide">Cor <span class="qk qc" id="pf-cq"></span><span class="pf-cr"><input id="pf-cor" required maxlength="40" placeholder="Nome da cor"><input id="pf-c" type="color" aria-label="Cor da bolinha"></span></label>
+          <div class="wide fld"><span>Linha</span><div class="chips-f" id="pf-f"><button type="button" data-v="tri">Cortininha</button><button type="button" data-v="arg">Argola</button><button type="button" data-v="bal">Balconet</button><button type="button" data-v="viv">Com vivo</button><button type="button" data-v="amr">Amarração</button><button type="button" data-v="tqc">Tomara que caia</button><button type="button" data-v="bra">Edição Brasil</button><button type="button" data-v="fit">Fitness</button></div></div>
+          <div class="wide fld"><span>Etiqueta</span><div class="chips-f" id="pf-b"><button type="button" data-v="">Nenhuma</button><button type="button" data-v="New">New</button><button type="button" data-v="Best seller">Best seller</button><button type="button" data-v="Últimas peças">Últimas peças</button><button type="button" data-v="Conjunto">Conjunto</button><button type="button" data-v="Sale">Sale</button></div></div>
           <label class="wide">Descrição<textarea id="pf-d" rows="3" maxlength="600"></textarea></label>
         </div>
         <p class="pf-l">Fotos <small>(a primeira é a capa)</small></p>
@@ -1330,6 +1383,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   /* ===================== DADOS (banco compartilhado) ===================== */
   var ALL=P.slice(), SEEDED=false, SIZES=["P","M","G","GG"];
   P.forEach(function(p,i){ p.ordem=i; });
+  function hoje(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function addDias(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function fmtD(iso){ var p=String(iso||"").split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : ""; }
   function setMsg(el,txt,err){ el.textContent=txt; el.hidden=!txt; el.classList.toggle("err",!!err); }
   function applyProducts(list){
     ALL=list.slice().sort(function(a,b){ return (a.ordem||0)-(b.ordem||0); });
@@ -1345,14 +1401,15 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     try{ DB=await claude.use("db"); USER=await claude.use("user"); if(USER){ UID=await USER.id(); } }catch(e){ DB=null; }
     if(!DB) return;
     DB.collection("produtos").onSnapshot(function(snap){ if(snap.empty) return; SEEDED=true; applyProducts(snap.docs.map(function(d){ var x=Object.assign({},d.data()); x.id=d.id; return x; })); }, function(){});
-    DB.collection("cupons").onSnapshot(function(snap){ if(snap.empty) return; var m={}; snap.docs.forEach(function(d){ var x=d.data(); m[d.id]={codigo:d.id,pct:+x.pct||0,ativo:x.ativo!==false}; }); CUP=m; CUPS=snap.docs.map(function(d){ return Object.assign({codigo:d.id},d.data()); }); if(admOn) renderCupons(); }, function(){});
+    DB.collection("cupons").onSnapshot(function(snap){ if(snap.empty) return; var m={}; snap.docs.forEach(function(d){ var x=d.data(); m[d.id]={codigo:d.id,pct:+x.pct||0,ativo:x.ativo!==false,validade:x.validade||""}; }); CUP=m; CUPS=snap.docs.map(function(d){ return Object.assign({codigo:d.id},d.data()); }); if(admOn) renderCupons(); }, function(){});
   })();
 
   /* ===================== CUPOM E RESERVA ===================== */
   document.getElementById("cup-form-bag").addEventListener("submit",function(e){ e.preventDefault();
     var code=document.getElementById("cup-in").value.trim().toUpperCase(), m=document.getElementById("cup-msg"), c=CUP[code];
     if(!code){ setMsg(m,"Digite o código do cupom.",true); return; }
-    if(!c || c.ativo===false || !(c.pct>0)){ cupom=null; renderBag(); setMsg(m,"Cupom inválido ou expirado.",true); return; }
+    if(!c || c.ativo===false || !(c.pct>0)){ cupom=null; renderBag(); setMsg(m,"Cupom inválido.",true); return; }
+    if(c.validade && c.validade < hoje()){ cupom=null; renderBag(); setMsg(m,"Este cupom venceu em "+fmtD(c.validade)+".",true); return; }
     cupom={codigo:code,pct:c.pct}; renderBag(); setMsg(m,"Cupom "+code+" aplicado: "+c.pct+"% de desconto.");
   });
   document.getElementById("go-check").addEventListener("click",function(){ var f=document.getElementById("ck"); f.hidden=false; this.hidden=true; document.getElementById("ck-nome").focus(); });
@@ -1377,6 +1434,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   });
 
   /* ===================== PAINEL ===================== */
+  function chipVal(id){ var b=document.querySelector("#"+id+' [aria-pressed="true"]'); return b?b.dataset.v:""; }
+  function chipSet(id,v){ document.querySelectorAll("#"+id+" button").forEach(function(b){ b.setAttribute("aria-pressed",String(b.dataset.v===String(v))); }); }
+  document.addEventListener("click",function(e){ var b=e.target.closest(".chips-f button"); if(!b) return; var g=b.parentElement; if(g.classList.contains("cf-date")) return; chipSet(g.id,b.dataset.v);
+    if(g.id==="adm-f") renderList(); if(g.id==="adm-rf") renderRes(); if(g.id==="cf-val") document.getElementById("cf-date").value=""; });
   var admOn=false, admStarted=false, RES=[], CUPS=[], resUnsub=null, admTab="estoque", wq={};
   var LIB=[]; for(var li=1;li<=66;li++){ if(li!==60&&li!==66) LIB.push("p"+(li<10?"0":"")+li); }
   function stockOf(p){ var e=p.estoque||{}, t=0, zero=0, low=0; ["top","bot"].forEach(function(k){ SIZES.forEach(function(z){ var q=e[k]&&e[k][z]!=null?+e[k][z]:null; if(q===null) return; t+=q; if(q<=0) zero++; else if(q<=1) low++; }); }); return {t:t,zero:zero,low:low,has:!!p.estoque}; }
@@ -1410,14 +1471,14 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     var bd=document.getElementById("adm-badge"); bd.textContent=novas; bd.hidden=!novas;
   }
   function renderList(){
-    var q=(document.getElementById("adm-q").value||"").toLowerCase(), fl=document.getElementById("adm-f").value;
+    var q=(document.getElementById("adm-q").value||"").toLowerCase(), fl=chipVal("adm-f");
     var L=ALL.filter(function(p){ if(q && (p.n+" "+p.cor).toLowerCase().indexOf(q)<0) return false; var s=stockOf(p);
       if(fl==="ativos") return p.ativo!==false; if(fl==="inativos") return p.ativo===false; if(fl==="baixo") return s.low>0; if(fl==="esgotado") return s.zero>0; return true; });
     var box=document.getElementById("adm-list");
     if(!L.length){ box.innerHTML='<div class="empty">Nenhum produto encontrado.</div>'; return; }
     box.innerHTML=L.map(function(p){ var s=stockOf(p), e=p.estoque||{};
       function g(k,lab){ return '<div class="ar-g"><span>'+lab+'</span>'+SIZES.map(function(z){ var v=e[k]&&e[k][z]!=null?e[k][z]:""; var cl=v===""?"":(+v<=0?" zero":(+v<=1?" low":""));
-        return '<label class="sz-in'+cl+'"><i>'+z+'</i><input type="number" min="0" inputmode="numeric" value="'+esc(v)+'" data-k="'+k+'" data-z="'+z+'" aria-label="'+lab+' '+z+'"></label>'; }).join("")+'</div>'; }
+        return '<div class="stp'+cl+'"><i>'+z+'</i><button type="button" data-st="-1" data-k="'+k+'" data-z="'+z+'" aria-label="Menos '+lab+' '+z+'">−</button><b>'+(v===""?0:esc(v))+'</b><button type="button" data-st="1" data-k="'+k+'" data-z="'+z+'" aria-label="Mais '+lab+' '+z+'">+</button></div>'; }).join("")+'</div>'; }
       return '<div class="ar'+(p.ativo===false?' off':'')+'" data-id="'+esc(p.id)+'"><img class="ar-img" src="'+esc(imgSrc(p.img&&p.img[0]))+'" alt="">'+
         '<div class="ar-info"><b>'+esc(p.n)+'</b><small>'+esc(p.cor)+' · '+esc(money(+p.pr||0))+'</small><span class="pill'+(p.ativo===false?' no':'')+'">'+(p.ativo===false?'Desativado':'Na loja')+'</span></div>'+
         '<div class="ar-stock">'+g("top","Top")+g("bot",p.f==="fit"?"Calça":"Calcinha")+'</div>'+
@@ -1434,6 +1495,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   });
   admRoot.addEventListener("click",function(e){
     var tb=e.target.closest("[data-tab]"); if(tb){ admTab=tb.dataset.tab; admRoot.querySelectorAll("[data-tab]").forEach(function(b){ b.setAttribute("aria-selected",String(b===tb)); }); admRoot.querySelectorAll("[data-pane]").forEach(function(pn){ pn.hidden=pn.dataset.pane!==admTab; }); return; }
+    var stb=e.target.closest("[data-st]"); if(stb){ var rw=stb.closest(".ar"), pp=pById(rw.dataset.id); if(!pp) return; var k2=stb.dataset.k, z2=stb.dataset.z;
+      pp.estoque=pp.estoque||{}; pp.estoque[k2]=Object.assign({},pp.estoque[k2]||{}); var nv=Math.max(0,(+pp.estoque[k2][z2]||0)+(+stb.dataset.st)); pp.estoque[k2][z2]=nv;
+      var box2=stb.parentElement; box2.querySelector("b").textContent=nv; box2.classList.toggle("zero",nv<=0); box2.classList.toggle("low",nv===1);
+      var tt=rw.querySelector(".ar-tot b"); if(tt) tt.textContent=stockOf(pp).t; clearTimeout(pp._t); pp._t=setTimeout(function(){ saveProd(pp).then(function(){ renderKpis(); }); },700); return; }
     var row=e.target.closest(".ar"), act=e.target.closest("[data-act]");
     if(row && act){ var p=pById(row.dataset.id);
       if(act.dataset.act==="edit"){ openEdit(p); return; }
@@ -1444,8 +1509,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       if(k==="del"){ if(!cs.classList.contains("sure")){ cs.classList.add("sure"); cs.textContent="Confirmar"; setTimeout(function(){ cs.classList.remove("sure"); cs.textContent="Excluir"; },4000); return; } queueWrite("c-"+c,function(){ return DB.doc("cupons/"+c).delete(); }); }
       return; }
   });
-  document.getElementById("adm-q").addEventListener("input",renderList); document.getElementById("adm-f").addEventListener("change",renderList);
-  document.getElementById("adm-rf").addEventListener("change",renderRes);
+  document.getElementById("adm-q").addEventListener("input",renderList);
 
   /* editar / novo produto */
   var EDIT=null, EIMG=[];
@@ -1454,7 +1518,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     document.getElementById("pf-t").textContent=p?"Editar produto":"Novo produto";
     document.getElementById("pf-n").value=p?p.n:""; document.getElementById("pf-pr").value=p?(+p.pr).toFixed(2):"139.90";
     document.getElementById("pf-cor").value=p?p.cor:""; document.getElementById("pf-c").value=p&&/^#[0-9a-f]{6}$/i.test(p.c)?p.c:"#2e6e97";
-    document.getElementById("pf-f").value=p?p.f:"tri"; document.getElementById("pf-b").value=p?(p.b||""):"New"; document.getElementById("pf-d").value=p?(p.d||""):"";
+    chipSet("pf-f",p?p.f:"tri"); chipSet("pf-b",p?(p.b||""):"New"); document.getElementById("pf-d").value=p?(p.d||""):"";
+    var seen={}, cq=[]; ALL.forEach(function(x){ if(x.cor&&!seen[x.cor]){ seen[x.cor]=1; cq.push(x); } });
+    document.getElementById("pf-cq").innerHTML=cq.slice(0,24).map(function(x){ return '<button type="button" data-cor="'+esc(x.cor)+'" data-hex="'+esc(safeColor(x.c))+'" title="'+esc(x.cor)+'" style="background:'+safeColor(x.c)+'"></button>'; }).join("");
     setMsg(document.getElementById("pf-msg"),""); drawPh();
     if(!document.getElementById("pf-lib").children.length) document.getElementById("pf-lib").innerHTML=LIB.map(function(n){ return '<button type="button" data-add-img="'+n+'"><img src="img/'+n+'.webp" alt="" loading="lazy"></button>'; }).join("");
     document.getElementById("adm-modal").hidden=false; document.getElementById("pf-n").focus(); }
@@ -1462,6 +1528,8 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   document.getElementById("pf-x").onclick=closeEdit; document.getElementById("pf-cancel").onclick=closeEdit;
   document.getElementById("adm-modal").addEventListener("click",function(e){ if(e.target.id==="adm-modal") closeEdit();
     var a=e.target.closest("[data-add-img]"); if(a){ EIMG.push(a.dataset.addImg); drawPh(); }
+    var pq=e.target.closest("#pf-prq button"); if(pq){ document.getElementById("pf-pr").value=pq.dataset.v; }
+    var cqb=e.target.closest("#pf-cq button"); if(cqb){ document.getElementById("pf-cor").value=cqb.dataset.cor; document.getElementById("pf-c").value=/^#[0-9a-f]{6}$/i.test(cqb.dataset.hex)?cqb.dataset.hex:"#cccccc"; }
     var r=e.target.closest("[data-rm-img]"); if(r){ EIMG.splice(+r.dataset.rmImg,1); drawPh(); } });
   document.getElementById("pf-up").addEventListener("change",async function(){ var f=this.files[0], m=document.getElementById("pf-msg"); if(!f||!ASSETS) return;
     setMsg(m,"Enviando foto…"); try{ var r=await ASSETS.upload(f); EIMG.push(r.url); drawPh(); setMsg(m,"Foto enviada."); }catch(e){ setMsg(m,"Não foi possível enviar a foto. Tente uma imagem menor.",true); } this.value=""; });
@@ -1470,7 +1538,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     var n=document.getElementById("pf-n").value.trim();
     var p=EDIT||{id:(n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"produto")+"-"+Date.now().toString(36).slice(-4), ativo:true, ordem:ALL.length, estoque:{top:{P:0,M:0,G:0,GG:0},bot:{P:0,M:0,G:0,GG:0}}};
     p.n=n; p.pr=Math.max(0,+document.getElementById("pf-pr").value||0); p.cor=document.getElementById("pf-cor").value.trim(); p.c=document.getElementById("pf-c").value;
-    p.f=document.getElementById("pf-f").value; p.b=document.getElementById("pf-b").value; p.d=document.getElementById("pf-d").value.trim(); p.img=EIMG.slice();
+    p.f=chipVal("pf-f")||"tri"; p.b=chipVal("pf-b"); p.d=document.getElementById("pf-d").value.trim(); p.img=EIMG.slice();
     if(!EDIT) ALL.push(p);
     saveProd(p).then(function(){ status("“"+p.n+"” salvo."+(EDIT?"":" Lembre de preencher o estoque.")); });
     closeEdit(); renderList(); renderKpis(); });
@@ -1479,16 +1547,16 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   var STN={nova:"Nova",confirmada:"Confirmada",entregue:"Entregue",cancelada:"Cancelada"};
   function fmtDate(iso){ try{ var d=new Date(iso); return d.toLocaleDateString("pt-BR")+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
   function renderRes(){
-    var fl=document.getElementById("adm-rf").value, L=RES.filter(function(r){ return !fl || r.status===fl; }), box=document.getElementById("adm-res");
+    var fl=chipVal("adm-rf"), L=RES.filter(function(r){ return !fl || r.status===fl; }), box=document.getElementById("adm-res");
     if(!L.length){ box.innerHTML='<div class="empty">'+(RES.length?"Nenhuma reserva com esse filtro.":"Ainda não há reservas. Quando uma cliente finalizar a compra, ela aparece aqui.")+'</div>'; return; }
     box.innerHTML=L.map(function(r){ var wa=String(r.wa||"").replace(/\D/g,"");
       return '<div class="rs"><div><div class="rs-h"><b>'+esc(r.nome)+'</b><small>'+esc(fmtDate(r.data))+'</small><small class="st-'+esc(r.status)+'">● '+esc(STN[r.status]||r.status)+'</small></div>'+
         '<small>WhatsApp: <span style="user-select:all">'+esc(wa)+'</span> · <a href="https://wa.me/55'+esc(wa)+'" target="_blank" rel="noopener">abrir conversa</a></small>'+
         '<ul>'+(r.itens||[]).map(function(it){ return '<li>'+esc(it.q)+'× '+esc(it.n)+' · '+esc(it.v)+'</li>'; }).join("")+'</ul>'+(r.cupom?'<small>Cupom: '+esc(r.cupom)+'</small>':'')+'</div>'+
-        '<div class="rs-side"><div class="rs-tot">'+esc(money(+r.total||0))+'</div><select data-res="'+esc(r.uid)+'|'+esc(r.id)+'" aria-label="Status">'+Object.keys(STN).map(function(k){ return '<option value="'+k+'"'+(k===r.status?' selected':'')+'>'+STN[k]+'</option>'; }).join("")+'</select>'+(r.baixa?'<small class="saved">Baixa no estoque feita</small>':'')+'</div></div>'; }).join("");
+        '<div class="rs-side"><div class="rs-tot">'+esc(money(+r.total||0))+'</div><div class="rs-st" data-res="'+esc(r.uid)+'|'+esc(r.id)+'">'+Object.keys(STN).map(function(k){ return '<button type="button" data-sv="'+k+'" class="sv-'+k+'" aria-pressed="'+(k===r.status)+'">'+STN[k]+'</button>'; }).join("")+'</div>'+(r.baixa?'<small class="saved">Baixa no estoque feita</small>':'')+'</div></div>'; }).join("");
   }
-  document.getElementById("adm-res").addEventListener("change",async function(e){ var sel=e.target.closest("[data-res]"); if(!sel) return;
-    var k=sel.dataset.res.split("|"), uid=k[0], pid=k[1], novo=sel.value; sel.disabled=true;
+  document.getElementById("adm-res").addEventListener("click",async function(e){ var bt=e.target.closest("[data-sv]"); if(!bt || bt.getAttribute("aria-pressed")==="true") return; var sel=bt.parentElement;
+    var k=sel.dataset.res.split("|"), uid=k[0], pid=k[1], novo=bt.dataset.sv; sel.classList.add("busy"); sel.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",String(x===bt)); });
     try{
       var ref=DB.doc("reservas/"+uid), snap=await ref.get(); if(!snap.exists) throw 0; var body=Object.assign({},snap.data()), peds=(body.pedidos||[]).map(function(x){return Object.assign({},x)});
       var pd=peds.filter(function(x){return x.id===pid})[0]; if(!pd) throw 0;
@@ -1498,7 +1566,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         [["top",it.ts],["bot",it.bs]].forEach(function(a){ if(!a[1]||SIZES.indexOf(a[1])<0) return; p.estoque[a[0]]=Object.assign({},p.estoque[a[0]]||{}); p.estoque[a[0]][a[1]]=Math.max(0,(+p.estoque[a[0]][a[1]]||0)+delta*(+it.q||1)); });
         await saveProd(p); } status(delta<0?"Reserva confirmada e estoque atualizado.":"Peças devolvidas ao estoque."); renderList(); }
     }catch(err){ status("Não foi possível mudar o status agora. Tente de novo."); }
-    sel.disabled=false; });
+    sel.classList.remove("busy"); });
 
   /* relatório */
   function renderRep(){
@@ -1514,11 +1582,15 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   }
   /* cupons */
   function renderCupons(){ if(!admOn) return; var box=document.getElementById("adm-cup");
-    box.innerHTML = CUPS.length? CUPS.map(function(c){ return '<div class="cp"><div><b>'+esc(c.codigo)+'</b> <small class="ck-s">'+esc(c.pct)+'% de desconto</small></div><label class="tg"><input type="checkbox" data-cup-t="'+esc(c.codigo)+'"'+(c.ativo===false?'':' checked')+'> Ativo</label><span></span><div class="ar-act"><button type="button" class="danger" data-cup="'+esc(c.codigo)+'" data-do="del">Excluir</button></div></div>'; }).join("") : '<div class="empty">Nenhum cupom criado ainda.</div>'; }
+    box.innerHTML = CUPS.length? CUPS.map(function(c){ var venc=c.validade&&c.validade<hoje(); return '<div class="cp'+(venc?' off':'')+'"><div><b>'+esc(c.codigo)+'</b> <small class="ck-s">'+esc(c.pct)+'% · '+(c.validade?(venc?'<span class="exp">venceu em '+esc(fmtD(c.validade))+'</span>':'válido até '+esc(fmtD(c.validade))):'sem prazo')+'</small></div><label class="tg"><input type="checkbox" data-cup-t="'+esc(c.codigo)+'"'+(c.ativo===false?'':' checked')+'> Ativo</label><span></span><div class="ar-act"><button type="button" class="danger" data-cup="'+esc(c.codigo)+'" data-do="del">Excluir</button></div></div>'; }).join("") : '<div class="empty">Nenhum cupom criado ainda.</div>'; }
   document.getElementById("adm-cup").addEventListener("change",function(e){ var t=e.target.closest("[data-cup-t]"); if(!t) return; var c=t.dataset.cupT; queueWrite("c-"+c,function(){ return DB.doc("cupons/"+c).update({ativo:t.checked}); }); });
-  document.getElementById("cf").addEventListener("submit",function(e){ e.preventDefault(); var c=document.getElementById("cf-cod").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""), pct=Math.min(90,Math.max(1,parseInt(document.getElementById("cf-pct").value,10)||0));
-    if(!c){ status("Use só letras e números no código do cupom."); return; }
-    queueWrite("c-"+c,function(){ return DB.doc("cupons/"+c).set({pct:pct,ativo:true}); }).then(function(){ status("Cupom "+c+" criado."); }); this.reset(); });
+  document.getElementById("cf-gen").addEventListener("click",function(){ var w=["VERAO","PRAIA","WMI","SOL","BRONZE"], pct=chipVal("cf-pct")||"10"; document.getElementById("cf-cod").value=w[Math.floor(Math.random()*w.length)]+pct+Math.random().toString(36).slice(2,4).toUpperCase(); });
+  document.getElementById("cf-date").addEventListener("change",function(){ if(this.value) chipSet("cf-val","x"); });
+  document.getElementById("cf").addEventListener("submit",function(e){ e.preventDefault(); var c=document.getElementById("cf-cod").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""), pct=+chipVal("cf-pct")||10;
+    if(!c){ status("Escreva um código ou toque em Gerar."); return; }
+    var dt=document.getElementById("cf-date").value, dv=chipVal("cf-val"), val = dt ? dt : (dv&&dv!=="0"&&dv!=="x" ? addDias(+dv) : "");
+    queueWrite("c-"+c,function(){ return DB.doc("cupons/"+c).set({pct:pct,ativo:true,validade:val}); }).then(function(){ status("Cupom "+c+" criado: "+pct+"%"+(val?" até "+fmtD(val):" sem prazo")+"."); });
+    document.getElementById("cf-cod").value=""; document.getElementById("cf-date").value=""; chipSet("cf-val","30"); });
   var pages = ["home","colecao","produto","admin"];
   function show(pg){
     if(pages.indexOf(pg)<0) pg="home";
