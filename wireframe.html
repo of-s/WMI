@@ -1,5 +1,4 @@
-<title>WMI Beachwear Wireframe</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>WMI Beachwear</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -16,9 +15,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--desk); color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.5;
-  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:0 48px}
-body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--ink)}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.5}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--cream)}
 button{font:inherit; color:inherit; cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
 a{color:inherit}
@@ -35,10 +33,7 @@ a{color:inherit}
 .tool .grp{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
 
 /* ===== Moldura do site ===== */
-.frame{max-width:1280px; margin:0 auto; background:var(--paper); container-type:inline-size;
-  box-shadow:0 1px 0 rgba(0,0,0,.05), 0 20px 50px -20px rgba(42,32,27,.35); transition:max-width .35s ease}
-.frame.mobile{max-width:390px; border-radius:28px; overflow:hidden; border:8px solid var(--ink)}
-@media (prefers-reduced-motion:reduce){.frame{transition:none}}
+.frame{background:var(--paper); container-type:inline-size; overflow-x:clip}
 
 /* Anotações */
 .sec{position:relative}
@@ -77,7 +72,7 @@ body.no-notes .tag, body.no-notes .note{display:none}
 @container (max-width:700px){ .announce span:not(:first-child){display:none} }
 
 /* ===== 02 Header ===== */
-.header{background:var(--cream); border-bottom:1px solid var(--sand)}
+.header{background:var(--cream); border-bottom:1px solid var(--sand); position:sticky; top:env(safe-area-inset-top,0px); z-index:20}
 .hbar{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:18px 40px 10px}
 .hl,.hr{display:flex; gap:18px; align-items:center}
 .hr{justify-content:flex-end}
@@ -98,13 +93,13 @@ body.no-notes .tag, body.no-notes .note{display:none}
 }
 
 /* ===== 03 Hero ===== */
-.hero{position:relative; display:grid; grid-template-columns:1.05fr 1fr; min-height:540px; isolation:isolate}
+.hero{position:relative; overflow:clip; overflow-clip-margin:40px; display:grid; grid-template-columns:1.05fr 1fr; min-height:540px; isolation:isolate}
 .hero-bg{position:absolute; inset:0; z-index:-1; overflow:hidden; background:radial-gradient(120% 100% at 25% 15%, #F1E7DC 0%, #E6D6C6 55%, #DCC8B5 100%)}
 .palm{position:absolute; inset:-4%; width:108%; height:108%; transform-origin:0 0; animation:palm 9s ease-in-out infinite alternate}
 @keyframes palm{from{transform:rotate(-1deg)} to{transform:rotate(1.2deg) translateX(10px)}}
 .hero-bg i{position:absolute; left:50%; bottom:14px; font-style:normal; font-family:var(--mono); font-size:10px; color:var(--muted); background:var(--paper); padding:2px 6px; border-radius:2px}
 .cutout{position:absolute; z-index:2; left:8%; width:38%; max-width:460px; top:-22px; bottom:0; display:flex; align-items:flex-end; justify-content:center}
-.cutout img{display:block; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:bottom center; filter:drop-shadow(0 18px 24px rgba(58,29,16,.18))}
+.cutout img{display:block; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:bottom center; filter:drop-shadow(-6px 0 18px rgba(58,29,16,.12))}
 .hero-copy{grid-column:2; position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:48px 32px}
 .hero-copy .caps{letter-spacing:.42em; font-size:12px}
 .hero-copy .summer{letter-spacing:-.01em; text-transform:none; max-width:none; font-family:var(--display); font-weight:500; color:var(--cocoa); font-size:clamp(64px,10cqi,128px); line-height:.85; margin:14px 0 0; letter-spacing:-.01em}
@@ -244,7 +239,7 @@ body.no-notes .tag, body.no-notes .note{display:none}
 .plp-head{display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:24px; padding:16px 40px 28px}
 .plp-head h2{font-family:var(--display); font-weight:500; font-size:clamp(38px,5cqi,60px); margin:0; line-height:1}
 .plp-head p{margin:0; color:var(--muted); max-width:46ch; justify-self:end}
-.filters{position:sticky; top:0; z-index:3; background:var(--paper); border-block:1px solid var(--sand); padding:12px 40px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+.filters{position:relative; background:var(--paper); border-block:1px solid var(--sand); padding:12px 40px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
 .chips{display:flex; gap:8px; flex-wrap:wrap}
 .chip{border:1px solid var(--line); background:transparent; padding:6px 14px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border-radius:20px}
 .chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
@@ -330,6 +325,12 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 .bag-foot{padding:16px 20px 20px; border-top:1px solid var(--sand); display:grid; gap:8px}
 .bag-foot .row{display:flex; justify-content:space-between; font-size:15px}
 .linkb{background:none; border:0; text-decoration:underline; font-size:12px; color:var(--muted)}
+/* header encolhe ao rolar */
+.hbar,.logo strong{transition:padding .25s, font-size .25s}
+.header.shrink .hbar{padding-top:8px; padding-bottom:4px}
+.header.shrink .logo svg,.header.shrink .logo em{display:none}
+.header.shrink .logo strong{font-size:26px}
+.header.shrink .nav{padding-bottom:10px}
 /* ===== Fitness ===== */
 .fit{display:grid; grid-template-columns:1.1fr 1fr; background:var(--cream)}
 .fit .ph{min-height:560px}
@@ -422,21 +423,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 }
 </style>
 
-<header class="tool">
-  <h1>WMI BEACHWEAR <span>/ wireframe v1 · baixa fidelidade</span></h1>
-  <div class="grp">
-    <div class="seg" role="group" aria-label="Página">
-      <button id="t-home" data-page="home" aria-pressed="true">Home</button>
-      <button id="t-colecao" data-page="colecao" aria-pressed="false">Coleção</button>
-      <button id="t-produto" data-page="produto" aria-pressed="false">Produto</button>
-    </div>
-    <div class="seg" role="group" aria-label="Tamanho da tela">
-      <button id="v-desk" data-view="desk" aria-pressed="true">Desktop</button>
-      <button id="v-mob" data-view="mob" aria-pressed="false">Celular</button>
-    </div>
-    <div class="seg"><button id="notes" aria-pressed="true">Notas</button></div>
-  </div>
-</header>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bikini" viewBox="0 0 24 24">
 <path d="M2.5 10.2Q12 8.6 21.5 10.2" fill="none" stroke="#2E6E97" stroke-width=".9" stroke-linecap="round"/>
@@ -455,7 +442,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
   <!-- 02 HEADER -->
   <header class="header sec">
-    <span class="tag">02 · Header fixo</span>
     <div class="hbar">
       <div class="hl">
         <button class="icob" id="open-menu" aria-label="Abrir menu"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -475,14 +461,12 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       <a href="#colecao" data-go="colecao">New In</a><a href="#colecao" data-go="colecao">Biquínis</a><a href="#colecao" data-go="colecao">Marquinha</a>
       <a href="#colecao" data-go="colecao">Tomara que caia</a><a href="#colecao" data-go="colecao">Best Sellers</a><a href="#produto" data-go="produto" data-p="fit-nude">Fitness</a><a href="#colecao" data-go="colecao" class="sale">Sale</a>
     </nav>
-    <div class="note"><b>Header</b>Logo centralizado, ícones finos. Ao rolar, encolhe e fica fixo. No celular o menu vira gaveta lateral com fotos das categorias.</div>
   </header>
 
   <!-- ===================== HOME ===================== -->
   <main data-page="home">
 
     <section class="hero sec">
-      <span class="tag">03 · Hero em carrossel</span>
       <div class="hero-bg" aria-hidden="true"><svg class="palm" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs><g filter="url(#soft)" fill="#7a5d48" stroke="#7a5d48"><g opacity=".22"><path d="M-40 -30 L-15 -16 L8 -1 L31 16 L53 33 L74 52 L94 73 L113 94 L131 116 L148 140 L164 164 L178 190 L192 216 L204 244 L214 272 L224 301 L231 330 L238 360 L243 391 L246 423 L248 454 L249 487 L247 519" stroke-width="6" fill="none"/><ellipse cx="57" cy="-30" rx="57" ry="10" transform="rotate(-31 57 -30)"/><ellipse cx="5" cy="56" rx="57" ry="10" transform="rotate(93 5 56)"/><ellipse cx="98" cy="-22" rx="77" ry="10" transform="rotate(-29 98 -22)"/><ellipse cx="25" cy="92" rx="77" ry="10" transform="rotate(95 25 92)"/><ellipse cx="137" cy="-11" rx="95" ry="10" transform="rotate(-28 137 -11)"/><ellipse cx="43" cy="127" rx="95" ry="10" transform="rotate(96 43 127)"/><ellipse cx="173" cy="4" rx="110" ry="11" transform="rotate(-26 173 4)"/><ellipse cx="59" cy="162" rx="110" ry="11" transform="rotate(98 59 162)"/><ellipse cx="207" cy="21" rx="124" ry="11" transform="rotate(-25 207 21)"/><ellipse cx="74" cy="195" rx="124" ry="11" transform="rotate(99 74 195)"/><ellipse cx="237" cy="42" rx="134" ry="12" transform="rotate(-23 237 42)"/><ellipse cx="88" cy="225" rx="134" ry="12" transform="rotate(101 88 225)"/><ellipse cx="263" cy="65" rx="141" ry="12" transform="rotate(-21 263 65)"/><ellipse cx="101" cy="254" rx="141" ry="12" transform="rotate(103 101 254)"/><ellipse cx="284" cy="91" rx="145" ry="12" transform="rotate(-20 284 91)"/><ellipse cx="113" cy="280" rx="145" ry="12" transform="rotate(104 113 280)"/><ellipse cx="301" cy="119" rx="145" ry="13" transform="rotate(-18 301 119)"/><ellipse cx="125" cy="304" rx="145" ry="13" transform="rotate(106 125 304)"/><ellipse cx="314" cy="149" rx="142" ry="13" transform="rotate(-17 314 149)"/><ellipse cx="137" cy="325" rx="142" ry="13" transform="rotate(107 137 325)"/><ellipse cx="322" cy="181" rx="135" ry="13" transform="rotate(-15 322 181)"/><ellipse cx="148" cy="344" rx="135" ry="13" transform="rotate(109 148 344)"/><ellipse cx="325" cy="214" rx="125" ry="14" transform="rotate(-14 325 214)"/><ellipse cx="160" cy="361" rx="125" ry="14" transform="rotate(110 160 361)"/><ellipse cx="324" cy="248" rx="112" ry="14" transform="rotate(-12 324 248)"/><ellipse cx="172" cy="376" rx="112" ry="14" transform="rotate(112 172 376)"/><ellipse cx="319" cy="283" rx="97" ry="14" transform="rotate(-11 319 283)"/><ellipse cx="185" cy="389" rx="97" ry="14" transform="rotate(113 185 389)"/><ellipse cx="309" cy="318" rx="79" ry="15" transform="rotate(-9 309 318)"/><ellipse cx="198" cy="402" rx="79" ry="15" transform="rotate(115 198 402)"/><ellipse cx="297" cy="353" rx="60" ry="15" transform="rotate(-7 297 353)"/><ellipse cx="211" cy="414" rx="60" ry="15" transform="rotate(117 211 414)"/><ellipse cx="282" cy="387" rx="39" ry="16" transform="rotate(-6 282 387)"/><ellipse cx="224" cy="426" rx="39" ry="16" transform="rotate(118 224 426)"/><ellipse cx="264" cy="421" rx="18" ry="16" transform="rotate(-4 264 421)"/><ellipse cx="237" cy="438" rx="18" ry="16" transform="rotate(120 237 438)"/><ellipse cx="263" cy="454" rx="15" ry="16" transform="rotate(-3 263 454)"/><ellipse cx="240" cy="467" rx="15" ry="16" transform="rotate(121 240 467)"/><ellipse cx="264" cy="486" rx="15" ry="17" transform="rotate(-1 264 486)"/><ellipse cx="240" cy="499" rx="15" ry="17" transform="rotate(123 240 499)"/></g><g opacity=".15"><path d="M40 -60 L51 -39 L60 -17 L68 5 L75 28 L81 51 L85 74 L89 98 L91 122 L91 146 L91 171 L89 195 L86 220 L81 245 L75 269 L68 293 L60 318 L50 342 L39 365 L27 389 L13 412 L-2 435 L-18 457" stroke-width="6" fill="none"/><ellipse cx="110" cy="-14" rx="50" ry="10" transform="rotate(3 110 -14)"/><ellipse cx="30" cy="23" rx="50" ry="10" transform="rotate(127 30 23)"/><ellipse cx="134" cy="11" rx="67" ry="10" transform="rotate(5 134 11)"/><ellipse cx="26" cy="57" rx="67" ry="10" transform="rotate(129 26 57)"/><ellipse cx="156" cy="37" rx="82" ry="10" transform="rotate(6 156 37)"/><ellipse cx="22" cy="90" rx="82" ry="10" transform="rotate(130 22 90)"/><ellipse cx="175" cy="64" rx="95" ry="11" transform="rotate(8 175 64)"/><ellipse cx="17" cy="122" rx="95" ry="11" transform="rotate(132 17 122)"/><ellipse cx="190" cy="92" rx="106" ry="11" transform="rotate(9 190 92)"/><ellipse cx="12" cy="151" rx="106" ry="11" transform="rotate(133 12 151)"/><ellipse cx="201" cy="120" rx="115" ry="12" transform="rotate(11 201 120)"/><ellipse cx="8" cy="179" rx="115" ry="12" transform="rotate(135 8 179)"/><ellipse cx="208" cy="148" rx="121" ry="12" transform="rotate(13 208 148)"/><ellipse cx="3" cy="205" rx="121" ry="12" transform="rotate(137 3 205)"/><ellipse cx="211" cy="177" rx="124" ry="12" transform="rotate(14 211 177)"/><ellipse cx="-1" cy="229" rx="124" ry="12" transform="rotate(138 -1 229)"/><ellipse cx="210" cy="204" rx="124" ry="13" transform="rotate(16 210 204)"/><ellipse cx="-4" cy="251" rx="124" ry="13" transform="rotate(140 -4 251)"/><ellipse cx="205" cy="231" rx="121" ry="13" transform="rotate(17 205 231)"/><ellipse cx="-6" cy="271" rx="121" ry="13" transform="rotate(141 -6 271)"/><ellipse cx="195" cy="257" rx="116" ry="13" transform="rotate(19 195 257)"/><ellipse cx="-6" cy="290" rx="116" ry="13" transform="rotate(143 -6 290)"/><ellipse cx="182" cy="282" rx="107" ry="14" transform="rotate(20 182 282)"/><ellipse cx="-6" cy="307" rx="107" ry="14" transform="rotate(144 -6 307)"/><ellipse cx="165" cy="305" rx="96" ry="14" transform="rotate(22 165 305)"/><ellipse cx="-5" cy="323" rx="96" ry="14" transform="rotate(146 -5 323)"/><ellipse cx="145" cy="327" rx="84" ry="14" transform="rotate(23 145 327)"/><ellipse cx="-2" cy="338" rx="84" ry="14" transform="rotate(147 -2 338)"/><ellipse cx="122" cy="347" rx="69" ry="15" transform="rotate(25 122 347)"/><ellipse cx="1" cy="353" rx="69" ry="15" transform="rotate(149 1 353)"/><ellipse cx="97" cy="365" rx="52" ry="15" transform="rotate(27 97 365)"/><ellipse cx="4" cy="367" rx="52" ry="15" transform="rotate(151 4 367)"/><ellipse cx="70" cy="382" rx="35" ry="16" transform="rotate(28 70 382)"/><ellipse cx="8" cy="382" rx="35" ry="16" transform="rotate(152 8 382)"/><ellipse cx="42" cy="397" rx="17" ry="16" transform="rotate(30 42 397)"/><ellipse cx="11" cy="397" rx="17" ry="16" transform="rotate(154 11 397)"/><ellipse cx="26" cy="420" rx="15" ry="16" transform="rotate(31 26 420)"/><ellipse cx="-0" cy="418" rx="15" ry="16" transform="rotate(155 -0 418)"/><ellipse cx="11" cy="443" rx="15" ry="17" transform="rotate(33 11 443)"/><ellipse cx="-15" cy="441" rx="15" ry="17" transform="rotate(157 -15 441)"/></g><g opacity=".12"><path d="M1240 -40 L1219 -29 L1198 -19 L1176 -10 L1153 -2 L1131 5 L1107 10 L1084 14 L1060 17 L1035 18 L1011 19 L986 18 L962 15 L937 12 L912 7 L888 1 L863 -7 L839 -16 L815 -26 L791 -38 L767 -50 L744 -64 L722 -80" stroke-width="6" fill="none"/><ellipse cx="1197" cy="32" rx="50" ry="10" transform="rotate(91 1197 32)"/><ellipse cx="1157" cy="-48" rx="50" ry="10" transform="rotate(215 1157 -48)"/><ellipse cx="1173" cy="57" rx="67" ry="10" transform="rotate(93 1173 57)"/><ellipse cx="1122" cy="-50" rx="67" ry="10" transform="rotate(217 1122 -50)"/><ellipse cx="1147" cy="80" rx="82" ry="10" transform="rotate(94 1147 80)"/><ellipse cx="1089" cy="-52" rx="82" ry="10" transform="rotate(218 1089 -52)"/><ellipse cx="1121" cy="99" rx="95" ry="11" transform="rotate(96 1121 99)"/><ellipse cx="1058" cy="-56" rx="95" ry="11" transform="rotate(220 1058 -56)"/><ellipse cx="1094" cy="115" rx="106" ry="11" transform="rotate(97 1094 115)"/><ellipse cx="1028" cy="-60" rx="106" ry="11" transform="rotate(221 1028 -60)"/><ellipse cx="1066" cy="127" rx="115" ry="12" transform="rotate(99 1066 127)"/><ellipse cx="1000" cy="-64" rx="115" ry="12" transform="rotate(223 1000 -64)"/><ellipse cx="1038" cy="135" rx="121" ry="12" transform="rotate(101 1038 135)"/><ellipse cx="974" cy="-68" rx="121" ry="12" transform="rotate(225 974 -68)"/><ellipse cx="1010" cy="139" rx="124" ry="12" transform="rotate(102 1010 139)"/><ellipse cx="950" cy="-71" rx="124" ry="12" transform="rotate(226 950 -71)"/><ellipse cx="982" cy="139" rx="124" ry="13" transform="rotate(104 982 139)"/><ellipse cx="928" cy="-73" rx="124" ry="13" transform="rotate(228 928 -73)"/><ellipse cx="955" cy="135" rx="121" ry="13" transform="rotate(105 955 135)"/><ellipse cx="907" cy="-74" rx="121" ry="13" transform="rotate(229 907 -74)"/><ellipse cx="928" cy="126" rx="116" ry="13" transform="rotate(107 928 126)"/><ellipse cx="889" cy="-74" rx="116" ry="13" transform="rotate(231 889 -74)"/><ellipse cx="903" cy="114" rx="107" ry="14" transform="rotate(108 903 114)"/><ellipse cx="872" cy="-73" rx="107" ry="14" transform="rotate(232 872 -73)"/><ellipse cx="880" cy="98" rx="96" ry="14" transform="rotate(110 880 98)"/><ellipse cx="856" cy="-71" rx="96" ry="14" transform="rotate(234 856 -71)"/><ellipse cx="857" cy="78" rx="84" ry="14" transform="rotate(111 857 78)"/><ellipse cx="840" cy="-68" rx="84" ry="14" transform="rotate(235 840 -68)"/><ellipse cx="836" cy="56" rx="69" ry="15" transform="rotate(113 836 56)"/><ellipse cx="826" cy="-65" rx="69" ry="15" transform="rotate(237 826 -65)"/><ellipse cx="817" cy="32" rx="52" ry="15" transform="rotate(115 817 32)"/><ellipse cx="812" cy="-61" rx="52" ry="15" transform="rotate(239 812 -61)"/><ellipse cx="799" cy="5" rx="35" ry="16" transform="rotate(116 799 5)"/><ellipse cx="797" cy="-57" rx="35" ry="16" transform="rotate(240 797 -57)"/><ellipse cx="783" cy="-22" rx="17" ry="16" transform="rotate(118 783 -22)"/><ellipse cx="783" cy="-53" rx="17" ry="16" transform="rotate(242 783 -53)"/><ellipse cx="760" cy="-37" rx="15" ry="16" transform="rotate(119 760 -37)"/><ellipse cx="761" cy="-64" rx="15" ry="16" transform="rotate(243 761 -64)"/><ellipse cx="737" cy="-51" rx="15" ry="17" transform="rotate(121 737 -51)"/><ellipse cx="738" cy="-78" rx="15" ry="17" transform="rotate(245 738 -78)"/></g></g></svg></div>
       <div class="cutout"><img src="img/capa-modelo.webp" alt="Modelo usando o Biquíni Minimal Black" width="605" height="995"></div>
       <div class="hero-copy">
@@ -495,11 +479,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
           <button id="d1" aria-pressed="true" aria-label="Slide 1"></button><button id="d2" aria-pressed="false" aria-label="Slide 2"></button><button id="d3" aria-pressed="false" aria-label="Slide 3"></button>
         </div>
       </div>
-      <div class="note"><b>Capa (slide 1)</b>Foto real da modelo recortada sobre fundo areia com sombra de palmeira se mexendo. Slides 2 e 3 seguem o mesmo esquema com outras fotos.</div>
     </section>
 
     <section class="sec">
-      <span class="tag">04 · Atalhos de categoria</span>
       <div class="bubbles">
         <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M20 6l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L20 27.6l-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.4z"/></svg></span>New In</a>
         <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M10 8c0 6 2 9 9 10M30 8c0 6-2 9-9 10M19 18l1 2 1-2M9 26h22l-4 7h-14z"/></svg></span>Biquínis</a>
@@ -508,20 +490,16 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M8 15l6-7h12l6 7-12 17zM8 15h24M16 8l-2 7 6 17 6-17-2-7"/></svg></span>Best Sellers</a>
         <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M10 30L30 10"/><circle cx="13" cy="13" r="3.5"/><circle cx="27" cy="27" r="3.5"/></svg></span>Sale</a>
       </div>
-      <div class="note" style="top:auto;bottom:8px"><b>Atalhos</b>Estilo "stories". No celular rolam de lado. Podem ter foto no lugar do ícone.</div>
     </section>
 
     <section class="wrap sec">
-      <span class="tag">05 · Destaques</span>
       <h2 class="ttl">Destaques da WMI</h2>
       <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail" id="home-grid"></div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
       <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
       <div style="text-align:center;margin-top:32px"><a class="btn ghost" href="#colecao" data-go="colecao" style="color:var(--blue-d)">Ver todos</a></div>
-      <div class="note"><b>Carrossel de produtos</b>Fotos no formato stories (9:16). Arrasta para o lado com o dedo ou o mouse; setas no desktop. 5 por vez no desktop, 2 e um pedaço no celular. Passar o mouse troca para a 2ª foto.</div>
     </section>
 
     <section class="wrap sec" style="padding-top:0">
-      <span class="tag">06 · Escolha por estilo</span>
       <h2 class="ttl">Escolha por estilo</h2>
       <div class="rail-wrap"><div class="rail four styles-rail">
         <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p02.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Biquínis</b></a>
@@ -536,18 +514,15 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     </section>
 
     <section class="water sec"><div class="caustics" aria-hidden="true"></div>
-      <span class="tag">07 · Banner editorial</span>
       <div class="in">
         <p class="big">BRAZILIAN</p>
         <p class="scr">Beachwear</p>
         <p>Moda praia com a essência do verão brasileiro.</p>
         <a class="btn ghost" href="#colecao" data-go="colecao">Ver lançamentos</a>
       </div>
-      <div class="note"><b>Editorial</b>Fundo de água com sombra de palmeira (foto ou vídeo). Respiro entre os blocos de venda.</div>
     </section>
 
     <section class="fit sec">
-      <span class="tag">07b · Linha Fitness</span>
       <div class="ph has-img"><img src="img/p46.webp" alt="Linha fitness WMI: calças flare, tops e macacões" loading="lazy" style="object-position:50% 40%"></div>
       <div class="fit-copy">
         <p class="eyebrow">Novidade</p>
@@ -556,11 +531,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <div class="fit-sw"><i style="background:#f29bb3"></i><i style="background:#cbb9a0"></i><i style="background:#1d1a24"></i><i style="background:#a9c9ea"></i></div>
         <a class="btn" href="#produto" data-go="produto" data-p="fit-nude">Conhecer a linha <span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></a>
       </div>
-      <div class="note"><b>Linha fitness</b>Já tem página de produto do conjunto nude. Faltam fotos individuais das outras cores e os preços reais.</div>
     </section>
 
     <section class="wrap sec">
-      <span class="tag">08 · Compre o look</span>
       <div class="look">
         <div class="ph has-img"><img src="img/p07.webp" alt="" loading="lazy" style="object-position:50% 30%">
           <span class="hot" style="top:40%;left:47%"></span><span class="hot" style="top:47%;left:66%"></span><span class="hot" style="top:66%;left:44%"></span>
@@ -574,11 +547,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
           <a class="btn block" href="#produto" data-go="produto" data-p="argola-rosa" style="margin-top:22px">Ver o conjunto</a>
         </div>
       </div>
-      <div class="note"><b>Compre o look</b>Pontos clicáveis sobre a foto. Ideia muito usada em sites gringos: aumenta o ticket médio. Look com a saia rosa. Preços de top, calcinha e saia são exemplo.</div>
     </section>
 
     <section class="perks sec">
-      <span class="tag">09 · Benefícios</span>
       <div><svg viewBox="0 0 34 34"><path d="M4 16a13 13 0 0 1 26 0zM17 3v28M17 31c0 1.5 3 1.5 3 0"/></svg>Biquínis exclusivos</div>
       <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="6"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7 7l3 3M24 24l3 3M27 7l-3 3M10 24l-3 3"/></svg>Ideal para o bronze</div>
       <div><svg viewBox="0 0 34 34"><path d="M5 13l5-7h14l5 7-12 15zM5 13h24"/></svg>Qualidade premium</div>
@@ -587,27 +558,22 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
     </section>
 
     <section class="wrap sec">
-      <span class="tag">10 · Instagram</span>
       <h2 class="ttl">#wmibeachwear</h2>
       <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail six">
 <div class="ph has-img"><img src="img/p05.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p10.webp" alt="" loading="lazy" style="object-position:50% 25%"></div><div class="ph has-img"><img src="img/p13.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p06.webp" alt="" loading="lazy" style="object-position:50% 40%"></div><div class="ph has-img"><img src="img/p11.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p01.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div class="ph has-img"><img src="img/p14.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p03.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p25.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p18.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p27.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p21.webp" alt="" loading="lazy" style="object-position:50% 30%"></div>
       </div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
-      <div class="note"><b>Prova social</b>Reels e fotos de clientes no formato stories, arrastando para o lado. Cada foto pode levar para o produto marcado.</div>
     </section>
 
     <section class="wrap sec" style="padding-top:0">
-      <span class="tag">11 · Avaliações</span>
       <h2 class="ttl">Quem usa, ama</h2>
       <div class="revs">
         <div class="rev"><span class="stars">★★★★★</span><q>Valoriza muito o corpo e não marca. Já quero de outra cor.</q><small>EXEMPLO · Biquíni Minimal Black · tam. M</small></div>
         <div class="rev"><span class="stars">★★★★★</span><q>Chegou rápido e o tecido é grosso, não fica transparente.</q><small>EXEMPLO · Biquíni Ocean Blue · tam. P</small></div>
         <div class="rev"><span class="stars">★★★★★</span><q>A marquinha ficou perfeita, exatamente como no vídeo.</q><small>EXEMPLO · Marquinha Lemon · tam. G</small></div>
       </div>
-      <div class="note"><b>Avaliações</b>Textos de exemplo. Trocar por avaliações reais da cliente.</div>
     </section>
 
     <section class="news sec">
-      <span class="tag">12 · Clube WMI</span>
       <div class="ph has-img"><img src="img/p10.webp" alt="" loading="lazy" style="object-position:50% 20%"></div>
       <form id="news-form">
         <p class="eyebrow">Clube WMI</p>
@@ -618,7 +584,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
         <button class="btn" type="submit">Quero meu cupom</button>
         <small id="news-msg" class="inst" hidden>Exemplo: aqui aparece o cupom.</small>
       </form>
-      <div class="note"><b>Captação</b>Pode virar pop-up depois de 10s. Definir com a cliente: e-mail, WhatsApp ou os dois.</div>
     </section>
   </main>
 
@@ -626,7 +591,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   <main data-page="colecao" hidden>
     <div class="crumb sec">Início / Biquínis</div>
     <div class="plp-head sec">
-      <span class="tag">A · Topo da coleção</span>
       <h2>Biquínis</h2>
       <p>Modelagens pensadas para o corpo brasileiro, com tecido de toque macio e secagem rápida.</p>
     </div>
@@ -640,10 +604,8 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
       <div class="chips"><button class="chip" id="f-filt" aria-pressed="false">Filtrar ⌄</button><button class="chip" id="f-ord" aria-pressed="false">Ordenar ⌄</button></div>
     </div>
     <section class="wrap sec" style="padding-top:28px">
-      <span class="tag">B · Grade de produtos</span>
       <div class="grid" id="plp-grid"></div>
       <div style="text-align:center;margin-top:36px"><p class="inst">Mostrando 28 produtos</p><button class="btn ghost" style="color:var(--blue-d)">Carregar mais</button></div>
-      <div class="note"><b>Coleção</b>Barra de filtros fica fixa ao rolar. Um card editorial no meio da grade quebra a repetição. 4 colunas no desktop, 2 no celular.</div>
     </section>
   </main>
 
@@ -651,7 +613,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   <main data-page="produto" hidden>
     <div class="crumb" id="pdp-crumb">Início / Biquínis / Minimal Black</div>
     <section class="pdp sec">
-      <span class="tag">A · Galeria + compra</span>
       <div class="gal">
         <div class="thumbs" id="pdp-thumbs"></div>
         <div class="ph main has-img" id="pdp-main"></div>
@@ -697,10 +658,8 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
           <details><summary>Trocas e envio</summary><p>Preencher com a política da loja.</p></details>
         </div>
       </div>
-      <div class="note" style="top:auto;bottom:8px"><b>Produto</b>Top e calcinha com tamanhos separados (padrão das marcas gringas, reduz troca). Tamanho esgotado aparece riscado. No celular, botão de compra fica fixo embaixo.</div>
     </section>
     <section class="wrap sec" style="padding-top:0">
-      <span class="tag">B · Complete o look</span>
       <h2 class="ttl">Complete o look</h2>
       <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail four" id="pdp-grid"></div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
       <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
@@ -710,7 +669,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 
   <!-- 13 FOOTER -->
   <footer class="foot sec">
-    <span class="tag">13 · Rodapé</span>
     <div class="fcols">
       <div><div class="logo" style="color:#fff;text-align:left"><strong>wmibeachwear</strong><em style="color:#cfe3ef">moda praia</em></div><p style="font-size:13px;max-width:30ch">Moda praia com a essência do verão brasileiro.</p></div>
       <div><h4>Loja</h4><ul><li>New In</li><li>Biquínis</li><li>Marquinha</li><li>Sale</li></ul></div>
@@ -897,6 +855,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   }
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeD(); });
   window.addEventListener("resize", function(){ ["menu","bag"].forEach(function(i){ var d=document.getElementById(i); if(!d.hidden) place(d); }); });
+  var hd=document.querySelector(".header"); window.addEventListener("scroll", function(){ hd.classList.toggle("shrink", scrollY>80); }, {passive:true});
   var pages = ["home","colecao","produto"];
   function show(pg){
     if(pages.indexOf(pg)<0) pg="home";
