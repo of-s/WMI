@@ -1,0 +1,1669 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>WMI Beachwear</title>
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Allura&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ferramenta de wireframe (barra fixa) + moldura do site que alterna desktop/celular via container queries */
+:root{
+  --cream:#F4EEE8; --paper:#FBF8F5; --sand:#E6DDD3; --line:#CBBDB0;
+  --ink:#2A201B; --muted:#7B6C61; --blue:#4A8DB7; --blue-d:#2E6E97;
+  --cocoa:#3A1D10; --note:#FFF3BF; --note-ink:#5C4A00; --desk:#D9D2CB;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+  --script:"Allura", "Brush Script MT", cursive;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.5}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--cream)}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+a{color:inherit}
+
+/* ===== Barra da ferramenta ===== */
+.tool{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px))) 24px;
+  padding:10px max(16px, env(safe-area-inset-left,0px)); background:var(--ink); color:var(--cream);
+  display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between}
+.tool h1{margin:0; font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.04em}
+.tool h1 span{color:#B9AEA5}
+.seg{display:flex; gap:2px; background:#43372F; padding:2px; border-radius:6px}
+.seg button{background:none; border:0; color:#D8CEC5; font-family:var(--mono); font-size:11px; padding:5px 10px; border-radius:4px}
+.seg button[aria-pressed="true"]{background:var(--cream); color:var(--ink)}
+.tool .grp{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+
+/* ===== Moldura do site ===== */
+.frame{background:var(--paper); container-type:inline-size; overflow-x:clip}
+
+/* Anotações */
+.sec{position:relative}
+.tag{position:absolute; z-index:5; top:8px; left:8px; font-family:var(--mono); font-size:10px; letter-spacing:.03em;
+  background:var(--ink); color:var(--cream); padding:2px 7px; border-radius:3px; pointer-events:none}
+.note{position:absolute; z-index:5; top:8px; right:8px; max-width:260px; background:var(--note); color:var(--note-ink);
+  font-family:var(--mono); font-size:10.5px; line-height:1.45; padding:8px 10px; border-radius:3px;
+  box-shadow:0 2px 6px rgba(0,0,0,.12); transform:rotate(.6deg)}
+.note b{display:block; font-weight:500; margin-bottom:2px}
+body.no-notes .tag, body.no-notes .note{display:none}
+@container (max-width:700px){ .note{position:static; max-width:none; margin:8px; transform:none} }
+
+/* Placeholder de foto */
+.ph{position:relative; background:
+  linear-gradient(to top right, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)),
+  linear-gradient(to top left, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)), var(--sand);
+  display:grid; place-items:center; max-width:100%}
+.ph > i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--muted); background:var(--paper);
+  padding:2px 6px; border-radius:2px; text-align:center; max-width:80%}
+
+.caps{text-transform:uppercase; letter-spacing:.18em; font-size:11px; font-weight:400}
+.btn{display:inline-flex; align-items:center; gap:10px; background:var(--blue); color:#fff; border:0; padding:13px 26px;
+  text-transform:uppercase; letter-spacing:.2em; font-size:11px; text-decoration:none}
+.btn.ghost{background:transparent; border:1px solid currentColor; color:inherit}
+.btn.block{width:100%; justify-content:center}
+.ttl{display:flex; align-items:center; justify-content:center; gap:28px; margin:0 0 28px; font-family:var(--sans);
+  font-weight:300; font-size:clamp(18px,2.4cqi,26px); letter-spacing:.32em; text-transform:uppercase; text-align:center; text-wrap:balance}
+.ttl::before,.ttl::after{content:""; width:80px; height:1px; background:var(--blue); flex:none}
+@container (max-width:700px){ .ttl{gap:12px; letter-spacing:.2em} .ttl::before,.ttl::after{width:24px} }
+.wrap{padding:56px 40px}
+@container (max-width:700px){ .wrap{padding:40px 16px} }
+
+/* ===== 01 Barra de anúncio ===== */
+.announce{background:var(--blue); color:#fff; display:flex; justify-content:center; gap:40px; padding:9px 16px; font-size:11px; letter-spacing:.14em; text-transform:uppercase}
+.announce span+span::before{content:"·"; margin-right:40px; opacity:.6}
+@container (max-width:700px){ .announce span:not(:first-child){display:none} }
+
+/* ===== 02 Header ===== */
+.header{background:var(--cream); border-bottom:1px solid var(--sand); position:sticky; top:env(safe-area-inset-top,0px); z-index:20}
+.hbar{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:18px 40px 10px}
+.hl,.hr{display:flex; gap:18px; align-items:center}
+.hr{justify-content:flex-end}
+.ico{width:22px; height:22px; flex:none; stroke:var(--ink); fill:none; stroke-width:1.4}
+.cart{position:relative}
+.cart b{position:absolute; top:-6px; right:-8px; background:var(--blue); color:#fff; font-size:9px; width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-weight:500}
+.logo{text-align:center; color:var(--blue-d); line-height:1}
+.logo svg{display:block; margin:0 auto 2px}
+.logo strong{display:block; font-family:var(--display); font-weight:500; font-size:34px; letter-spacing:.01em}
+.logo em{font-family:var(--script); font-style:normal; font-size:20px; color:var(--blue)}
+.nav{display:flex; justify-content:center; flex-wrap:wrap; gap:6px 34px; padding:8px 16px 14px}
+.nav a{text-decoration:none; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase}
+.nav a.sale{color:#B0412E}
+.only-m{display:none}
+@container (max-width:700px){
+  .hbar{padding:14px 16px} .nav,.only-d{display:none} .only-m{display:inline-flex}
+  .logo strong{font-size:24px} .logo em{font-size:16px} .hl,.hr{gap:12px}
+}
+
+/* ===== 03 Hero ===== */
+.hero{position:relative; overflow:clip; display:grid; grid-template-columns:1.05fr 1fr; min-height:640px; isolation:isolate; --lift:72px}
+.hero-bg{position:absolute; inset:var(--lift) 0 0; z-index:-1; overflow:hidden; background:#e9dccb}
+.hero-bg::before{content:""; position:absolute; inset:0; background:url(img/capa-fundo.webp) 18% 55%/cover no-repeat; animation:bgzoom 24s ease-in-out infinite alternate; transform-origin:20% 60%}
+.hero-bg::after{content:""; position:absolute; inset:0; z-index:1; background:radial-gradient(42% 60% at 76% 52%, rgba(250,244,236,.82), rgba(250,244,236,.35) 55%, rgba(250,244,236,0) 80%)}
+@keyframes bgzoom{from{transform:scale(1)} to{transform:scale(1.07)}}
+.hero-gl{position:absolute; inset:-12px; width:calc(100% + 24px); height:calc(100% + 24px); display:block; transform:translate(calc(var(--px,0)*-6px), calc(var(--py,0)*-4px)); transition:transform .6s ease-out}
+.hero-bg.live::before{display:none}
+.palms-wrap{position:absolute; left:-3%; bottom:3%; height:100%; -webkit-mask-image:linear-gradient(#000 80%, transparent 97%); mask-image:linear-gradient(#000 80%, transparent 97%); aspect-ratio:660/600; transform:translate(calc(var(--px,0)*-22px), calc(var(--py,0)*-8px)); transition:transform .6s ease-out; pointer-events:none}
+.palms{width:100%; height:100%; display:block; transform-origin:30% 100%; animation:sway 6s ease-in-out infinite alternate; opacity:.92}
+@keyframes sway{from{transform:rotate(-1.4deg) skewX(.6deg)} to{transform:rotate(1.2deg) skewX(-.8deg)}}
+.cutout{transform:translate(calc(var(--px,0)*8px), 0); transition:transform .6s ease-out}
+.palm{position:absolute; inset:-4%; width:108%; height:108%; transform-origin:0 0; animation:palm 9s ease-in-out infinite alternate}
+@keyframes palm{from{transform:rotate(-1deg)} to{transform:rotate(1.2deg) translateX(10px)}}
+.hero-bg i{position:absolute; left:50%; bottom:14px; font-style:normal; font-family:var(--mono); font-size:10px; color:var(--muted); background:var(--paper); padding:2px 6px; border-radius:2px}
+.cutout{position:absolute; z-index:2; left:8%; width:40%; max-width:500px; top:6px; bottom:0; display:flex; align-items:flex-end; justify-content:center}
+.cutout img{display:block; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:bottom center; filter:drop-shadow(0 10px 22px rgba(58,29,16,.10))}
+.hero-copy{grid-column:2; position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:calc(var(--lift) + 40px) 32px 48px}
+.hero-copy .caps{letter-spacing:.42em; font-size:12px}
+.hero-copy .summer{letter-spacing:-.01em; text-transform:none; max-width:none; font-family:var(--display); font-weight:500; color:var(--cocoa); font-size:clamp(64px,10cqi,128px); line-height:.85; margin:14px 0 0; letter-spacing:-.01em}
+.hero-copy .coll{letter-spacing:0; text-transform:none; max-width:none; font-family:var(--script); color:var(--blue-d); font-size:clamp(46px,6.6cqi,86px); line-height:.8; margin:-10px 0 26px 60px}
+.hero-copy p{letter-spacing:.26em; text-transform:uppercase; font-size:12px; max-width:34ch; margin:0 0 26px}
+.dots{display:flex; gap:8px; justify-content:center; margin-top:30px}
+.dots button{width:9px; height:9px; padding:0; border-radius:50%; border:1px solid var(--blue); background:transparent}
+.dots button[aria-pressed="true"]{background:var(--blue)}
+@container (max-width:700px){
+  .hero{grid-template-columns:1fr; min-height:0; --lift:52px}
+  .hero-bg::before{background-position:22% 0; background-size:auto 470px; animation:none}
+  .palms-wrap{bottom:auto; top:0; height:360px; left:-34%; filter:blur(1.5px)}
+  .hero-gl{filter:none}
+  .cutout{transform:translateX(-50%)}
+  .hero-bg::after{background:linear-gradient(transparent 330px, rgba(250,244,236,.85) 430px, rgba(250,244,236,.95))}
+  .cutout{left:50%; transform:translateX(-50%); width:70%; top:4px; bottom:auto; height:470px}
+  .cutout img{-webkit-mask-image:linear-gradient(#000 82%, transparent); mask-image:linear-gradient(#000 82%, transparent)}
+  .hero-copy{grid-column:1; padding:462px 24px 34px} 
+  .hero-copy .caps{font-size:10px; letter-spacing:.5em; color:var(--muted)}
+  .hero-copy .summer{font-weight:400; font-size:54px; letter-spacing:.06em; margin-top:10px}
+  .hero-copy .coll{font-size:40px; margin:-4px 0 18px 34px}
+  .hero-copy p{font-size:10px; letter-spacing:.2em; line-height:1.9; max-width:30ch; color:#5b4a40; margin-bottom:22px}
+  .hero-copy .btn{padding:11px 22px; font-size:10px; letter-spacing:.24em; background:transparent; color:var(--blue-d); border:1px solid var(--blue-d)}
+  .hero-copy .btn .bkn{filter:none}
+  .dots{margin-top:22px; gap:7px} .dots button{width:6px; height:6px}
+  .cutout img{filter:none}
+  .hero-bg i{left:16px}
+}
+
+/* ===== 04 Categorias em bolha ===== */
+.bubbles{display:flex; justify-content:center; gap:36px; flex-wrap:wrap; padding:36px 16px 8px}
+.bubble{display:flex; flex-direction:column; align-items:center; gap:10px; text-decoration:none; width:96px; text-align:center; font-size:11px; letter-spacing:.12em; text-transform:uppercase}
+.bubble span{width:88px; height:88px; border-radius:50%; background:var(--blue); display:grid; place-items:center}
+.bubble svg{width:40px; height:40px; stroke:#fff; fill:none; stroke-width:1.2}
+@container (max-width:700px){
+  .bubbles{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; gap:14px; padding-inline:16px; scrollbar-width:none}
+  .bubble{width:72px; flex:none; font-size:9.5px} .bubble span{width:66px; height:66px} .bubble svg{width:30px; height:30px}
+}
+
+/* ===== Cards de produto ===== */
+.grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 18px}
+.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (max-width:900px){ .grid.five{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container (max-width:700px){ .grid,.grid.five{grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 10px} }
+.card{min-width:0}
+.card .ph{aspect-ratio:9/16}
+.card{text-align:center}
+.card .sw{justify-content:center}
+.card .more{display:inline-block; margin-top:10px; background:var(--blue); color:#fff; padding:7px 26px; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase}
+.heart{position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.85); border:0; display:grid; place-items:center}
+.heart svg{width:16px; height:16px; stroke:var(--ink); fill:none; stroke-width:1.5}
+.badge{position:absolute; top:10px; left:10px; background:var(--paper); font-size:9.5px; letter-spacing:.16em; padding:3px 8px; text-transform:uppercase}
+.quick{position:absolute; left:8px; right:8px; bottom:8px; background:rgba(251,248,245,.94); padding:8px; text-align:center; font-size:10px; letter-spacing:.14em; text-transform:uppercase; opacity:0; transition:opacity .2s}
+.quick div{display:flex; justify-content:center; gap:6px; margin-top:6px}
+.quick div span{border:1px solid var(--line); min-width:28px; padding:3px 0; font-size:10px}
+.card:hover .quick,.card:focus-within .quick{opacity:1}
+.card h3{font-family:var(--sans); font-weight:500; font-size:13.5px; margin:12px 0 2px}
+.price{font-variant-numeric:tabular-nums; font-size:16px; font-weight:500}
+.inst{font-size:11.5px; color:var(--muted)}
+.sw{display:flex; gap:6px; margin-top:8px}
+.sw i{width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+@container (max-width:700px){ .quick{display:none} .card h3{font-size:12.5px} }
+
+/* ===== Carrossel de arrastar ===== */
+.rail-wrap{position:relative}
+.rail{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; padding-bottom:4px; cursor:grab; overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto}
+.rail.dragging a{pointer-events:none}
+.rail > *{flex:0 0 calc((100% - 4 * 14px) / 5); scroll-snap-align:start}
+.rail.four > *{flex-basis:calc((100% - 3 * 14px) / 4)}
+.rail.six > *{flex-basis:calc((100% - 5 * 14px) / 6)}
+.arrow{position:absolute; top:38%; z-index:3; width:42px; height:42px; border-radius:50%; border:0; background:rgba(251,248,245,.95); box-shadow:0 2px 10px rgba(0,0,0,.15); display:grid; place-items:center; font-size:18px}
+.arrow.prev{left:-12px} .arrow.next{right:-12px}
+.swipe{display:none; text-align:center; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:14px}
+@container (max-width:700px){
+  .rail{gap:10px; margin-inline:-16px; padding-inline:16px; scroll-padding-inline:16px}
+  .rail > *, .rail.four > *{flex-basis:44%}
+  .rail.six > *{flex-basis:40%}
+  .arrow{display:none} .swipe{display:block}
+}
+
+/* ===== 05 Escolha por estilo ===== */
+.styles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.style{position:relative; text-decoration:none; border-radius:14px; overflow:hidden}
+.style .ph{aspect-ratio:9/16}
+.style::after{content:""; position:absolute; inset:50% 0 0; background:linear-gradient(transparent,rgba(42,32,27,.55))}
+.style b{z-index:1}
+.style b{position:absolute; left:0; right:0; bottom:22px; text-align:center; color:#fff; font-weight:400; letter-spacing:.2em; text-transform:uppercase; font-size:13px; text-shadow:0 1px 6px rgba(0,0,0,.35)}
+@container (max-width:700px){ .styles{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} .style b{font-size:11px} }
+
+/* ===== 07 Banner editorial ===== */
+.water{position:relative; color:#fff; text-align:center; background:linear-gradient(160deg,#5E9EC2,#2F6F98 60%,#245a7d)}
+.water .in{padding:80px 16px}
+.water .big{font-family:var(--display); font-weight:400; font-size:clamp(30px,5cqi,58px); letter-spacing:.38em; margin:0; padding-left:.38em}
+.water .scr{text-transform:none; letter-spacing:0; font-family:var(--script); font-size:clamp(48px,7cqi,88px); line-height:.7; margin:-12px 0 22px}
+.water p{letter-spacing:.2em; text-transform:uppercase; font-size:12px; margin:0 0 26px}
+
+/* ===== 08 Shop the look ===== */
+.look{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center}
+.look .ph{aspect-ratio:4/5}
+.hot{position:absolute; width:28px; height:28px; margin:-14px 0 0 -14px; padding:0; border-radius:50%; background:var(--paper); border:6px solid rgba(255,255,255,.6); background-clip:padding-box; box-shadow:0 0 0 1px var(--blue); cursor:pointer; transition:opacity .3s, transform .3s}
+.hot::after{content:""; position:absolute; inset:-10px; border-radius:50%; border:1.5px solid rgba(255,255,255,.9); animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.6); opacity:1} to{transform:scale(1.5); opacity:0}}
+.hot.on{transform:scale(1.15); background:var(--blue); box-shadow:0 0 0 2px #fff}
+.look-ph > img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.look-ph.zoom > img{transform:scale(1.8)}
+.look-ph.zoom .hot:not(.on){opacity:0; pointer-events:none}
+.pop{position:absolute; z-index:4; left:50%; width:min(300px,86%); transform:translateX(-50%); background:rgba(251,248,245,.97); box-shadow:0 14px 34px rgba(42,32,27,.25); padding:12px; display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center; animation:popIn .35s ease both}
+.pop .ph{aspect-ratio:3/4; position:relative}
+.pop b{display:block; font-weight:500; font-size:14px; padding-right:18px}
+.pop .price{font-size:15px; margin-top:2px}
+.pop-go{display:inline-block; margin-top:6px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-d); text-decoration:none}
+.pop-x{position:absolute; top:6px; right:8px; border:0; background:none; font-size:13px; color:var(--muted)}
+@keyframes popIn{from{opacity:0; transform:translate(-50%,10px)}}
+.mini{transition:background .3s} .mini.on{background:var(--cream); outline:1px solid var(--blue); outline-offset:-1px}
+.mini{display:grid; grid-template-columns:72px 1fr auto; gap:14px; align-items:center; padding:14px 0; border-bottom:1px solid var(--sand)}
+.mini .ph{aspect-ratio:3/4}
+.eyebrow{font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--blue-d); margin:0 0 8px}
+.h2{font-family:var(--display); font-weight:500; font-size:clamp(30px,3.6cqi,44px); line-height:1.05; margin:0 0 18px; text-wrap:balance}
+@container (max-width:700px){ .look{grid-template-columns:1fr; gap:24px} }
+
+/* ===== 09 Benefícios ===== */
+.perks{background:linear-gradient(180deg,var(--cream),#efe6dc); padding:64px 40px 60px; text-align:center; position:relative}
+.perks::before,.perks::after{content:""; position:absolute; left:50%; width:1px; height:28px; background:var(--blue); opacity:.5}
+.perks::before{top:0} .perks::after{bottom:0}
+.perks-eye{margin:0 0 34px; font-family:var(--script); font-size:34px; color:var(--blue-d); line-height:1}
+.perks-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); max-width:1180px; margin:0 auto}
+.perk{display:flex; flex-direction:column; align-items:center; gap:6px; padding:6px 18px; position:relative}
+.perk + .perk::before{content:""; position:absolute; left:0; top:18%; bottom:18%; width:1px; background:linear-gradient(transparent, rgba(46,110,151,.35), transparent)}
+.pi{width:62px; height:62px; border-radius:50%; border:1px solid rgba(46,110,151,.45); display:grid; place-items:center; margin-bottom:10px; background:rgba(255,255,255,.45); transition:transform .5s, background .5s}
+.pi svg{width:28px; height:28px; stroke:var(--blue-d); fill:none; stroke-width:1; stroke-linecap:round; stroke-linejoin:round}
+.perk:hover .pi{transform:translateY(-3px); background:#fff}
+.perk b{font-family:var(--display); font-weight:500; font-size:20px; line-height:1.15; letter-spacing:.01em}
+.perk small{font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted)}
+@container (max-width:700px){
+  .perks{padding:52px 20px 48px} .perks-eye{font-size:30px; margin-bottom:26px}
+  .perks-grid{grid-template-columns:1fr 1fr}
+  .perk{padding:22px 10px} .perk b{font-size:18px} .pi{width:54px; height:54px; margin-bottom:8px} .pi svg{width:24px; height:24px}
+  .perk + .perk::before{display:none}
+  .perk:nth-child(odd):not(:last-child)::after{content:""; position:absolute; right:0; top:22%; bottom:22%; width:1px; background:linear-gradient(transparent, rgba(46,110,151,.35), transparent)}
+  .perk:nth-child(n+3){border-top:1px solid rgba(46,110,151,.18)}
+  .perk:last-child{grid-column:1/-1}
+}
+
+/* ===== 10 Instagram ===== */
+.ugc{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+.ugc .ph, .rail.six > .ph{aspect-ratio:9/16}
+@container (max-width:700px){ .ugc{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+/* ===== 11 Avaliações ===== */
+.revs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.rev{background:var(--cream); padding:24px; display:flex; flex-direction:column; gap:10px}
+.stars{color:var(--blue-d); letter-spacing:.2em; font-size:13px}
+.rev q{font-family:var(--display); font-size:19px; line-height:1.3; quotes:none}
+.rev small{font-size:11px; color:var(--muted); letter-spacing:.08em}
+@container (max-width:700px){ .revs{grid-template-columns:1fr} }
+
+/* ===== 12 Newsletter ===== */
+.news{display:grid; grid-template-columns:1fr 1fr; background:var(--cream)}
+.news .ph{min-height:320px}
+.news form{display:flex; flex-direction:column; justify-content:center; gap:14px; padding:40px}
+.news input{font:inherit; border:0; border-bottom:1px solid var(--ink); background:transparent; padding:10px 2px; min-width:0}
+@container (max-width:700px){ .news{grid-template-columns:1fr} .news .ph{min-height:420px} .news form{padding:28px 16px} }
+
+/* ===== 13 Footer ===== */
+.foot{background:var(--blue-d); color:#EAF2F7; padding:56px 40px 24px}
+.fcols{display:grid; grid-template-columns:1.4fr repeat(3,minmax(0,1fr)); gap:32px}
+.foot h4{margin:0 0 12px; font-weight:500; font-size:11px; letter-spacing:.2em; text-transform:uppercase}
+.foot ul{list-style:none; margin:0; padding:0; display:grid; gap:7px; font-size:13px}
+.fbase{border-top:1px solid rgba(255,255,255,.2); margin-top:40px; padding-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:11px; letter-spacing:.08em}
+.pay{display:flex; gap:6px; flex-wrap:wrap} .pay span{border:1px solid rgba(255,255,255,.4); padding:2px 8px; border-radius:3px; font-family:var(--mono); font-size:10px}
+@container (max-width:700px){ .foot{padding:40px 16px 20px} .fcols{grid-template-columns:1fr 1fr} .fcols > :first-child{grid-column:1/-1} }
+
+/* ===== WhatsApp flutuante ===== */
+.wa{position:sticky; bottom:16px; margin:-64px 16px 16px auto; width:52px; height:52px; border-radius:50%; background:#2FA866; display:grid; place-items:center; z-index:4; box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.wa svg{width:26px; height:26px; fill:#fff}
+
+/* ===== Coleção (PLP) ===== */
+.crumb{font-size:11px; color:var(--muted); letter-spacing:.08em; padding:18px 40px 0}
+.plp-head{display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:24px; padding:16px 40px 28px}
+.plp-head h2{font-family:var(--display); font-weight:500; font-size:clamp(38px,5cqi,60px); margin:0; line-height:1}
+.plp-head p{margin:0; color:var(--muted); max-width:46ch; justify-self:end}
+.filters{position:relative; background:var(--paper); border-block:1px solid var(--sand); padding:12px 40px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{border:1px solid var(--line); background:transparent; padding:6px 14px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border-radius:20px}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.edit-tile{grid-column:span 2; position:relative}
+#plp-grid{grid-auto-flow:dense}
+.edit-tile .ph{height:100%; min-height:300px}
+.edit-tile div.cap{position:absolute; left:20px; bottom:20px; background:var(--paper); padding:14px 18px; max-width:70%}
+@container (max-width:700px){
+  .crumb{padding:14px 16px 0} .plp-head{grid-template-columns:1fr; padding:12px 16px 20px} .plp-head p{justify-self:start}
+  .filters{padding:10px 16px} .chips .chip:nth-child(n+3){display:none}
+}
+
+/* ===== Produto (PDP) ===== */
+.pdp{display:grid; grid-template-columns:1.25fr 1fr; gap:48px; padding:24px 40px 56px}
+.gal{display:grid; grid-template-columns:72px 1fr; gap:12px; align-self:start; position:sticky; top:16px}
+.thumbs{display:flex; flex-direction:column; gap:10px}
+.thumbs .ph{aspect-ratio:9/16}
+.thumbs .ph.on{outline:1px solid var(--ink); outline-offset:2px}
+.gal .main{aspect-ratio:9/16; max-height:820px; width:100%; justify-self:center}
+.info h2{font-family:var(--display); font-weight:500; font-size:clamp(32px,3.6cqi,42px); margin:4px 0 6px; line-height:1.05}
+.rate{font-size:12px; color:var(--muted); display:flex; gap:8px; align-items:center}
+.pp{margin:18px 0 4px; font-size:22px; font-variant-numeric:tabular-nums}
+.pix{font-size:12.5px; color:var(--blue-d)}
+.opt{margin-top:24px}
+.opt-h{display:flex; justify-content:space-between; font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px}
+.opt-h a{letter-spacing:.06em; text-transform:none; font-size:12px}
+.colors{display:flex; gap:10px}
+.colors button{width:30px; height:30px; border-radius:50%; border:1px solid rgba(0,0,0,.15); padding:0}
+.colors button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper), 0 0 0 3px var(--ink)}
+.sizes{display:flex; gap:8px; flex-wrap:wrap}
+.sizes button{min-width:48px; padding:10px 0; border:1px solid var(--line); background:transparent; font-size:12px}
+.sizes button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.sizes button[disabled]{color:var(--line); text-decoration:line-through; cursor:not-allowed}
+.split{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.actions{display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:28px}
+.actions .heart{position:static; width:48px; height:100%; border-radius:0; border:1px solid var(--line); background:transparent}
+.help{margin-top:12px; font-size:12px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap}
+details{border-top:1px solid var(--sand); padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--sand)}
+summary{cursor:pointer; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; list-style:none; display:flex; justify-content:space-between}
+summary::after{content:"+"} details[open] summary::after{content:"–"}
+details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
+.sticky-atc{display:none}
+@container (max-width:700px){
+  .pdp{grid-template-columns:1fr; gap:22px; padding:12px 0 32px}
+  .gal{position:static; grid-template-columns:1fr} .thumbs{order:2; flex-direction:row; padding:0 16px} .thumbs .ph{width:56px}
+  .info{padding:0 16px}
+  .sticky-atc{display:flex; position:sticky; bottom:0; z-index:4; background:var(--paper); border-top:1px solid var(--sand); padding:10px 16px; gap:12px; align-items:center; justify-content:space-between}
+  .sticky-atc .btn{padding:12px 18px}
+}
+
+
+/* ===== Gavetas: menu e sacola ===== */
+.icob{background:none; border:0; padding:0; display:inline-flex; align-items:center}
+.frame{position:relative}
+.scrim{position:fixed; z-index:40; background:rgba(42,32,27,.4); animation:fadeIn .25s}
+.drawer{position:fixed; z-index:41; top:0; height:100vh; height:100dvh; width:380px; max-width:86%; background:var(--paper); display:flex; flex-direction:column; box-shadow:0 0 40px rgba(0,0,0,.2)}
+.drawer.left{animation:inL .3s cubic-bezier(.2,.7,.2,1)} .drawer.right{animation:inR .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes inL{from{transform:translateX(-100%)}} @keyframes inR{from{transform:translateX(100%)}} @keyframes fadeIn{from{opacity:0}}
+.dh{display:flex; justify-content:space-between; align-items:center; padding:18px 20px; border-bottom:1px solid var(--sand)}
+.x{font-size:16px; width:32px; height:32px; justify-content:center}
+.mlist{display:flex; flex-direction:column; padding:8px 20px; overflow-y:auto}
+.mlist a{display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid var(--sand); text-decoration:none; text-transform:uppercase; letter-spacing:.16em; font-size:12px}
+.mlist a.sale{color:#B0412E}
+.mlist .ph{width:44px; height:60px; flex:none; border-radius:4px}
+.mlist .ph i{font-size:8px}
+.mfoot{margin-top:auto; padding:18px 20px; display:grid; gap:10px; background:var(--cream); font-size:13px}
+.mfoot a{text-decoration:none}
+.ship{padding:14px 20px; font-size:12px; background:var(--cream)}
+.bar{height:4px; background:var(--sand); border-radius:2px; margin-top:8px; overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:var(--blue); transition:width .5s}
+.items{flex:1; overflow-y:auto; padding:0 20px}
+.it{display:grid; grid-template-columns:64px 1fr auto; gap:12px; padding:14px 0; border-bottom:1px solid var(--sand); font-size:13px}
+.it .ph{aspect-ratio:9/16}
+.it .ph i{font-size:8px}
+.it small{display:block; color:var(--muted); font-size:11.5px}
+.qty{display:inline-flex; align-items:center; border:1px solid var(--line); margin-top:8px}
+.qty button{background:none; border:0; width:26px; height:26px}
+.qty span{min-width:20px; text-align:center; font-size:12px}
+.rm{background:none; border:0; color:var(--muted); font-size:11px; text-decoration:underline; align-self:start}
+.bag-empty{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; color:var(--muted)}
+.bag-empty .bkn{width:40px; height:40px}
+.bag-foot{padding:16px 20px 20px; border-top:1px solid var(--sand); display:grid; gap:8px}
+.bag-foot .row{display:flex; justify-content:space-between; font-size:15px}
+.linkb{background:none; border:0; text-decoration:underline; font-size:12px; color:var(--muted)}
+/* header encolhe ao rolar */
+.hbar,.logo strong{transition:padding .25s, font-size .25s}
+.header.shrink .hbar{padding-top:8px; padding-bottom:4px}
+.header.shrink .logo svg,.header.shrink .logo em{display:none}
+.header.shrink .logo strong{font-size:26px}
+.header.shrink .nav{padding-bottom:10px}
+/* logo oficial */
+.logo{display:block; line-height:0}
+.logo img{display:block; height:86px; width:auto; transition:height .25s}
+.header.shrink .logo img{height:46px}
+.flogo{display:block; height:74px; width:auto; margin-bottom:10px}
+@container (max-width:700px){ .logo img{height:54px} .header.shrink .logo img{height:40px} }
+/* ===== Avaliações ===== */
+.rv-sec{text-align:center; padding-top:64px; padding-bottom:64px}
+.rv-eye{margin:0; font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--blue-d)}
+.rv-title{margin:6px 0 10px; font-family:var(--display); font-weight:400; font-size:clamp(34px,4.4cqi,52px); line-height:1}
+.rv-title em{font-family:var(--script); font-style:normal; color:var(--blue-d); font-size:1.25em; margin-left:4px}
+.rv-sum{display:inline-flex; align-items:center; gap:14px; margin:0 auto 34px; padding:10px 22px; border-block:1px solid rgba(46,110,151,.22)}
+.rv-sum b{font-family:var(--display); font-weight:400; font-size:40px; line-height:1}
+.rv-sum > span{display:flex; flex-direction:column; align-items:flex-start; gap:2px}
+.rv-sum small{font-size:10.5px; letter-spacing:.12em; color:var(--muted)}
+.rv-rail > *{flex-basis:calc((100% - 3 * 14px) / 3.4)}
+.rv-card{position:relative; margin:0; text-align:left; background:rgba(255,255,255,.65); border:1px solid rgba(46,110,151,.14); padding:30px 26px 22px; display:flex; flex-direction:column; gap:14px; overflow:hidden}
+.rv-q{position:absolute; top:-18px; right:14px; font-family:var(--display); font-size:130px; line-height:1; color:var(--blue); opacity:.12}
+.rv-card blockquote{margin:0; font-family:var(--display); font-size:21px; line-height:1.35; flex:1}
+.rv-card figcaption{display:grid; grid-template-columns:auto 1fr; gap:10px 12px; align-items:center; border-top:1px solid rgba(46,110,151,.14); padding-top:16px}
+.rv-av{width:38px; height:38px; border-radius:50%; background:var(--blue-d); color:#fff; display:grid; place-items:center; font-family:var(--display); font-size:17px}
+.rv-who{display:flex; flex-direction:column} .rv-who b{font-weight:500; font-size:13px} .rv-who small{font-size:11px; color:var(--muted)}
+.rv-prod{grid-column:1/-1; display:flex; align-items:center; gap:10px; background:var(--cream); padding:6px}
+.rv-prod img{width:34px; height:46px; object-fit:cover; object-position:50% 25%}
+.rv-prod small{font-size:11.5px; letter-spacing:.04em}
+@container (max-width:700px){ .rv-rail > *{flex-basis:84%} .rv-card blockquote{font-size:19px} .rv-sum b{font-size:34px} }
+/* cores em cima da foto (celular) */
+.main-wrap{position:relative; min-width:0}
+.mcol{display:none}
+@container (max-width:700px){
+  .mcol{display:flex; align-items:center; gap:10px; position:absolute; left:12px; right:12px; bottom:12px; z-index:3; padding:8px 10px 8px 16px; border-radius:30px; background:rgba(251,248,245,.9); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 6px 18px rgba(42,32,27,.15)}
+  .mcol-l{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; flex:none}
+  .mcol-sw{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:3px; min-width:0}
+  .mcol-sw::-webkit-scrollbar{display:none}
+  .mcol-sw button{flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(0,0,0,.15); padding:0}
+  .mcol-sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+}
+@container (max-width:700px){ body[data-page="produto"] .wa{bottom:86px} }
+/* card: acabamento elegante */
+.card h3{font-family:var(--display); font-weight:500; font-size:19px; letter-spacing:.01em; line-height:1.15; margin:16px 0 6px; color:var(--ink); text-wrap:balance; min-height:2.3em; display:flex; align-items:center; justify-content:center}
+.card .price{font-family:var(--sans); font-weight:400; font-size:15px; letter-spacing:.08em; color:var(--blue-d)}
+.card .inst{font-size:10.5px; letter-spacing:.06em; color:var(--muted); margin-top:2px}
+.card .sw{gap:7px; margin-top:12px; align-items:center}
+.card .sw i{width:11px; height:11px; border:0; box-shadow:0 0 0 1px rgba(255,255,255,.9), 0 0 0 2px rgba(42,32,27,.14)}
+.card .sw small{font-size:10px; letter-spacing:.04em; margin-left:2px}
+.card .more{margin-top:14px; background:transparent; color:var(--blue-d); border:1px solid rgba(46,110,151,.55); padding:8px 22px; font-size:10px; letter-spacing:.28em; transition:background .3s, color .3s}
+.card:hover .more,.card a:active .more{background:var(--blue-d); color:#fff}
+.card .badge{font-size:9px; letter-spacing:.22em; padding:4px 9px; background:rgba(251,248,245,.92)}
+@container (max-width:700px){ .card h3{font-size:17px} .card .price{font-size:14px} .card .more{padding:7px 16px} }
+/* tamanhos: pílulas numa linha */
+.pdp .sizes{flex-wrap:nowrap; gap:8px}
+.pdp .sizes button{flex:1 1 0; min-width:0; max-width:64px; height:40px; padding:0; border-radius:22px; border:1px solid rgba(42,32,27,.22); background:rgba(255,255,255,.7); font-size:12.5px; letter-spacing:.06em; transition:all .2s}
+.pdp .sizes button:hover:not([disabled]):not([aria-pressed="true"]){border-color:var(--blue-d); color:var(--blue-d)}
+.pdp .sizes button[aria-pressed="true"]{background:var(--blue-d); border-color:var(--blue-d); color:#fff; box-shadow:0 4px 10px rgba(46,110,151,.28)}
+.pdp .sizes button[disabled]{background:transparent; color:rgba(42,32,27,.28); border-style:dashed; text-decoration:line-through}
+.pdp .opt-h{align-items:baseline; margin-bottom:8px}
+.pdp .opt-h span{font-size:10.5px; letter-spacing:.22em}
+.pdp .opt-h a{font-size:10.5px; color:var(--muted); text-underline-offset:3px; white-space:nowrap}
+@container (max-width:700px){
+  .pdp .split{grid-template-columns:1fr; gap:4px}
+  .pdp .split .opt{display:grid; grid-template-columns:96px 1fr; align-items:center; column-gap:10px; margin-top:12px}
+  .pdp .split .opt-h{margin:0; flex-direction:column; gap:2px}
+  .pdp .sizes{gap:6px} .pdp .sizes button{height:38px; max-width:none}
+}
+/* ===== Sacola: cupom e reserva ===== */
+.cup{display:grid; gap:6px; margin-bottom:4px}
+.cup-l{font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+.cup-row{display:flex; border:1px solid var(--line); background:#fff}
+.cup-row input{flex:1; min-width:0; border:0; padding:10px 12px; font:inherit; font-size:13px; text-transform:uppercase; letter-spacing:.08em; background:transparent}
+.cup-row button{border:0; border-left:1px solid var(--line); background:var(--cream); padding:0 16px; font-size:11px; letter-spacing:.16em; text-transform:uppercase}
+.cup-msg{margin:0; font-size:12px; color:#2e7d55} .cup-msg.err{color:#b8443f}
+.bag-foot .row.sm{font-size:13px; color:var(--muted)} .bag-foot .row.disc{color:#2e7d55}
+.ck{display:grid; gap:6px; border-top:1px solid var(--sand); padding-top:12px; margin-top:4px}
+.ck-t{margin:0; font-family:var(--display); font-size:22px} .ck-s{margin:0 0 6px; font-size:12px; color:var(--muted)}
+.ck label{font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+.ck input{font:inherit; border:1px solid var(--line); padding:10px 12px; background:#fff}
+.ck-done{text-align:center; padding:10px 6px; font-size:13px}
+.ck-done b{display:block; font-family:var(--display); font-size:24px; font-weight:400; margin-bottom:6px}
+/* ===== Painel da loja ===== */
+.adm{padding:40px; min-height:70vh; background:var(--paper)}
+.adm-gate{text-align:center; padding:60px 16px} .adm-gate p:last-child{color:var(--muted); max-width:48ch; margin:10px auto}
+.adm-top{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:22px}
+.adm-h{margin:4px 0 0; font-family:var(--display); font-weight:400; font-size:clamp(30px,3.6cqi,44px)}
+.adm-link{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-d); text-decoration:none}
+.adm-kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:22px}
+.kpi{background:#fff; border:1px solid var(--sand); padding:16px 18px}
+.kpi small{display:block; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+.kpi b{display:block; font-family:var(--display); font-weight:400; font-size:32px; line-height:1.1; margin-top:4px; font-variant-numeric:tabular-nums}
+.kpi.warn b{color:#b8443f}
+.adm-tabs{display:flex; gap:4px; border-bottom:1px solid var(--sand); margin-bottom:18px; overflow-x:auto; scrollbar-width:none}
+.adm-tabs button{background:none; border:0; border-bottom:2px solid transparent; padding:12px 16px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+.adm-tabs button[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--blue-d)}
+.adm-badge{display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#b8443f; color:#fff; font-size:10px; letter-spacing:0; margin-left:4px}
+.adm-note{margin:0 0 14px; padding:10px 14px; background:var(--cream); font-size:13px}
+.adm-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; align-items:center}
+.adm-bar input,.adm-bar select{font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; padding:10px 12px; min-width:0}
+.adm-bar input[type=search]{flex:1 1 220px}
+.adm-bar .btn{padding:11px 20px}
+.adm-list{display:grid; gap:10px}
+.ar{display:grid; grid-template-columns:64px minmax(0,1.3fr) minmax(0,2fr) 70px auto; gap:16px; align-items:center; background:#fff; border:1px solid var(--sand); padding:12px 14px}
+.ar.off{opacity:.6; background:var(--cream)}
+.ar-img{width:64px; height:86px; object-fit:cover; object-position:50% 25%; background:var(--sand)}
+.ar-info{min-width:0} .ar-info b{display:block; font-weight:500; font-size:14px} .ar-info small{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+.pill{display:inline-block; margin-top:6px; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; padding:3px 8px; border-radius:10px; background:#e3f1ea; color:#2e7d55}
+.pill.no{background:#eee6df; color:var(--muted)}
+.ar-stock{display:grid; gap:6px}
+.ar-g{display:grid; grid-template-columns:62px repeat(4,minmax(0,1fr)); gap:6px; align-items:center}
+.ar-g > span{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.sz-in{display:flex; align-items:center; border:1px solid var(--line); background:var(--paper)}
+.sz-in i{font-style:normal; font-size:10px; color:var(--muted); padding:0 4px 0 7px}
+.sz-in input{width:100%; min-width:0; border:0; background:transparent; font:inherit; font-size:13px; padding:7px 4px; font-variant-numeric:tabular-nums}
+.sz-in.zero{border-color:#e0a7a3; background:#fbefee} .sz-in.low{border-color:#e7c98a; background:#fdf6e6}
+.ar-tot{text-align:center} .ar-tot b{display:block; font-family:var(--display); font-size:26px; font-weight:400; line-height:1} .ar-tot small{font-size:10px; color:var(--muted)}
+.ar-act{display:flex; flex-direction:column; gap:6px; align-items:stretch}
+.ar-act button,.adm-ghost{background:none; border:1px solid var(--line); padding:7px 12px; font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+.ar-act button.danger{color:#b8443f; border-color:#e0a7a3} .ar-act button.danger.sure{background:#b8443f; color:#fff}
+.tg{display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer}
+.tg input{appearance:none; width:34px; height:20px; border-radius:10px; background:#d6ccc3; position:relative; margin:0; cursor:pointer; transition:background .2s}
+.tg input::after{content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .2s}
+.tg input:checked{background:#2e7d55} .tg input:checked::after{transform:translateX(14px)}
+.saved{font-size:11px; color:#2e7d55}
+.rs{background:#fff; border:1px solid var(--sand); padding:16px 18px; margin-bottom:10px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 20px}
+.rs-h{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline} .rs-h b{font-size:15px; font-weight:500} .rs-h small{font-size:12px; color:var(--muted)}
+.rs ul{margin:6px 0 0; padding-left:18px; font-size:13px} .rs-tot{font-family:var(--display); font-size:22px; text-align:right}
+.rs-side{display:flex; flex-direction:column; gap:8px; align-items:flex-end}
+.rs select{font:inherit; font-size:12px; padding:7px 10px; border:1px solid var(--line); background:#fff}
+.st-nova{color:#b07a12} .st-confirmada{color:var(--blue-d)} .st-entregue{color:#2e7d55} .st-cancelada{color:#9c8f86; text-decoration:line-through}
+.rep{display:grid; grid-template-columns:1.4fr 1fr; gap:20px}
+.rep-box{background:#fff; border:1px solid var(--sand); padding:18px 20px}
+.rep-box h3{margin:0 0 14px; font-family:var(--display); font-weight:400; font-size:24px}
+.rk{display:grid; grid-template-columns:22px 40px minmax(0,1fr) auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--sand)}
+.rk:last-child{border-bottom:0} .rk em{font-style:normal; font-family:var(--display); font-size:18px; color:var(--muted)}
+.rk img{width:40px; height:52px; object-fit:cover; object-position:50% 25%}
+.rk-n{min-width:0} .rk-n b{display:block; font-weight:500; font-size:13px} .rk-bar{height:6px; background:var(--cream); margin-top:6px} .rk-bar i{display:block; height:100%; background:var(--blue)}
+.rk-v{text-align:right; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums} .rk-v b{display:block; font-size:14px; color:var(--ink)}
+.cp{display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:14px; align-items:center; background:#fff; border:1px solid var(--sand); padding:12px 16px; margin-bottom:8px}
+.cp b{font-family:var(--mono); font-size:14px; letter-spacing:.08em}
+.empty{padding:30px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--line)}
+.adm-modal{position:fixed; inset:0; z-index:60; background:rgba(42,32,27,.45); display:grid; place-items:center; padding:16px}
+.adm-dlg{background:var(--paper); width:min(720px,100%); max-height:92vh; overflow:auto; padding:22px 24px; box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.adm-dh{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px} .adm-dh b{font-family:var(--display); font-weight:400; font-size:26px}
+.pf-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.pf-grid label{display:grid; gap:5px; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.pf-grid .wide{grid-column:1/-1}
+.pf-grid input,.pf-grid select,.pf-grid textarea{font:inherit; font-size:14px; letter-spacing:0; text-transform:none; color:var(--ink); border:1px solid var(--line); background:#fff; padding:9px 11px}
+.pf-grid input[type=color]{padding:2px; height:40px}
+.pf-l{margin:16px 0 8px; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.pf-ph{display:flex; gap:8px; flex-wrap:wrap}
+.pf-ph div{position:relative} .pf-ph img{width:64px; height:86px; object-fit:cover; object-position:50% 25%; display:block}
+.pf-ph button{position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; border:0; background:rgba(255,255,255,.92); font-size:11px; line-height:1}
+.pf-lib{margin-top:10px} .pf-lib summary{cursor:pointer; font-size:12px; color:var(--blue-d)}
+.pf-libg{display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:6px; margin-top:8px; max-height:220px; overflow:auto}
+.pf-libg button{border:0; padding:0; background:none} .pf-libg img{width:100%; aspect-ratio:3/4; object-fit:cover; display:block}
+.pf-up{display:inline-block; margin-top:10px; font-size:12px; color:var(--blue-d); cursor:pointer} .pf-up input{display:block; margin-top:6px; font-size:12px}
+.adm-dfoot{display:flex; justify-content:flex-end; gap:10px; margin-top:18px}
+@container (max-width:900px){ .ar{grid-template-columns:64px minmax(0,1fr) auto} .ar-stock{grid-column:1/-1} .ar-tot{display:none} .rep{grid-template-columns:1fr} .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@container (max-width:700px){
+  .adm{padding:24px 14px} .ar{grid-template-columns:56px minmax(0,1fr)} .ar-img{width:56px; height:76px}
+  .ar-act{grid-column:1/-1; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between}
+  .ar-g{grid-template-columns:54px repeat(4,minmax(0,1fr))} .pf-grid{grid-template-columns:1fr}
+  .rs{grid-template-columns:1fr} .rs-side{align-items:flex-start; flex-direction:row; flex-wrap:wrap} .rs-tot{text-align:left}
+  .cp{grid-template-columns:1fr auto}
+}
+/* ===== Painel: prático e legível ===== */
+.adm, .adm-dlg{font-family:var(--sans)}
+.adm-h{font-family:var(--sans); font-weight:400; font-size:clamp(24px,3cqi,32px); letter-spacing:-.005em}
+.kpi b{font-family:var(--sans); font-weight:500; font-size:26px; letter-spacing:-.01em}
+.kpi small{font-size:9.5px}
+.rep-box h3,.adm-dh b{font-family:var(--sans); font-weight:500; font-size:18px}
+.rs-tot{font-family:var(--sans); font-weight:500; font-size:18px}
+.ar-tot b{font-family:var(--sans); font-weight:500; font-size:20px}
+.rk em{font-family:var(--sans); font-size:14px}
+.adm-tabs button{font-size:11.5px; letter-spacing:.08em}
+.chips-f{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; align-items:center}
+.chips-f button{border:1px solid var(--line); background:#fff; border-radius:20px; padding:8px 14px; font-size:12.5px; transition:all .15s}
+.chips-f button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+.stp{display:flex; align-items:center; border:1px solid var(--line); background:#fff; border-radius:8px; overflow:hidden; min-width:0}
+.stp i{font-style:normal; font-size:10px; color:var(--muted); padding-left:7px; width:20px; flex:none}
+.stp button{border:0; background:var(--cream); width:26px; height:32px; font-size:16px; line-height:1; flex:none; color:var(--blue-d)}
+.stp button:active{background:var(--sand)}
+.stp-n{flex:1; min-width:0; width:100%; border:0; background:transparent; text-align:center; font:inherit; font-weight:500; font-size:13px; padding:0; font-variant-numeric:tabular-nums; -moz-appearance:textfield}
+.stp-n::-webkit-outer-spin-button,.stp-n::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.stp-n:focus{outline:2px solid var(--blue); outline-offset:-2px; background:#fff}
+.stp.zero{border-color:#e0a7a3; background:#fbefee} .stp.zero .stp-n{color:#b8443f} .stp.low{border-color:#e7c98a; background:#fdf6e6}
+.rs-st{display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end} .rs-st.busy{opacity:.5; pointer-events:none}
+.rs-st button{border:1px solid var(--line); background:#fff; border-radius:16px; padding:6px 11px; font-size:11.5px}
+.rs-st button[aria-pressed="true"].sv-nova{background:#b07a12; border-color:#b07a12; color:#fff}
+.rs-st button[aria-pressed="true"].sv-confirmada{background:var(--blue-d); border-color:var(--blue-d); color:#fff}
+.rs-st button[aria-pressed="true"].sv-entregue{background:#2e7d55; border-color:#2e7d55; color:#fff}
+.rs-st button[aria-pressed="true"].sv-cancelada{background:#9c8f86; border-color:#9c8f86; color:#fff}
+.cf{background:#fff; border:1px solid var(--sand); padding:18px; margin-bottom:16px; display:grid; gap:12px}
+.cf-t{margin:0; font-weight:500; font-size:15px}
+.cf-row{display:grid; grid-template-columns:78px 1fr; gap:10px; align-items:start} .cf-row .chips-f{margin:0}
+.cf-l{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); padding-top:10px}
+.cf-code{display:flex; border:1px solid var(--line)} .cf-code input{flex:1; min-width:0; border:0; padding:9px 12px; font:inherit; text-transform:uppercase; letter-spacing:.08em}
+.cf-code button{border:0; border-left:1px solid var(--line); background:var(--cream); padding:0 14px; font-size:12px}
+.cf-date{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)} .cf-date input{font:inherit; font-size:12px; border:1px solid var(--line); padding:6px 8px; border-radius:16px}
+.cf .btn{justify-self:start}
+.cp.off{opacity:.65} .exp{color:#b8443f}
+.qk{display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; text-transform:none; letter-spacing:0}
+.qk button{border:1px solid var(--line); background:#fff; border-radius:14px; padding:4px 10px; font-size:11.5px; color:var(--ink)}
+.qc button{width:24px; height:24px; padding:0; border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+.pf-cr{display:flex; gap:8px; margin-top:6px} .pf-cr input:first-child{flex:1}
+.fld{display:grid; gap:6px} .fld > span{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)} .fld .chips-f{margin:0}
+@container (max-width:700px){
+  .adm-h{font-size:24px} .adm-kpis{gap:8px} .kpi{padding:12px 14px} .kpi b{font-size:22px}
+  .ar-g{grid-template-columns:50px repeat(4,minmax(0,1fr)); gap:4px} .ar-g > span{font-size:8.5px; letter-spacing:.06em}
+  #adm-f,#adm-rf{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:-14px; padding-inline:14px} #adm-f button,#adm-rf button{flex:none}
+  .stp i{width:auto; padding-left:5px} .stp button{width:22px; height:30px}
+  .rs-st{justify-content:flex-start}
+  .cf-row{grid-template-columns:1fr} .cf-l{padding-top:0}
+}
+/* ===== Atenção ao estoque ===== */
+.kpi.amb b{color:#b07a12}
+.adm-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.alrt{background:#fff; border:1px solid var(--sand); padding:16px 18px; margin-bottom:22px}
+.al-h{margin:0 0 12px; font-weight:500; font-size:15px}
+.al-g{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.al-c{min-width:0; display:flex; flex-direction:column; gap:6px}
+.al-t{margin:0 0 4px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; display:flex; align-items:center; gap:8px}
+.al-t span{min-width:20px; height:20px; border-radius:10px; display:inline-grid; place-items:center; color:#fff; font-size:10.5px; letter-spacing:0; padding:0 6px}
+.al-t.z{color:#b8443f} .al-t.z span{background:#b8443f} .al-t.w{color:#b07a12} .al-t.w span{background:#d39a2a}
+.al-i{display:grid; grid-template-columns:38px minmax(0,1fr) 14px; gap:10px; align-items:center; border:0; border-bottom:1px solid var(--sand); background:none; padding:7px 0; text-align:left; width:100%}
+.al-i img{width:38px; height:50px; object-fit:cover; object-position:50% 25%}
+.al-i > span{min-width:0} .al-i b{display:block; font-weight:500; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px}
+.al-tags{display:flex; flex-wrap:wrap; gap:4px}
+.al-tags i{font-style:normal; font-size:10.5px; padding:2px 7px; border-radius:10px; background:var(--cream); color:var(--muted); white-space:nowrap}
+.al-tags i.z{background:#fbefee; color:#b8443f} .al-tags i.w{background:#fdf3df; color:#9a6a0c} .al-tags strong{font-weight:600}
+.al-i em{font-style:normal; color:var(--muted); font-size:18px}
+.al-t small{font-size:10px; letter-spacing:.04em; text-transform:none; color:var(--muted); margin-left:2px}
+.al-more{border:0; background:none; color:var(--blue-d); font-size:12px; text-decoration:underline; padding:6px 0; text-align:left}
+.al-ok{margin:0; font-size:12.5px; color:#2e7d55}
+.stp.dim{opacity:.3}
+.ar.flash{box-shadow:0 0 0 2px var(--blue-d); transition:box-shadow .3s}
+.chips-l{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-right:2px}
+#adm-o{margin-bottom:8px}
+@container (max-width:900px){ .adm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container (max-width:700px){ .al-g{grid-template-columns:1fr} .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} #adm-o{flex-wrap:nowrap; overflow-x:auto; margin-inline:-14px; padding-inline:14px} #adm-o button{flex:none} }
+/* lembrete de tamanho na página do produto */
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
+.size-warn{margin:10px 0 0; color:#b8443f; font-size:13px}
+/* ===== Fitness ===== */
+.fit{display:grid; grid-template-columns:1.15fr 1fr; background:#efe8df; align-items:stretch}
+.fit-hero{position:relative; overflow:hidden; min-height:640px}
+.fit-hero > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; transition:transform 1.1s cubic-bezier(.2,.7,.2,1), transform-origin 0s}
+.fit-hero.z > img{transform:scale(1.4)}
+.fit-over{position:absolute; inset:auto 0 0; padding:120px 40px 34px; background:linear-gradient(transparent, rgba(30,24,30,.55)); color:#fff}
+.fit-eye{margin:0 0 6px; font-size:11px; letter-spacing:.42em; text-transform:uppercase}
+.fit-t{margin:0; font-family:var(--display); font-weight:400; font-size:clamp(56px,7cqi,96px); line-height:.85; letter-spacing:.08em}
+.fit-s{margin:-6px 0 0 70px; font-family:var(--script); font-size:clamp(46px,5.4cqi,74px); line-height:.9}
+.fit-side{display:flex; flex-direction:column; justify-content:center; gap:22px; padding:48px 44px; min-width:0}
+.fit-lead{margin:0; font-family:var(--display); font-size:26px; line-height:1.25; max-width:24ch; text-wrap:balance}
+.fit-feat{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid rgba(46,110,151,.2)}
+.fit-feat li{padding:14px 10px; text-align:center; display:flex; flex-direction:column; gap:2px}
+.fit-feat li+li{border-left:1px solid rgba(46,110,151,.2)}
+.fit-feat b{font-weight:500; font-size:13px} .fit-feat span{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.fit-pick{margin:0; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--blue-d)}
+.fit-cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.fc{background:none; border:0; padding:0; text-align:left; cursor:pointer}
+.fc-ph{display:block; aspect-ratio:3/4; overflow:hidden; position:relative; outline:1px solid transparent; outline-offset:3px; transition:outline-color .3s}
+.fc-ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s}
+.fc:hover .fc-ph img{transform:scale(1.06)}
+.fc.on .fc-ph{outline-color:var(--blue-d)}
+.fc-d{display:grid; grid-template-columns:auto 1fr; column-gap:6px; align-items:center; margin-top:8px}
+.fc-d i{width:10px; height:10px; border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+.fc-d b{font-weight:500; font-size:12.5px} .fc-d small{grid-column:2; font-size:10.5px; color:var(--muted)}
+.fit-side .btn{align-self:flex-start}
+@container (max-width:700px){
+  .fit{grid-template-columns:1fr} .fit-hero{min-height:0; aspect-ratio:4/5}
+  .fit-over{padding:90px 20px 22px} .fit-s{margin-left:46px}
+  .fit-side{padding:30px 16px 40px; gap:20px} .fit-lead{font-size:22px}
+  .fit-cards{grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px} .fc-d b{font-size:11.5px} .fc-d small{display:none}
+  .fit-side .btn{align-self:stretch; justify-content:center}
+}
+/* ===== Fotos reais ===== */
+.ph{overflow:hidden}
+.ph > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block}
+.ph.has-img{background:var(--sand)}
+.ph.rot > img, #pdp-main > img{opacity:0; transition:opacity 1s ease}
+.ph.rot > img.on, #pdp-main > img.on{opacity:1}
+#pdp-main{position:relative}
+.ph > .badge,.ph > .heart,.ph > .quick{z-index:2}
+.thumbs .ph{cursor:pointer}
+.mini .ph{position:relative; overflow:hidden}
+.look .ph{overflow:hidden}
+.hot{z-index:2}
+/* ===== Animações ===== */
+.bkn{width:1em; height:1em; vertical-align:-.15em}
+.btn .bkn{filter:brightness(0) invert(1)}
+.fly .bkn{width:22px; height:22px}
+.bk{display:inline-block; font-size:1.15em; line-height:1; transition:transform .25s}
+.arrow{width:auto; min-width:52px; padding:0 12px; border-radius:24px; gap:2px; display:flex; align-items:center; justify-content:center}
+.arrow .bk{font-size:15px}
+.arrow .chev{font-size:16px; color:var(--blue-d)}
+.arrow:hover .bk{animation:wiggle .5s ease}
+@container (max-width:700px){ .arrow{display:none} }
+.btn:hover .bk{animation:hop .6s ease}
+.swipe-bk{animation:nudge 1.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-5px) rotate(-8deg)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+/* barra de anúncio rolando */
+.announce{overflow:hidden; display:block; padding-inline:0}
+.announce .track{display:flex; gap:56px; width:max-content; animation:marquee 26s linear infinite}
+.announce span+span::before{content:none}
+.announce span::after{content:"✦"; margin-left:56px; opacity:.55}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@container (max-width:700px){ .announce span:not(:first-child){display:inline} }
+
+/* sol do logo */
+.logo .rays{transform-origin:32px 19px; animation:sun 4s ease-in-out infinite}
+@keyframes sun{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.55; transform:scale(1.08)}}
+
+/* entrada do hero */
+.hero-copy > *{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy > :nth-child(2){animation-delay:.12s} .hero-copy > :nth-child(3){animation-delay:.45s}
+.hero-copy > :nth-child(4){animation-delay:.6s} .hero-copy > :nth-child(5){animation-delay:.75s} .hero-copy > :nth-child(6){animation-delay:.9s}
+.hero-copy .coll{animation:write 1.4s .45s ease-out both}
+.cutout{animation:rise 1s .1s cubic-bezier(.2,.7,.2,1) both}
+
+@keyframes rise{from{opacity:0; transform:translateY(18px)}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)}}
+@keyframes sway{from{background-position:0 0,0 0} to{background-position:40px 0,0 0}}
+@container (max-width:700px){ .cutout{animation-name:riseC} }
+@keyframes riseC{from{opacity:0; transform:translate(-50%,18px)} to{transform:translate(-50%,0)}}
+
+/* card: zoom na foto, coração com pulo */
+.card .ph, .style .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card a{display:block; overflow:hidden}
+.card .ph{overflow:hidden}
+.card:hover .ph, .style:hover .ph{transform:scale(1.03)}
+.heart.on svg{fill:#D2475E; stroke:#D2475E; animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.45)}}
+
+/* sacola: pula quando adiciona + biquíni voando */
+.cart.bump{animation:bump .5s ease}
+@keyframes bump{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95)}}
+.fly{position:fixed; z-index:50; font-size:26px; pointer-events:none; transition:transform .8s cubic-bezier(.5,-.3,.6,1), opacity .8s}
+
+/* água do banner */
+.water{overflow:hidden}
+.water .in{position:relative; z-index:2; padding-block:100px 190px}
+.water .in{text-shadow:0 1px 14px rgba(10,50,80,.35)}
+.water{background:#2f6f98}
+.sea{position:absolute; inset:0; width:100%; height:100%; display:block}
+.wave{position:absolute; left:0; width:200%; height:34px; z-index:1; pointer-events:none; animation:waveX 14s linear infinite}
+.wave.top{top:-1px; fill:var(--paper)}
+@keyframes waveX{to{transform:translateX(-50%)}}
+@container (max-width:700px){ .wave{height:22px} .water .in{padding-block:70px 150px} }
+
+/* revelar ao rolar (só quando o JS liga) */
+.reveal-on .rv{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .rv.in{opacity:1; transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .reveal-on .rv{opacity:1; transform:none}
+}
+</style>
+
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bikini" viewBox="0 0 24 24">
+<path d="M2.5 10.2Q12 8.6 21.5 10.2" fill="none" stroke="#2E6E97" stroke-width=".9" stroke-linecap="round"/>
+<path d="M7 2.6 6.4 4M17 2.6l.6 1.4" stroke="#2E6E97" stroke-width=".8" stroke-linecap="round"/>
+<path d="M3.6 9.8 7 3.4l4.1 6.5Q7.3 11.1 3.6 9.8z" fill="#4A8DB7" stroke="#2E6E97" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M12.9 9.9 17 3.4l3.4 6.4Q16.7 11.1 12.9 9.9z" fill="#4A8DB7" stroke="#2E6E97" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M3.8 13.6Q12 15.3 20.2 13.6L14.6 20.6Q12 21.7 9.4 20.6z" fill="#4A8DB7" stroke="#2E6E97" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M6.2 9.6 7 5.2M17 5.2l.8 4.4M9 15.2q3 1 6 0" fill="none" stroke="#9CC7E0" stroke-width=".6" stroke-linecap="round"/>
+</symbol></defs></svg>
+<div class="frame" id="frame">
+
+  <!-- 01 ANÚNCIO -->
+  <div class="sec">
+    <div class="announce"><div class="track"><span>Frete para todo o Brasil</span><span>Até 6x sem juros</span><span>5% off no Pix</span><span>Qualidade premium</span><span>Frete para todo o Brasil</span><span>Até 6x sem juros</span><span>5% off no Pix</span><span>Qualidade premium</span></div></div>
+  </div>
+
+  <!-- 02 HEADER -->
+  <header class="header sec">
+    <div class="hbar">
+      <div class="hl">
+        <button class="icob" id="open-menu" aria-label="Abrir menu"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <svg class="ico" viewBox="0 0 24 24" aria-label="Buscar"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      </div>
+      <a class="logo" href="#home" data-go="home" aria-label="wmibeachwear, início"><img src="img/logo-azul.webp" alt="wmibeachwear moda praia" width="900" height="414"></a>
+      <div class="hr">
+        <svg class="ico only-d" viewBox="0 0 24 24" aria-label="Conta"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <svg class="ico only-d" viewBox="0 0 24 24" aria-label="Favoritos"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <button class="cart icob" id="open-cart" aria-label="Abrir sacola"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></button>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Categorias">
+      <a href="#colecao" data-go="colecao">New In</a><a href="#colecao" data-go="colecao">Biquínis</a><a href="#colecao" data-go="colecao">Marquinha</a>
+      <a href="#colecao" data-go="colecao">Tomara que caia</a><a href="#colecao" data-go="colecao">Best Sellers</a><a href="#produto" data-go="produto" data-p="fit-nude">Fitness</a><a href="#colecao" data-go="colecao" class="sale">Sale</a>
+    </nav>
+  </header>
+
+  <!-- ===================== HOME ===================== -->
+  <main data-page="home">
+
+    <section class="hero sec">
+      <div class="hero-bg" aria-hidden="true"><canvas class="hero-gl"></canvas></div>
+      <div class="cutout"><img src="img/capa-modelo.webp" alt="Modelo usando o Biquíni Minimal Black" width="605" height="995"></div>
+      <div class="hero-copy">
+        <span class="caps">Nova coleção</span>
+        <p class="summer">SUMMER</p>
+        <p class="coll">Collection</p>
+        <p>Biquínis que valorizam o seu corpo, do bronze às produções de verão.</p>
+        <a class="btn" href="#colecao" data-go="colecao">Conheça a coleção <span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></a>
+        <div class="dots" role="group" aria-label="Slides">
+          <button id="d1" aria-pressed="true" aria-label="Slide 1"></button><button id="d2" aria-pressed="false" aria-label="Slide 2"></button><button id="d3" aria-pressed="false" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="bubbles">
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M20 6l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L20 27.6l-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.4z"/></svg></span>New In</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M10 8c0 6 2 9 9 10M30 8c0 6-2 9-9 10M19 18l1 2 1-2M9 26h22l-4 7h-14z"/></svg></span>Biquínis</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4M10 10l3 3M27 27l3 3M30 10l-3 3M13 27l-3 3"/></svg></span>Marquinha</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M7 15c8 3 18 3 26 0v10c-8 3-18 3-26 0z"/></svg></span>Tomara que caia</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M8 15l6-7h12l6 7-12 17zM8 15h24M16 8l-2 7 6 17 6-17-2-7"/></svg></span>Best Sellers</a>
+        <a class="bubble" href="#colecao" data-go="colecao"><span><svg viewBox="0 0 40 40"><path d="M10 30L30 10"/><circle cx="13" cy="13" r="3.5"/><circle cx="27" cy="27" r="3.5"/></svg></span>Sale</a>
+      </div>
+    </section>
+
+    <section class="wrap sec">
+      <h2 class="ttl">Destaques da WMI</h2>
+      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail" id="home-grid"></div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
+      <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
+      <div style="text-align:center;margin-top:32px"><a class="btn ghost" href="#colecao" data-go="colecao" style="color:var(--blue-d)">Ver todos</a></div>
+    </section>
+
+    <section class="wrap sec" style="padding-top:0">
+      <h2 class="ttl">Escolha por estilo</h2>
+      <div class="rail-wrap"><div class="rail four styles-rail">
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p02.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Biquínis</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p04.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Marquinha</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p09.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Argola dourada</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p07.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Saias e conjuntos</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p08.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Best Sellers</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p42.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><b>Tomara que caia</b></a>
+        <a class="style" href="#colecao" data-go="colecao"><div class="ph has-img"><img src="img/p35.webp" alt="" loading="lazy" style="object-position:50% 40%"></div><b>Edição Brasil</b></a>
+      </div><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
+      <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
+    </section>
+
+    <section class="water sec">
+      <canvas class="sea" aria-hidden="true"></canvas>
+      <svg class="wave top" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H2400V22C2300 42 2200 42 2100 22S1900 2 1800 22 1600 42 1500 22 1300 2 1200 22 1000 42 900 22 700 2 600 22 400 42 300 22 100 2 0 22Z"/></svg>
+      <div class="in">
+        <p class="big">BRAZILIAN</p>
+        <p class="scr">Beachwear</p>
+        <p>Moda praia com a essência do verão brasileiro.</p>
+        <a class="btn ghost" href="#colecao" data-go="colecao">Ver lançamentos</a>
+      </div>
+    </section>
+
+    <section class="fit sec">
+      <div class="fit-hero" id="fit-hero"><img src="img/p46.webp" alt="Linha fitness WMI: calças flare, tops e macacões" loading="lazy">
+        <div class="fit-over"><p class="fit-eye">Nova linha</p><p class="fit-t">WMI</p><p class="fit-s">Fitness</p></div>
+      </div>
+      <div class="fit-side">
+        <p class="fit-lead">Do treino ao dia a dia, com a modelagem que valoriza o corpo.</p>
+        <ul class="fit-feat"><li><b>Cintura alta</b><span>que modela</span></li><li><b>Tecido macio</b><span>que não marca</span></li><li><b>Logo WMI</b><span>bordado</span></li></ul>
+        <p class="fit-pick">Escolha sua cor</p>
+        <div class="fit-cards">
+          <button class="fc" data-o="21% 60%" aria-label="Conjunto Flare Nude"><span class="fc-ph"><img src="img/fit-nude.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#cbb9a0"></i><b>Nude</b><small>Conjunto Flare</small></span></button>
+          <button class="fc" data-o="41% 36%" aria-label="Macacão Flare Preto"><span class="fc-ph"><img src="img/fit-preto.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#1d1a24"></i><b>Preto</b><small>Macacão Flare</small></span></button>
+          <button class="fc" data-o="64% 38%" aria-label="Conjunto Flare Rosa"><span class="fc-ph"><img src="img/fit-rosa.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#f29bb3"></i><b>Rosa</b><small>Conjunto Flare</small></span></button>
+          <button class="fc" data-o="78% 56%" aria-label="Macacão Flare Azul bebê"><span class="fc-ph"><img src="img/fit-azul.webp" alt="" loading="lazy"></span><span class="fc-d"><i style="background:#a9c9ea"></i><b>Azul bebê</b><small>Macacão Flare</small></span></button>
+        </div>
+        <a class="btn" href="#produto" data-go="produto" data-p="fit-nude">Conhecer a linha <span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="wrap sec">
+      <div class="look">
+        <div class="ph has-img look-ph" id="look-ph"><img src="img/p07.webp" alt="Conjunto Argola Rosa com saia" loading="lazy" style="object-position:50% 30%">
+          <button class="hot" data-i="0" style="top:55.5%;left:55.7%" aria-label="Top Argola Rosa"></button><button class="hot" data-i="1" style="top:72%;left:31%" aria-label="Calcinha Argola Rosa"></button><button class="hot" data-i="2" style="top:88%;left:46%" aria-label="Saia Rosa"></button>
+          <div class="pop" id="look-pop" hidden><button class="pop-x" aria-label="Fechar">✕</button><div class="ph has-img"><img id="pop-img" src="img/p07.webp" alt=""></div><div><b id="pop-n"></b><div class="price" id="pop-p"></div><div class="inst" id="pop-i"></div><a class="pop-go" href="#produto" data-go="produto" data-p="argola-rosa">Ver produto →</a></div></div>
+        </div>
+        <div>
+          <p class="eyebrow">Shop the look</p>
+          <h3 class="h2">Da praia ao pôr do sol</h3>
+          <div class="mini" data-i="0"><div class="ph has-img"><img src="img/p07.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div><b style="font-weight:500">Top Argola Rosa</b><div class="inst">R$ 89,90</div></div><a class="caps" href="#produto" data-go="produto" data-p="argola-rosa">Ver</a></div>
+          <div class="mini" data-i="1"><div class="ph has-img"><img src="img/p05.webp" alt="" loading="lazy" style="object-position:50% 45%"></div><div><b style="font-weight:500">Calcinha Argola Rosa</b><div class="inst">R$ 59,90</div></div><a class="caps" href="#produto" data-go="produto" data-p="argola-rosa">Ver</a></div>
+          <div class="mini" data-i="2"><div class="ph has-img"><img src="img/p06.webp" alt="" loading="lazy" style="object-position:50% 60%"></div><div><b style="font-weight:500">Saia Rosa</b><div class="inst">R$ 69,90</div></div><a class="caps" href="#produto" data-go="produto" data-p="argola-rosa">Ver</a></div>
+          <a class="btn block" href="#produto" data-go="produto" data-p="argola-rosa" style="margin-top:22px">Ver o conjunto</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks sec">
+      <p class="perks-eye">A experiência WMI</p>
+      <div class="perks-grid">
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><path d="M5 17a12 12 0 0 1 24 0c-2-1.6-4-1.6-6 0-2-1.6-4-1.6-6 0-2-1.6-4-1.6-6 0-2-1.6-4-1.6-6 0z"/><path d="M17 5v-1.5M17 17v11a2.5 2.5 0 0 1-5 0"/></svg></span><b>Biquínis exclusivos</b><small>Modelagens próprias</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="5.5"/><path d="M17 5v3M17 26v3M5 17h3M26 17h3M8.5 8.5l2.1 2.1M23.4 23.4l2.1 2.1M25.5 8.5l-2.1 2.1M10.6 23.4l-2.1 2.1"/></svg></span><b>Ideal para o bronze</b><small>A marquinha perfeita</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><path d="M6 13l4.5-6h13L28 13 17 28z"/><path d="M6 13h22M13.5 7 12 13l5 15 5-15-1.5-6"/></svg></span><b>Qualidade premium</b><small>Tecidos selecionados</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><path d="M6 11.5 17 6l11 5.5v11L17 28 6 22.5z"/><path d="M6 11.5 17 17l11-5.5M17 17v11M11.5 8.8 22.5 14.3"/></svg></span><b>Envio para todo Brasil</b><small>Embalagem especial</small></div>
+        <div class="perk"><span class="pi"><svg viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="16" rx="2"/><path d="M5 14h24M9 20.5h5"/></svg></span><b>Até 6x sem juros</b><small>Ou 5% off no Pix</small></div>
+      </div>
+    </section>
+
+    <section class="wrap sec">
+      <h2 class="ttl">#wmibeachwear</h2>
+      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail six">
+<div class="ph has-img"><img src="img/p05.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p10.webp" alt="" loading="lazy" style="object-position:50% 25%"></div><div class="ph has-img"><img src="img/p13.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p06.webp" alt="" loading="lazy" style="object-position:50% 40%"></div><div class="ph has-img"><img src="img/p11.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p01.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div class="ph has-img"><img src="img/p14.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p03.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p25.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p18.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p27.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="ph has-img"><img src="img/p21.webp" alt="" loading="lazy" style="object-position:50% 30%"></div>
+      </div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
+    </section>
+
+    <section class="wrap sec rv-sec">
+      <p class="rv-eye">Avaliações</p>
+      <h2 class="rv-title">Quem usa, <em>ama</em></h2>
+      <div class="rv-sum"><b>4,9</b><span><span class="stars">★★★★★</span><small>Média de exemplo · 48 avaliações</small></span></div>
+      <div class="rail-wrap"><div class="rail rv-rail">
+        <figure class="rv-card"><span class="rv-q" aria-hidden="true">“</span><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>Valoriza muito o corpo e não marca. Já quero de outra cor.</blockquote>
+          <figcaption><span class="rv-av">A</span><span class="rv-who"><b>Cliente exemplo</b><small>Compra verificada · tam. M</small></span><span class="rv-prod"><img src="img/p08.webp" alt="" loading="lazy"><small>Biquíni Minimal Black</small></span></figcaption></figure>
+        <figure class="rv-card"><span class="rv-q" aria-hidden="true">“</span><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>Chegou rápido e o tecido é grosso, não fica transparente.</blockquote>
+          <figcaption><span class="rv-av">C</span><span class="rv-who"><b>Cliente exemplo</b><small>Compra verificada · tam. P</small></span><span class="rv-prod"><img src="img/p30.webp" alt="" loading="lazy"><small>Biquíni Balconet Turquesa</small></span></figcaption></figure>
+        <figure class="rv-card"><span class="rv-q" aria-hidden="true">“</span><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>A marquinha ficou perfeita, exatamente como no vídeo.</blockquote>
+          <figcaption><span class="rv-av">J</span><span class="rv-who"><b>Cliente exemplo</b><small>Compra verificada · tam. G</small></span><span class="rv-prod"><img src="img/p04.webp" alt="" loading="lazy"><small>Biquíni Minimal Vermelho</small></span></figcaption></figure>
+        <figure class="rv-card"><span class="rv-q" aria-hidden="true">“</span><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>Caimento lindo e a argola dourada é um charme. Recebi muitos elogios.</blockquote>
+          <figcaption><span class="rv-av">B</span><span class="rv-who"><b>Cliente exemplo</b><small>Compra verificada · tam. M</small></span><span class="rv-prod"><img src="img/p09.webp" alt="" loading="lazy"><small>Biquíni Argola Off White</small></span></figcaption></figure>
+        </div></div>
+      <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
+    </section>
+
+    <section class="news sec">
+      <div class="ph has-img"><img src="img/p08.webp" alt="Milena usando o Biquíni Minimal Black" loading="lazy" style="object-position:58% 18%"></div>
+      <form id="news-form">
+        <p class="eyebrow">Clube WMI</p>
+        <h3 class="h2" style="margin:0">Ganhe 10% na primeira compra</h3>
+        <p style="margin:0;color:var(--muted)">Receba lançamentos antes de todo mundo.</p>
+        <label for="news-email" class="caps" style="margin-top:6px">Seu e-mail</label>
+        <input id="news-email" type="email" placeholder="nome@email.com">
+        <button class="btn" type="submit">Quero meu cupom</button>
+        <small id="news-msg" class="inst" hidden>Exemplo: aqui aparece o cupom.</small>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===================== COLEÇÃO ===================== -->
+  <main data-page="colecao" hidden>
+    <div class="crumb sec">Início / Biquínis</div>
+    <div class="plp-head sec">
+      <h2>Biquínis</h2>
+      <p>Modelagens pensadas para o corpo brasileiro, com tecido de toque macio e secagem rápida.</p>
+    </div>
+    <div class="filters sec">
+      <div class="chips" role="group" aria-label="Filtros">
+        <button class="chip" id="f-all" aria-pressed="true">Todos</button>
+        <button class="chip" id="f-tri" aria-pressed="false">Cortininha</button>
+        <button class="chip" id="f-tq" aria-pressed="false">Tomara que caia</button>
+        <button class="chip" id="f-mq" aria-pressed="false">Marquinha</button>
+      </div>
+      <div class="chips"><button class="chip" id="f-filt" aria-pressed="false">Filtrar ⌄</button><button class="chip" id="f-ord" aria-pressed="false">Ordenar ⌄</button></div>
+    </div>
+    <section class="wrap sec" style="padding-top:28px">
+      <div class="grid" id="plp-grid"></div>
+      <div style="text-align:center;margin-top:36px"><p class="inst" id="plp-count">Mostrando 28 produtos</p><button class="btn ghost" style="color:var(--blue-d)">Carregar mais</button></div>
+    </section>
+  </main>
+
+  <!-- ===================== PRODUTO ===================== -->
+  <main data-page="produto" hidden>
+    <div class="crumb" id="pdp-crumb">Início / Biquínis / Minimal Black</div>
+    <section class="pdp sec">
+      <div class="gal">
+        <div class="thumbs" id="pdp-thumbs"></div>
+        <div class="main-wrap"><div class="ph main has-img" id="pdp-main"></div><div class="mcol" id="pdp-colors-m" role="group" aria-label="Cor"></div></div>
+      </div>
+      <div class="info">
+        <span class="badge" id="pdp-badge" style="position:static;display:inline-block;background:var(--cream)">Best seller</span>
+        <h2 id="pdp-name">Biquíni Minimal Black</h2>
+        <div class="rate"><span class="stars">★★★★★</span> 48 avaliações</div>
+        <div class="pp" id="pdp-price">R$ 139,90</div>
+        <div class="inst" id="pdp-inst">ou 6x de R$ 23,32 sem juros</div>
+        <div class="pix" id="pdp-pix">R$ 132,90 no Pix (5% off)</div>
+
+        <div class="opt">
+          <div class="opt-h"><span id="pdp-cor">Cor: Black</span></div>
+          <div class="colors" role="group" aria-label="Cor" id="pdp-colors"></div>
+                </div>
+
+        <div class="split">
+          <div class="opt">
+            <div class="opt-h"><span>Top</span><a href="#produto">Guia de medidas</a></div>
+            <div class="sizes" role="group" aria-label="Tamanho do top">
+              <button id="st-p" aria-pressed="false">P</button><button id="st-m" aria-pressed="false">M</button><button id="st-g" aria-pressed="false">G</button><button id="st-gg" aria-pressed="false" disabled>GG</button>
+            </div>
+          </div>
+          <div class="opt">
+            <div class="opt-h"><span id="lbl-bottom">Calcinha</span></div>
+            <div class="sizes" role="group" aria-label="Tamanho da calcinha">
+              <button id="sb-p" aria-pressed="false">P</button><button id="sb-m" aria-pressed="false">M</button><button id="sb-g" aria-pressed="false">G</button><button id="sb-gg" aria-pressed="false">GG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn block add-cart" id="atc">Adicionar à sacola</button>
+          <button class="heart" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        </div>
+        <p class="size-warn" id="size-warn" role="alert" hidden></p>
+        <div class="help"><span>Calcule o frete</span><span>Dúvida no tamanho? Fale no WhatsApp</span></div>
+
+        <div style="margin-top:24px">
+          <details open><summary>Descrição</summary><p id="pdp-desc"></p></details>
+          <details><summary>Tecido e composição</summary><p>Preencher com a cliente: composição, forro, proteção UV.</p></details>
+          <details><summary>Como cuidar</summary><p>Lavar à mão em água fria, secar à sombra.</p></details>
+          <details><summary>Trocas e envio</summary><p>Preencher com a política da loja.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sec" style="padding-top:0">
+      <h2 class="ttl">Complete o look</h2>
+      <div class="rail-wrap"><button class="arrow prev" aria-label="Anterior"><span class="chev">‹</span><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></button><div class="rail four" id="pdp-grid"></div><button class="arrow next" aria-label="Próximo"><span class="bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span><span class="chev">›</span></button></div>
+      <p class="swipe">arraste para ver mais <span class="bk swipe-bk"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg></span></p>
+    </section>
+    <div class="sticky-atc"><div><b style="font-weight:500" id="st-name">Minimal Black</b><div class="inst" id="st-price">R$ 139,90</div></div><button class="btn add-cart">Adicionar</button></div>
+  </main>
+
+  <!-- ===================== PAINEL DA LOJA ===================== -->
+  <main data-page="admin" hidden>
+    <section class="adm">
+      <div class="adm-gate" id="adm-gate"><p class="rv-eye">Área da loja</p><h2 class="rv-title">Painel <em>WMI</em></h2><p id="adm-gate-msg">Verificando seu acesso…</p></div>
+      <div class="adm-app" id="adm-app" hidden>
+        <div class="adm-top"><div><p class="rv-eye">Painel WMI</p><h2 class="adm-h">Organize a sua loja</h2></div><a class="adm-link" href="#home" data-go="home">Ver a loja →</a></div>
+        <div class="adm-kpis" id="adm-kpis"></div>
+        <div class="alrt" id="adm-alert"></div>
+        <nav class="adm-tabs" role="tablist">
+          <button role="tab" data-tab="estoque" aria-selected="true">Estoque e produtos</button>
+          <button role="tab" data-tab="reservas" aria-selected="false">Reservas <span class="adm-badge" id="adm-badge" hidden></span></button>
+          <button role="tab" data-tab="relatorio" aria-selected="false">Mais vendidos</button>
+          <button role="tab" data-tab="cupons" aria-selected="false">Cupons</button>
+        </nav>
+        <p class="adm-note" id="adm-status" hidden></p>
+        <div class="adm-pane" data-pane="estoque">
+          <div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar biquíni"><button class="btn" id="adm-new" type="button">+ Novo</button></div>
+          <div class="chips-f" id="adm-o" role="group" aria-label="Ordenar"><span class="chips-l">Ordenar</span><button data-v="" aria-pressed="true">Padrão</button><button data-v="asc" aria-pressed="false">Menor estoque</button><button data-v="desc" aria-pressed="false">Maior estoque</button></div>
+          <div class="chips-f" id="adm-f" role="group" aria-label="Filtrar"><button data-v="" aria-pressed="true">Todos</button><button data-v="ativos" aria-pressed="false">Na loja</button><button data-v="inativos" aria-pressed="false">Desativados</button><button data-v="baixo" aria-pressed="false">Acabando</button><button data-v="esgotado" aria-pressed="false">Esgotados</button></div>
+          <div class="adm-list" id="adm-list"></div>
+        </div>
+        <div class="adm-pane" data-pane="reservas" hidden>
+          <div class="chips-f" id="adm-rf" role="group" aria-label="Filtrar reservas"><button data-v="" aria-pressed="true">Todas</button><button data-v="nova" aria-pressed="false">Novas</button><button data-v="confirmada" aria-pressed="false">Confirmadas</button><button data-v="entregue" aria-pressed="false">Entregues</button><button data-v="cancelada" aria-pressed="false">Canceladas</button></div>
+          <div id="adm-res"></div>
+        </div>
+        <div class="adm-pane" data-pane="relatorio" hidden><div id="adm-rep"></div></div>
+        <div class="adm-pane" data-pane="cupons" hidden>
+          <form class="cf" id="cf">
+            <p class="cf-t">Novo cupom</p>
+            <div class="cf-row"><span class="cf-l">Código</span><div class="cf-code"><input id="cf-cod" placeholder="VERAO15" required maxlength="20" autocomplete="off"><button type="button" id="cf-gen">Gerar</button></div></div>
+            <div class="cf-row"><span class="cf-l">Desconto</span><div class="chips-f" id="cf-pct"><button type="button" data-v="5" aria-pressed="false">5%</button><button type="button" data-v="10" aria-pressed="true">10%</button><button type="button" data-v="15" aria-pressed="false">15%</button><button type="button" data-v="20" aria-pressed="false">20%</button><button type="button" data-v="30" aria-pressed="false">30%</button></div></div>
+            <div class="cf-row"><span class="cf-l">Validade</span><div class="chips-f" id="cf-val"><button type="button" data-v="7" aria-pressed="false">7 dias</button><button type="button" data-v="15" aria-pressed="false">15 dias</button><button type="button" data-v="30" aria-pressed="true">30 dias</button><button type="button" data-v="0" aria-pressed="false">Sem prazo</button><label class="cf-date">ou até <input type="date" id="cf-date"></label></div></div>
+            <button class="btn" type="submit">Criar cupom</button>
+          </form>
+          <div id="adm-cup"></div>
+        </div>
+      </div>
+    </section>
+    <div class="adm-modal" id="adm-modal" hidden>
+      <form class="adm-dlg" id="pf">
+        <div class="adm-dh"><b id="pf-t">Editar produto</b><button type="button" class="icob x" id="pf-x" aria-label="Fechar">✕</button></div>
+        <div class="pf-grid">
+          <label>Nome do produto<input id="pf-n" required maxlength="80"></label>
+          <label>Preço (R$)<input id="pf-pr" type="number" min="0" step="0.01" required><span class="qk" id="pf-prq"><button type="button" data-v="119.90">119,90</button><button type="button" data-v="139.90">139,90</button><button type="button" data-v="159.90">159,90</button><button type="button" data-v="219.90">219,90</button></span></label>
+          <label class="wide">Cor <span class="qk qc" id="pf-cq"></span><span class="pf-cr"><input id="pf-cor" required maxlength="40" placeholder="Nome da cor"><input id="pf-c" type="color" aria-label="Cor da bolinha"></span></label>
+          <div class="wide fld"><span>Linha</span><div class="chips-f" id="pf-f"><button type="button" data-v="tri">Cortininha</button><button type="button" data-v="arg">Argola</button><button type="button" data-v="bal">Balconet</button><button type="button" data-v="viv">Com vivo</button><button type="button" data-v="amr">Amarração</button><button type="button" data-v="tqc">Tomara que caia</button><button type="button" data-v="bra">Edição Brasil</button><button type="button" data-v="fit">Fitness</button></div></div>
+          <div class="wide fld"><span>Etiqueta</span><div class="chips-f" id="pf-b"><button type="button" data-v="">Nenhuma</button><button type="button" data-v="New">New</button><button type="button" data-v="Best seller">Best seller</button><button type="button" data-v="Últimas peças">Últimas peças</button><button type="button" data-v="Conjunto">Conjunto</button><button type="button" data-v="Sale">Sale</button></div></div>
+          <label class="wide">Descrição<textarea id="pf-d" rows="3" maxlength="600"></textarea></label>
+        </div>
+        <p class="pf-l">Fotos <small>(a primeira é a capa)</small></p>
+        <div class="pf-ph" id="pf-ph"></div>
+        <details class="pf-lib"><summary>Escolher das fotos da loja</summary><div class="pf-libg" id="pf-lib"></div></details>
+        <label class="pf-up" id="pf-up-l" hidden>Enviar foto nova<input type="file" id="pf-up" accept="image/*"></label>
+        <p class="cup-msg" id="pf-msg" hidden></p>
+        <div class="adm-dfoot"><button type="button" class="adm-ghost" id="pf-cancel">Cancelar</button><button class="btn" type="submit" id="pf-save">Salvar</button></div>
+      </form>
+    </div>
+  </main>
+
+  <!-- 13 FOOTER -->
+  <footer class="foot sec">
+    <div class="fcols">
+      <div><img class="flogo" src="img/logo-branco.webp" alt="wmibeachwear moda praia" width="900" height="414"><p style="font-size:13px;max-width:30ch">Moda praia com a essência do verão brasileiro.</p></div>
+      <div><h4>Loja</h4><ul><li>New In</li><li>Biquínis</li><li>Marquinha</li><li>Sale</li></ul></div>
+      <div><h4>Ajuda</h4><ul><li>Guia de medidas</li><li>Trocas e devoluções</li><li>Rastrear pedido</li><li>Fale conosco</li><li><a href="#admin" data-go="admin">Área da loja</a></li></ul></div>
+      <div><h4>Siga</h4><ul><li>Instagram</li><li>TikTok</li><li>WhatsApp</li></ul></div>
+    </div>
+    <div class="fbase"><span>© 2026 WMI Beachwear · CNPJ a preencher</span><div class="pay"><span>PIX</span><span>VISA</span><span>MASTER</span><span>ELO</span><span>BOLETO</span></div></div>
+  </footer>
+  <a class="wa" href="#home" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></a>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer left" id="menu" aria-label="Menu" hidden>
+  <div class="dh"><span class="caps">Menu</span><button class="icob x" data-close aria-label="Fechar">✕</button></div>
+  <nav class="mlist">
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p09.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>New In</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p02.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Biquínis</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p04.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Marquinha</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p42.webp" alt="" loading="lazy"></span>Tomara que caia</a>
+    <a href="#produto" data-go="produto" data-p="fit-nude"><span class="ph has-img"><img src="img/p52.webp" alt="" loading="lazy"></span>Fitness</a>
+    <a href="#colecao" data-go="colecao"><span class="ph has-img"><img src="img/p08.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Best Sellers</a>
+    <a href="#colecao" data-go="colecao" class="sale"><span class="ph has-img"><img src="img/p15.webp" alt="" loading="lazy" style="object-position:50% 22%"></span>Sale</a>
+  </nav>
+  <div class="mfoot"><a href="#home">Minha conta</a><a href="#home">Favoritos</a><a href="#home">Guia de medidas</a><a href="#home">Fale no WhatsApp</a><a href="#admin" data-go="admin">Área da loja</a></div>
+</aside>
+<aside class="drawer right" id="bag" aria-label="Sacola" hidden>
+  <div class="dh"><span class="caps">Sua sacola (<span id="bag-n">0</span>)</span><button class="icob x" data-close aria-label="Fechar">✕</button></div>
+  <div class="ship"><span id="ship-msg">Faltam R$ 299,00 para o frete grátis</span><div class="bar"><i id="ship-bar"></i></div></div>
+  <div class="items" id="bag-items"></div>
+  <div class="bag-empty" id="bag-empty"><svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg><p>Sua sacola está vazia.</p><a class="btn" href="#colecao" data-go="colecao">Ver biquínis</a></div>
+  <div class="ck-done" id="ck-done" hidden></div>
+  <div class="bag-foot" id="bag-foot" hidden>
+    <form class="cup" id="cup-form-bag"><label for="cup-in" class="cup-l">Cupom de desconto</label><div class="cup-row"><input id="cup-in" autocomplete="off" placeholder="Digite o código"><button type="submit">Aplicar</button></div><p class="cup-msg" id="cup-msg" hidden></p></form>
+    <div class="row sm"><span>Subtotal</span><span id="bag-sub">R$ 0,00</span></div>
+    <div class="row sm disc" id="bag-desc-row" hidden><span id="bag-desc-l"></span><span id="bag-desc"></span></div>
+    <div class="row"><span>Total</span><b id="bag-tot">R$ 0,00</b></div>
+    <div class="inst" id="bag-inst"></div>
+    <button class="btn block" id="go-check" type="button">Finalizar compra</button>
+    <form class="ck" id="ck" hidden><p class="ck-t">Reservar peças</p><p class="ck-s">Deixe seu contato. A WMI confirma tamanho, pagamento e entrega pelo WhatsApp.</p>
+      <label for="ck-nome">Seu nome</label><input id="ck-nome" autocomplete="name" required>
+      <label for="ck-wa">WhatsApp com DDD</label><input id="ck-wa" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>
+      <button class="btn block" type="submit" id="ck-ok">Confirmar reserva</button><p class="cup-msg" id="ck-msg" hidden></p></form>
+    <button class="linkb" data-close>Continuar comprando</button>
+  </div>
+</aside>
+</div>
+
+<script>
+(function(){
+  var P = [
+    {id:"black", n:"Biquíni Minimal Black", c:"#1d1a19", cor:"Black", f:"tri", img:["p08","p01","p47","p32"], b:"Best seller", d:"Cortininha com bojo removível e calcinha fio com regulagem lateral. Marca o bronze sem apertar."},
+    {id:"argola-offwhite", n:"Biquíni Argola Off White", c:"#efe6d8", cor:"Off White", f:"arg", img:["p09","p14","p10","p11"], b:"New", d:"Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável."},
+    {id:"balconet-turquesa", n:"Biquíni Balconet Turquesa", c:"#1aa7d6", cor:"Turquesa", f:"bal", img:["p30","p17","p27"], b:"New", d:"Top balconet com aro e alcinha fina, calcinha fio de amarrar com laço lateral. Brilho acetinado."},
+    {id:"nude", n:"Biquíni Minimal Nude", c:"#c9ad97", cor:"Nude", f:"tri", img:["p02","p03"], b:"New", d:"Cortininha franzida com calcinha fio e argolinhas laterais. Tom nude que some na pele bronzeada."},
+    {id:"lilas", n:"Biquíni Minimal Lilás", c:"#9b5fd0", cor:"Lilás", f:"tri", img:["p22","p20"], b:"New", d:"Cortininha franzida em lilás acetinado com calcinha fio regulável."},
+    {id:"rosa-vivo", n:"Biquíni Rosa Vivo Vermelho", c:"#f6a8c4", cor:"Rosa e vermelho", f:"viv", img:["p28","p21","p43"], b:"Best seller", d:"Cortininha rosa bebê com vivo vermelho e calcinha de amarrar com laço."},
+    {id:"argola-azul", n:"Biquíni Argola Azul", c:"#8fb8e0", cor:"Azul", f:"arg", img:["p12","p29","p13"], b:"", d:"Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável."},
+    {id:"turquesa", n:"Biquíni Minimal Turquesa", c:"#1e9be0", cor:"Turquesa", f:"tri", img:["p19","p18"], b:"", d:"Cortininha turquesa com calcinha fio. Combina com a saia de crochê da foto."},
+    {id:"vermelho", n:"Biquíni Minimal Vermelho", c:"#d8262e", cor:"Vermelho", f:"tri", img:["p04","p34"], b:"Best seller", d:"Cortininha franzida com calcinha fio regulável. Perfeito para a marquinha."},
+    {id:"argola-rosa", n:"Conjunto Argola Rosa com Saia", c:"#f07fb8", cor:"Rosa", f:"arg", img:["p07","p05","p06"], b:"Conjunto", pr:219.9, d:"Top meia-taça com argola dourada, calcinha com tira lateral e minissaia de tecido brilhante. Vai da praia ao bar."},
+    {id:"lilas-amarracao", n:"Biquíni Lilás Amarração", c:"#a46fd8", cor:"Lilás", f:"amr", img:["p16"], b:"New", d:"Cortininha com tiras que cruzam e amarram na cintura. Calcinha fio com alça fina."},
+    {id:"laranja", n:"Biquíni Minimal Laranja", c:"#f07a1a", cor:"Laranja", f:"tri", img:["p23"], b:"", d:"Cortininha laranja com detalhe dourado no centro e calcinha de amarrar."},
+    {id:"cropped-rosa", n:"Biquíni Cropped Rosa Vivo", c:"#f9b6cc", cor:"Rosa e vermelho", f:"viv", img:["p24"], b:"New", d:"Top cropped de alcinha com vivo vermelho e calcinha de amarrar com laço."},
+    {id:"prata", n:"Biquíni Minimal Prata", c:"#b9b8c4", cor:"Prata", f:"tri", img:["p26"], b:"", d:"Cortininha em tom prata acetinado com calcinha de amarrar."},
+    {id:"neon", n:"Biquíni Pink Neon", c:"#ec4f8c", cor:"Pink com laranja", f:"viv", img:["p15","p25"], b:"Últimas peças", d:"Cortininha pink com vivo laranja e calcinha fio com argolinhas. O mais colorido da coleção."},
+    {id:"brasil", n:"Biquíni Brasil WMI", c:"#1f9a4a", cor:"Verde e amarelo", f:"bra", img:["p35"], pos:"50% 40%", b:"Edição Brasil", d:"Cortininha amarela com calcinha verde ou azul, vivo amarelo e o logo WMI bordado atrás."},
+    {id:"faixa-amarelo", n:"Tomara que Caia Faixa Amarelo", c:"#f2c81f", cor:"Amarelo e verde", f:"tqc", img:["p37","p38"], b:"New", d:"Top faixa tomara que caia amarelo com vivo verde e calcinha cavada. Clima de Copa."},
+    {id:"tqc-royal", n:"Tomara que Caia Argola Royal", c:"#2240c4", cor:"Azul royal", f:"tqc", img:["p42"], b:"New", d:"Top tomara que caia franzido com argola dourada no centro e calcinha com alça regulável."},
+    {id:"balconet-oliva", n:"Biquíni Balconet Oliva", c:"#8a8a2c", cor:"Oliva", f:"bal", img:["p44","p41","p48"], b:"New", d:"Top balconet com aro e calcinha de amarrar com laço lateral. Verde oliva acetinado."},
+    {id:"balconet-mocha", n:"Biquíni Balconet Mocha", c:"#8c7563", cor:"Mocha", f:"bal", img:["p33","p31"], pos:"80% 35%|1.55", b:"", d:"Top balconet com aro e calcinha de amarrar franzida. Tom mocha que valoriza o bronze."},
+    {id:"mocha", n:"Biquíni Minimal Mocha", c:"#9a8270", cor:"Mocha", f:"tri", img:["p58"], b:"", d:"Cortininha franzida com calcinha fio regulável, no tom mocha."},
+    {id:"amarracao-chocolate", n:"Biquíni Amarração Chocolate", c:"#5a3424", cor:"Chocolate", f:"amr", img:["p39","p40"], b:"New", d:"Cortininha com tira que amarra na cintura e calcinha de amarrar com laço."},
+    {id:"rosa-creme", n:"Biquíni Rosa Vivo Creme", c:"#f4b9cf", cor:"Rosa e creme", f:"viv", img:["p36"], b:"", d:"Cortininha rosa bebê com vivo creme e calcinha fio com argolinhas."},
+    {id:"balconet-preto", n:"Biquíni Balconet Preto", c:"#141214", cor:"Preto", f:"bal", img:["p54","p53","p56","p50"], b:"New", d:"Top balconet com aro e alcinha fina, calcinha cavada de cós largo. O preto básico que valoriza a marquinha."},
+    {id:"argola-branco", n:"Biquíni Argola Branco", c:"#ffffff", cor:"Branco", f:"arg", img:["p59","p64","p65","p55"], b:"New", d:"Top com aro e argola dourada no centro, calcinha com argolinhas laterais reguláveis."},
+    {id:"azul-creme", n:"Biquíni Azul Bebê Vivo Creme", c:"#8fd3ea", cor:"Azul bebê e creme", f:"viv", img:["p61"], b:"New", d:"Cortininha azul bebê com vivo creme e calcinha fio cavada."},
+    {id:"amarelo-creme", n:"Biquíni Amarelo Vivo Creme", c:"#f0e27a", cor:"Amarelo e creme", f:"viv", img:["p63","p62"], b:"New", d:"Cortininha amarelo limão com vivo creme e calcinha fio cavada."},
+    {id:"rosa-bebe", n:"Biquíni Rosa Bebê", c:"#f3c3cf", cor:"Rosa bebê", f:"viv", img:["p57","p51"], b:"", d:"Cortininha rosa bebê com vivo rosê e alças reguláveis, calcinha fio cavada."},
+    {id:"fit-nude", n:"Conjunto Fitness Flare Nude", c:"#cbb9a0", cor:"Nude", f:"fit", img:["p52","p49","p46"], b:"Fitness", pr:249.9, d:"Top frente única com logo WMI e calça flare de cintura alta que modela. Também em rosa, preto e azul bebê."}
+  ];
+  P.forEach(function(p){ p.pr=p.pr||139.9; });
+  function byId(id){ return P.filter(function(p){return p.id===id})[0]||P[0]; }
+  function money(v){ return "R$ "+v.toFixed(2).replace(".",","); }
+  function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function safeColor(c){ return /^#[0-9a-f]{3,8}$/i.test(c||"")?c:"#cccccc"; }
+  function imgSrc(n){ n=String(n||""); if(/^p\d{1,3}$/.test(n)) return "img/"+n+".webp"; if(n.indexOf("/_blob/")===0||n.indexOf("https://")===0) return n; return ""; }
+  function im(n,cls,pos){ var st=""; if(pos && /^[0-9.% |]+$/.test(pos)){ var z=pos.split("|"); st=' style="object-position:'+z[0]+(z[1]?';transform:scale('+z[1]+');transform-origin:'+z[0]:'')+'"'; } return '<img src="'+esc(imgSrc(n))+'" alt="" loading="lazy"'+(cls?' class="'+cls+'"':'')+st+'>'; }
+  function card(p){
+    var sib=P.filter(function(x){return x.f===p.f});
+    return '<article class="card"><a href="#produto" data-go="produto" data-p="'+esc(p.id)+'" style="text-decoration:none;display:block">'+
+      '<div class="ph has-img'+(p.img.length>1?' rot':'')+'">'+p.img.map(function(n,i){return im(n,i?"":"on",p.pos)}).join("")+
+      (p.b?'<span class="badge">'+esc(p.b)+'</span>':'')+
+      '<span class="heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>'+
+      '<div class="quick">Adicionar rápido<div><span>P</span><span>M</span><span>G</span><span>GG</span></div></div></div>'+
+      '<h3>'+esc(p.n)+'</h3><div class="price">'+money(p.pr)+'</div><div class="inst">6x de '+money(p.pr/6)+' sem juros</div>'+
+      '<div class="sw">'+sib.slice(0,5).map(function(x){return '<i style="background:'+safeColor(x.c)+'"></i>'}).join("")+(sib.length>5?'<small class="inst">+'+(sib.length-5)+'</small>':'')+'</div><span class="more">Ver mais</span></a></article>';
+  }
+  function renderCatalog(){
+  document.getElementById("home-grid").innerHTML = P.filter(function(p){return p.b && p.f!=="fit"}).slice(0,12).map(card).join("");
+  var BK=P.filter(function(p){return p.f!=="fit"}); var plp = BK.map(card); plp.splice(17,0,'<div class="edit-tile"><div class="ph has-img">'+im("p48","","50% 60%")+'</div><div class="cap"><p class="eyebrow">Detalhe</p><b style="font-family:var(--display);font-size:22px;font-weight:500">Feito para a marquinha</b></div></div>'); plp.splice(5,0,'<div class="edit-tile"><div class="ph has-img">'+im("p11")+'</div><div class="cap"><p class="eyebrow">Linha Argola</p><b style="font-family:var(--display);font-size:22px;font-weight:500">Detalhe dourado</b></div></div>');
+  document.getElementById("plp-grid").innerHTML = plp.join("");
+  var cnt=document.getElementById("plp-count"); if(cnt) cnt.textContent="Mostrando "+BK.length+" produtos";
+  }
+  renderCatalog();
+  var cur=P[0];
+  function renderPDP(id){
+    var p=cur=byId(id);
+    document.getElementById("pdp-crumb").textContent="Início / "+({arg:"Argola",bal:"Balconet",viv:"Com vivo",amr:"Amarração",tqc:"Tomara que caia",bra:"Edição Brasil",fit:"Fitness"}[p.f]||"Biquínis")+" / "+p.n;
+    document.getElementById("pdp-thumbs").innerHTML=p.img.map(function(n,i){ return '<div class="ph has-img'+(i?'':' on')+'" data-img="'+esc(n)+'">'+im(n,"",p.pos)+'</div>'; }).join("");
+    document.getElementById("pdp-main").innerHTML=p.img.map(function(n,i){return im(n,i?"":"on",p.pos)}).join(""); pdpIdx=0;
+    var bd=document.getElementById("pdp-badge"); bd.textContent=p.b; bd.hidden=!p.b;
+    document.getElementById("pdp-name").textContent=p.n;
+    document.getElementById("pdp-price").textContent=money(p.pr);
+    document.getElementById("pdp-inst").textContent="ou 6x de "+money(p.pr/6)+" sem juros";
+    document.getElementById("pdp-pix").textContent=money(Math.floor(p.pr*95)/100)+" no Pix (5% off)";
+    document.getElementById("pdp-cor").textContent="Cor: "+p.cor;
+    document.getElementById("pdp-colors").innerHTML=P.filter(function(x){return x.f===p.f}).map(function(x){ return '<button data-color="'+esc(x.id)+'" aria-pressed="'+(x===p)+'" style="background:'+safeColor(x.c)+'" aria-label="'+esc(x.cor)+'"></button>'; }).join("");
+    document.getElementById("pdp-colors-m").innerHTML='<span class="mcol-l">'+esc(p.cor)+'</span><span class="mcol-sw">'+document.getElementById("pdp-colors").innerHTML+'</span>';
+    document.querySelectorAll(".sizes button").forEach(function(b){b.setAttribute("aria-pressed","false")}); var sw0=document.getElementById("size-warn"); if(sw0) sw0.hidden=true;
+    var es=p.estoque||null;
+    [["st","top"],["sb","bot"]].forEach(function(a){ ["p","m","g","gg"].forEach(function(z){ var bt=document.getElementById(a[0]+"-"+z); if(!bt) return; var q=es&&es[a[1]]&&es[a[1]][z.toUpperCase()]!=null? +es[a[1]][z.toUpperCase()] : null;
+      bt.disabled = q!==null ? q<=0 : (a[0]==="st"&&z==="gg"); bt.title = q!==null&&q>0&&q<=2 ? "Últimas "+q+" peças" : (bt.disabled?"Esgotado":""); }); });
+    document.getElementById("pdp-desc").textContent=p.d; document.getElementById("lbl-bottom").textContent=p.f==="fit"?"Calça":"Calcinha";
+    document.getElementById("st-name").textContent=p.n.replace(/^(Biquíni|Conjunto) /,"");
+    document.getElementById("st-price").textContent=money(p.pr);
+    document.getElementById("pdp-grid").innerHTML = P.filter(function(x){return x!==p}).map(card).join("");
+  }
+  var pdpIdx=0, pdpHold=0;
+  function showPdp(k){ var imgs=document.querySelectorAll("#pdp-main > img"), th=document.querySelectorAll("#pdp-thumbs .ph"); if(!imgs.length) return; pdpIdx=(k+imgs.length)%imgs.length;
+    imgs.forEach(function(x,i){x.classList.toggle("on",i===pdpIdx)}); th.forEach(function(x,i){x.classList.toggle("on",i===pdpIdx)}); }
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    setInterval(function(){
+      document.querySelectorAll(".ph.rot").forEach(function(ph){ var r=ph.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+        var imgs=ph.querySelectorAll(":scope > img"), c=0; imgs.forEach(function(x,i){ if(x.classList.contains("on")) c=i; });
+        var nx=imgs[(c+1)%imgs.length]; if(nx.loading==="lazy") nx.loading="eager"; imgs[c].classList.remove("on"); nx.classList.add("on"); });
+      if(Date.now()-pdpHold>6000 && !document.querySelector('main[data-page="produto"]').hidden) showPdp(pdpIdx+1);
+    }, 2000);
+  }
+  renderPDP("black");
+  document.addEventListener("click", function(e){
+    var t=e.target.closest("#pdp-thumbs [data-img]"); if(t){ var k=[].indexOf.call(t.parentNode.children,t); showPdp(k); pdpHold=Date.now(); return; }
+    var c=e.target.closest("[data-color]"); if(c){ renderPDP(c.dataset.color); return; }
+    var szb=e.target.closest(".sizes button"); if(szb){ var oo=szb.closest(".opt"); if(oo) oo.classList.remove("need"); if(!document.querySelector(".opt.need")){ var w0=document.getElementById("size-warn"); if(w0) w0.hidden=true; } }
+    var g=e.target.closest("[data-p]"); if(g){ renderPDP(g.dataset.p); }
+  }, true);
+
+  document.querySelectorAll(".rail").forEach(function(r){
+    var down=false, moved=false, x0=0, s0=0;
+    r.addEventListener("pointerdown", function(e){ if(e.pointerType!=="mouse") return; down=true; moved=false; x0=e.clientX; s0=r.scrollLeft; });
+    window.addEventListener("pointermove", function(e){ if(!down) return; var dx=e.clientX-x0; if(Math.abs(dx)>5){ moved=true; r.classList.add("dragging"); } if(moved){ r.scrollLeft=s0-dx; } });
+    window.addEventListener("pointerup", function(){ if(!down) return; down=false; r.classList.remove("dragging"); });
+    r.addEventListener("click", function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } }, true);
+    r.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    var w=r.parentElement;
+    w.querySelectorAll(".arrow").forEach(function(a){ a.addEventListener("click", function(){ var step=r.firstElementChild.getBoundingClientRect().width+14; r.scrollBy({left:a.classList.contains("next")?step:-step}); }); });
+  });
+  /* animações: coração, sacola, revelar ao rolar */
+  var cartN=0, cart=document.querySelector(".cart");
+  var items=[], frame=document.getElementById("frame"), FREE=299, cupom=null, CUP={WMI10:{codigo:"WMI10",pct:10,ativo:true}}, BAG={sub:0,desc:0,tot:0}, DB=null, USER=null, UID=null;
+  function brl(v){ return "R$ "+v.toFixed(2).replace(".",","); }
+  function renderBag(){
+    var n=0, sub=0; items.forEach(function(it){ n+=it.q; sub+=it.q*it.p; });
+    cart.querySelector("b").textContent=n; document.getElementById("bag-n").textContent=n;
+    document.getElementById("bag-items").innerHTML=items.map(function(it,i){
+      return '<div class="it"><div class="ph'+(it.img?' has-img':'')+'">'+(it.img?'<img src="'+esc(imgSrc(it.img))+'" alt="">':'<i>foto</i>')+'</div><div><b style="font-weight:500">'+esc(it.n)+'</b><small>'+esc(it.v)+'</small><small>'+brl(it.p)+'</small>'+
+        '<div class="qty"><button data-q="-1" data-i="'+i+'" aria-label="Menos">−</button><span>'+it.q+'</span><button data-q="1" data-i="'+i+'" aria-label="Mais">+</button></div></div>'+
+        '<button class="rm" data-rm="'+i+'">Remover</button></div>'; }).join("");
+    document.getElementById("bag-empty").hidden=items.length>0;
+    document.getElementById("bag-foot").hidden=items.length===0;
+    var desc = cupom ? Math.round(sub*cupom.pct)/100 : 0, tot=sub-desc;
+    document.getElementById("bag-sub").textContent=brl(sub);
+    document.getElementById("bag-desc-row").hidden=!cupom; document.getElementById("bag-desc-l").textContent=cupom?"Cupom "+cupom.codigo+" (-"+cupom.pct+"%)":""; document.getElementById("bag-desc").textContent="- "+brl(desc);
+    document.getElementById("bag-tot").textContent=brl(tot);
+    document.getElementById("bag-inst").textContent="ou 6x de "+brl(tot/6)+" sem juros";
+    BAG={sub:sub,desc:desc,tot:tot};
+    var falta=FREE-sub;
+    document.getElementById("ship-msg").textContent= falta>0 ? "Faltam "+brl(falta)+" para o frete grátis" : "Você ganhou frete grátis!";
+    document.getElementById("ship-bar").style.width=Math.min(100,sub/FREE*100)+"%";
+  }
+  function place(el){
+    var r=frame.getBoundingClientRect(), L=Math.max(r.left,0), R=Math.min(r.right,innerWidth);
+    var sc=document.getElementById("scrim"); sc.style.left=L+"px"; sc.style.width=(R-L)+"px"; sc.style.top=0; sc.style.height="100vh";
+    el.style.maxWidth=((R-L)*.86)+"px";
+    if(el.classList.contains("left")){ el.style.left=L+"px"; el.style.right="auto"; } else { el.style.right=(innerWidth-R)+"px"; el.style.left="auto"; }
+  }
+  function openD(id){ closeD(); var d=document.getElementById(id); place(d); d.hidden=false; document.getElementById("scrim").hidden=false; }
+  function closeD(){ ["menu","bag"].forEach(function(i){ document.getElementById(i).hidden=true; }); document.getElementById("scrim").hidden=true; }
+  function addToCart(from, info){
+    var ex=items.filter(function(it){ return it.n===info.n && it.v===info.v; })[0];
+    if(ex) ex.q++; else items.push({n:info.n, v:info.v, p:info.p||139.9, img:info.img, q:1, pid:info.pid||"", ts:info.ts||"", bs:info.bs||""});
+    renderBag();
+    cart.classList.remove("bump"); void cart.offsetWidth; cart.classList.add("bump");
+    var r1=from.getBoundingClientRect(), r2=cart.getBoundingClientRect(), f=document.createElement("span");
+    f.className="fly"; f.innerHTML='<svg class="bkn" viewBox="0 0 24 24" aria-hidden="true"><use href="#bikini"/></svg>'; f.style.left=(r1.left+r1.width/2-11)+"px"; f.style.top=(r1.top-10)+"px";
+    document.body.appendChild(f);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.style.transform="translate("+(r2.left-r1.left-r1.width/2+11)+"px,"+(r2.top-r1.top+10)+"px) scale(.6)"; f.style.opacity=".2"; }); });
+    setTimeout(function(){ f.remove(); openD("bag"); }, 800);
+  }
+  function pdpInfo(){
+    var t=document.querySelector('[aria-label="Tamanho do top"] [aria-pressed="true"]'), c=document.querySelector('[aria-label="Tamanho da calcinha"] [aria-pressed="true"]');
+    return {n:cur.n, v:"Top "+(t?t.textContent:"-")+(cur.f==="fit"?" · Calça ":" · Calcinha ")+(c?c.textContent:"-"), p:cur.pr, img:cur.img[0], pid:cur.id, ts:t?t.textContent:"", bs:c?c.textContent:""};
+  }
+  renderBag();
+  document.addEventListener("click", function(e){
+    var h=e.target.closest(".heart"); if(h){ e.preventDefault(); e.stopPropagation(); h.classList.toggle("on"); return; }
+    var q=e.target.closest(".quick span"); if(q){ e.preventDefault(); e.stopPropagation(); var pp=byId(q.closest("a").dataset.p); addToCart(q,{n:pp.n, v:"Tamanho "+q.textContent, p:pp.pr, img:pp.img[0], pid:pp.id, ts:q.textContent, bs:q.textContent}); return; }
+    var a=e.target.closest(".add-cart"); if(a){
+      var groups=[["Tamanho do top","st"],[cur.f==="fit"?"Tamanho da calça":"Tamanho da calcinha","sb"]].map(function(x){ return document.querySelector('[aria-label="'+(x[1]==="st"?"Tamanho do top":"Tamanho da calcinha")+'"]'); });
+      var miss=groups.filter(function(g){ return !g.querySelector('[aria-pressed="true"]'); });
+      var wn=document.getElementById("size-warn");
+      if(miss.length){ miss.forEach(function(g){ var o=g.closest(".opt"); o.classList.remove("need"); void o.offsetWidth; o.classList.add("need"); });
+        wn.textContent = miss.length===2 ? "Escolha o tamanho do top e "+(cur.f==="fit"?"da calça":"da calcinha")+" para continuar." : (miss[0].getAttribute("aria-label")==="Tamanho do top" ? "Escolha o tamanho do top para continuar." : "Escolha o tamanho "+(cur.f==="fit"?"da calça":"da calcinha")+" para continuar.");
+        wn.hidden=false; miss[0].scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      wn.hidden=true; document.querySelectorAll(".opt.need").forEach(function(o){o.classList.remove("need")}); addToCart(a, pdpInfo()); return; }
+    if(e.target.closest("#open-menu")){ openD("menu"); return; }
+    if(e.target.closest("#open-cart")){ openD("bag"); return; }
+    if(e.target.closest("[data-close]") || e.target.id==="scrim"){ closeD(); return; }
+    var qb=e.target.closest("[data-q]"); if(qb){ var it=items[+qb.dataset.i]; it.q+=+qb.dataset.q; if(it.q<1) items.splice(+qb.dataset.i,1); renderBag(); return; }
+    var rmb=e.target.closest("[data-rm]"); if(rmb){ items.splice(+rmb.dataset.rm,1); renderBag(); return; }
+    if(e.target.closest(".drawer [data-go]")){ closeD(); }
+  }, true);
+  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:.12});
+    var vh=window.innerHeight;
+    document.querySelectorAll(".ttl, .rail-wrap, .look, .perk, .rv-card, .news form").forEach(function(el){
+      if(el.getBoundingClientRect().top > vh){ el.classList.add("rv"); io.observe(el); }
+    });
+    document.body.classList.add("reveal-on");
+  }
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeD(); });
+  window.addEventListener("resize", function(){ ["menu","bag"].forEach(function(i){ var d=document.getElementById(i); if(!d.hidden) place(d); }); });
+  var hd=document.querySelector(".header"); window.addEventListener("scroll", function(){ hd.classList.toggle("shrink", scrollY>80); }, {passive:true});
+  (function(){
+    var cv=document.querySelector(".sea"); if(!cv) return;
+    var gl=cv.getContext("webgl",{antialias:false,premultipliedAlpha:false}); if(!gl) return;
+    var vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    var fs=["precision mediump float;uniform vec2 R;uniform float T;",
+    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+    "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}",
+    "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}",
+    "float cau(vec2 uv,float t){vec2 p=mod(uv*6.2831,6.2831)-250.;vec2 i=p;float c=1.;for(int k=0;k<4;k++){float tt=t*(1.-(3.5/float(k+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}c/=4.;c=1.17-pow(c,1.4);return clamp(pow(abs(c),8.),0.,1.);}",
+    "void main(){vec2 uv=vec2(gl_FragCoord.x/R.x,1.-gl_FragCoord.y/R.y);float asp=R.x/R.y;vec2 q=vec2(uv.x*asp,uv.y);float t=T;",
+    "float ph=fract(t/7.);float sw=ph<.42?smoothstep(0.,.42,ph):1.-smoothstep(.42,1.,ph);",
+    "float wob=fbm(vec2(q.x*2.2,3.1))-.5;float base=.80+.05*wob;",
+    "float edge=base-.045+.075*sw+.012*(fbm(vec2(q.x*7.,t*.3))-.5);float reach=base+.035;",
+    "vec3 col;if(uv.y<edge){",
+    "float depth=clamp((edge-uv.y)/edge,0.,1.);",
+    "vec3 deep=vec3(.07,.30,.50),mid=vec3(.10,.50,.66),sh=vec3(.42,.80,.82);",
+    "col=mix(sh,mid,smoothstep(0.,.28,depth));col=mix(col,deep,smoothstep(.28,.95,depth));",
+    "float c=cau(vec2(q.x*.7,uv.y*.8),t*.45+23.);col+=c*(.18+.42*(1.-depth))*vec3(.8,.95,1.);",
+    "float wv=uv.y*7.-t*.42+fbm(vec2(q.x*1.3,uv.y*1.5))*1.4;float cr=pow(.5+.5*sin(wv*6.2831),22.);",
+    "float near=smoothstep(.5,1.,1.-depth);float ft=fbm(q*vec2(12.,36.)+vec2(0.,-t*.5));",
+    "col=mix(col,vec3(1.),cr*near*smoothstep(.3,.62,ft)*.95);",
+    "float d=edge-uv.y;float lace=fbm(q*vec2(26.,44.)+vec2(t*.06,-t*.4));float surf=smoothstep(.16,0.,d)*smoothstep(.42,.6,lace)+smoothstep(.05,0.,d)*.6;",
+    "col=mix(col,vec3(.97,.99,1.),clamp(surf,0.,1.)*(.7+.25*sw));col=mix(col,vec3(1.),smoothstep(.022,0.,d));",
+    "col=mix(col,vec3(.86,.80,.68),smoothstep(.05,0.,d)*.22);",
+    "}else{vec3 sand=vec3(.90,.83,.73);float wet=1.-smoothstep(edge,reach+.015,uv.y);",
+    "col=mix(sand,sand*.80,wet*.9);float bub=smoothstep(.72,.8,fbm(q*vec2(40.,60.)))*smoothstep(.03,0.,uv.y-edge)*(1.-sw);",
+    "col=mix(col,vec3(1.),bub*.7);col+=(h(gl_FragCoord.xy)-.5)*.05;",
+    "col=mix(col,vec3(.957,.933,.910),smoothstep(.93,1.,uv.y));}",
+    "gl_FragColor=vec4(col,1.);}"].join("\n");
+    function sh(type,src){ var o=gl.createShader(type); gl.shaderSource(o,src); gl.compileShader(o); return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null; }
+    var v=sh(gl.VERTEX_SHADER,vs), fr=sh(gl.FRAGMENT_SHADER,fs); if(!v||!fr) return;
+    var pr=gl.createProgram(); gl.attachShader(pr,v); gl.attachShader(pr,fr); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var uR=gl.getUniformLocation(pr,"R"), uT=gl.getUniformLocation(pr,"T");
+    var run=true, t0=performance.now(), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size(){ var r=cv.getBoundingClientRect(), k=Math.min(devicePixelRatio||1,1.25); cv.width=Math.max(1,r.width*k|0); cv.height=Math.max(1,r.height*k|0); gl.viewport(0,0,cv.width,cv.height); }
+    function draw(now){ gl.uniform2f(uR,cv.width,cv.height); gl.uniform1f(uT,still?3:(now-t0)/1000); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    function loop(now){ if(run) draw(now); if(!still) requestAnimationFrame(loop); }
+    size(); addEventListener("resize",function(){ size(); draw(performance.now()); });
+    if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ run=es[0].isIntersecting; },{rootMargin:"100px"}).observe(cv); }
+    requestAnimationFrame(loop);
+  })();
+  (function(){
+    var box=document.getElementById("look-ph"); if(!box) return; var pop=document.getElementById("look-pop"), img=box.querySelector(":scope > img");
+    var L=[{n:"Top Argola Rosa",p:89.9,img:"p07",pos:"50% 35%"},{n:"Calcinha Argola Rosa",p:59.9,img:"p05",pos:"50% 45%"},{n:"Saia Rosa",p:69.9,img:"p06",pos:"50% 60%"}];
+    function close(){ box.classList.remove("zoom"); pop.hidden=true; box.querySelectorAll(".hot").forEach(function(h){h.classList.remove("on")}); document.querySelectorAll(".mini").forEach(function(m){m.classList.remove("on")}); }
+    function open(i){ var h=box.querySelector('.hot[data-i="'+i+'"]'), it=L[i];
+      if(h.classList.contains("on")){ close(); return; } close();
+      h.classList.add("on"); img.style.transformOrigin=h.style.left+" "+h.style.top; box.classList.add("zoom");
+      document.getElementById("pop-n").textContent=it.n; document.getElementById("pop-p").textContent=money(it.p);
+      document.getElementById("pop-i").textContent="ou 6x de "+money(it.p/6)+" sem juros";
+      var pi=document.getElementById("pop-img"); pi.src="img/"+it.img+".webp"; pi.style.objectPosition=it.pos;
+      var y=parseFloat(h.style.top); pop.style.top=y>60?"auto":"calc("+y+"% + 30px)"; pop.style.bottom=y>60?"calc("+(100-y)+"% + 30px)":"auto";
+      pop.hidden=false; var m=document.querySelector('.mini[data-i="'+i+'"]'); if(m) m.classList.add("on"); }
+    box.addEventListener("click",function(e){ var h=e.target.closest(".hot"); if(h){ e.preventDefault(); open(+h.dataset.i); return; }
+      if(e.target.closest(".pop-x")){ close(); return; } if(!e.target.closest(".pop")) close(); });
+    document.querySelectorAll(".mini").forEach(function(m){ m.addEventListener("mouseenter",function(){ if(matchMedia("(hover:hover)").matches) open(+m.dataset.i); }); });
+  })();
+  (function(){
+    var bg=document.querySelector(".hero-bg"), cv=document.querySelector(".hero-gl"); if(!cv) return;
+    var gl=cv.getContext("webgl",{antialias:false}); if(!gl) return; if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision){ return; }
+    var FS=["precision highp float;uniform vec2 R;uniform float T,uH,uS;uniform vec2 M;",
+    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+    "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}",
+    "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}",
+    "float so(vec2 uv,float ch){uv+=n(uv)*2.-1.;vec2 wv=1.-abs(sin(uv));vec2 sw=abs(cos(uv));wv=mix(wv,sw,wv);return pow(1.-pow(wv.x*wv.y,.65),ch);}",
+    "float wav(vec2 uv,float t,float fade){float fq=.16,am=.55,ch=4.,hh=0.;uv.x*=.75;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){float d=so((uv+t)*fq,ch)+so((uv-t)*fq,ch);hh+=d*am;uv*=m;fq*=1.9;am*=.22;ch=mix(ch,1.,.2);}return hh*fade;}",
+    "vec3 sky(vec3 d,vec3 sd){float y=max(d.y,0.);vec3 c=mix(vec3(1.,.9,.78),vec3(.42,.68,.88),pow(y,.5));float s=max(dot(d,sd),0.);c+=vec3(1.,.8,.55)*pow(s,6.)*.4+vec3(1.,.92,.75)*pow(s,120.)*1.2;return c;}",
+    "void main(){vec2 uv=vec2(gl_FragCoord.x/R.x,1.-gl_FragCoord.y/R.y);float asp=R.x/R.y;float t=T*.55;",
+    "vec3 ro=vec3(M.x*.6,3.2+M.y*.3,T*.9);vec3 d=normalize(vec3((uv.x-.5)*asp,(uH-uv.y)+.0015,1.2));",
+    "vec3 sd=normalize(vec3((uS-.5)*asp*1.2,.07,1.));vec3 col;",
+    "if(d.y>0.){col=sky(d,sd);vec2 cp=d.xz/(d.y+.05)*.3+vec2(T*.006,0.);float cl=fbm(cp*1.2);col=mix(col,vec3(1.,.97,.94),smoothstep(.5,.85,cl)*.5*smoothstep(0.,.15,d.y));",
+    " col=mix(col,vec3(1.,.98,.92),smoothstep(.9993,.9997,dot(d,sd)));",
+    "}else{float tt=-ro.y/d.y;vec3 p=ro+d*tt;float fade=exp(-tt*.012);float e=.04+tt*.004;",
+    " float h0=wav(p.xz,t,fade);float hx=wav(p.xz+vec2(e,0.),t,fade);float hz=wav(p.xz+vec2(0.,e),t,fade);",
+    " vec3 nr=normalize(vec3(h0-hx,e,h0-hz));",
+    " vec3 rf=reflect(d,nr);rf.y=abs(rf.y);float fr=clamp(1.-dot(nr,-d),0.,1.);fr=pow(fr,3.)*.55;",
+    " vec3 base=vec3(.0,.22,.30);vec3 wat=vec3(.22,.85,.78);",
+    " vec3 refr=base+pow(dot(nr,sd)*.4+.6,80.)*wat*.14;",
+    " col=mix(refr,sky(rf,sd),fr);col+=wat*(h0-.5)*.3*fade;",
+    " float sp=max(dot(rf,sd),0.);col+=vec3(1.,.93,.78)*(pow(sp,700.)*6.+pow(sp,60.)*.35);",
+    " col=mix(col,sky(vec3(d.x,.001,d.z),sd)*vec3(.95,.98,1.),1.-exp(-tt*.009));}",
+"col=pow(col,vec3(.95));col+=(h(gl_FragCoord.xy+t)-.5)*.012;gl_FragColor=vec4(col,1.);}"].join("\n");
+    function sh(ty,src){var o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+    var a=sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"), b=sh(gl.FRAGMENT_SHADER,FS); if(!a||!b) return;
+    var pr=gl.createProgram(); gl.attachShader(pr,a); gl.attachShader(pr,b); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return; gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var l=gl.getAttribLocation(pr,"p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    var U={}; ["R","T","uH","uS","M"].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+    var hero=document.querySelector(".hero"), mob=false, run=true, t0=performance.now(), still=matchMedia("(prefers-reduced-motion: reduce)").matches, mx=0,my=0,tx=0,ty=0;
+    function size(){ var r=cv.getBoundingClientRect(), k=Math.min(devicePixelRatio||1,1)*.85; cv.width=Math.max(1,r.width*k|0); cv.height=Math.max(1,r.height*k|0); gl.viewport(0,0,cv.width,cv.height); mob=r.width<700; }
+    function draw(now){ var hh=cv.getBoundingClientRect().height||1; gl.uniform2f(U.R,cv.width,cv.height); gl.uniform1f(U.T,(now-t0)/1000+8);
+      gl.uniform1f(U.uH, mob?150/hh:.44); gl.uniform1f(U.uS, mob?.62:.73); mx+=(tx-mx)*.06; my+=(ty-my)*.06; gl.uniform2f(U.M,mx,my); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    function loop(now){ if(run) draw(now); if(!still) requestAnimationFrame(loop); }
+    size(); bg.classList.add("live"); addEventListener("resize",function(){ size(); draw(performance.now()); });
+    if("IntersectionObserver" in window) new IntersectionObserver(function(es){ run=es[0].isIntersecting; }).observe(cv);
+    hero.addEventListener("pointermove",function(e){ var r=hero.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width*2-1; ty=(e.clientY-r.top)/r.height*2-1; hero.style.setProperty("--px",tx.toFixed(3)); hero.style.setProperty("--py",ty.toFixed(3)); });
+    hero.addEventListener("pointerleave",function(){ tx=ty=0; hero.style.setProperty("--px",0); hero.style.setProperty("--py",0); });
+    addEventListener("scroll",function(){ var y=Math.min(1,scrollY/500); ty=y*.8; if(mob) hero.style.setProperty("--py",(y*.8).toFixed(3)); },{passive:true});
+    requestAnimationFrame(loop);
+  })();
+  (function(){ var hero=document.getElementById("fit-hero"); if(!hero) return; var im=hero.querySelector("img");
+    document.querySelectorAll(".fc").forEach(function(c){ c.addEventListener("click",function(){ var on=c.classList.contains("on");
+      document.querySelectorAll(".fc").forEach(function(x){x.classList.remove("on")}); if(on){ hero.classList.remove("z"); return; }
+      c.classList.add("on"); im.style.transformOrigin=c.dataset.o; hero.classList.add("z"); }); }); })();
+
+  /* ===================== DADOS (banco compartilhado) ===================== */
+  var LOW=5, ALL=P.slice(), SEEDED=false, SIZES=["P","M","G","GG"];
+  P.forEach(function(p,i){ p.ordem=i; });
+  function hoje(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function addDias(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function fmtD(iso){ var p=String(iso||"").split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : ""; }
+  function setMsg(el,txt,err){ el.textContent=txt; el.hidden=!txt; el.classList.toggle("err",!!err); }
+  function applyProducts(list){
+    ALL=list.slice().sort(function(a,b){ return (a.ordem||0)-(b.ordem||0); });
+    var act=ALL.filter(function(p){ return p.ativo!==false && p.img && p.img.length; });
+    if(!act.length) return;
+    act.forEach(function(p){ p.pr=+p.pr||0; });
+    P.length=0; act.forEach(function(p){ P.push(p); });
+    renderCatalog(); var still=P.filter(function(p){return p.id===cur.id})[0]; renderPDP(still?still.id:P[0].id);
+    if(admOn) renderAdmin();
+  }
+  (async function(){
+    if(!window.claude || !claude.use) return;
+    try{ DB=await claude.use("db"); USER=await claude.use("user"); if(USER){ UID=await USER.id(); } }catch(e){ DB=null; }
+    if(!DB) return;
+    DB.collection("produtos").onSnapshot(function(snap){ if(snap.empty) return; SEEDED=true; applyProducts(snap.docs.map(function(d){ var x=Object.assign({},d.data()); x.id=d.id; return x; })); }, function(){});
+    DB.collection("cupons").onSnapshot(function(snap){ if(snap.empty) return; var m={}; snap.docs.forEach(function(d){ var x=d.data(); m[d.id]={codigo:d.id,pct:+x.pct||0,ativo:x.ativo!==false,validade:x.validade||""}; }); CUP=m; CUPS=snap.docs.map(function(d){ return Object.assign({codigo:d.id},d.data()); }); if(admOn) renderCupons(); }, function(){});
+  })();
+
+  /* ===================== CUPOM E RESERVA ===================== */
+  document.getElementById("cup-form-bag").addEventListener("submit",function(e){ e.preventDefault();
+    var code=document.getElementById("cup-in").value.trim().toUpperCase(), m=document.getElementById("cup-msg"), c=CUP[code];
+    if(!code){ setMsg(m,"Digite o código do cupom.",true); return; }
+    if(!c || c.ativo===false || !(c.pct>0)){ cupom=null; renderBag(); setMsg(m,"Cupom inválido.",true); return; }
+    if(c.validade && c.validade < hoje()){ cupom=null; renderBag(); setMsg(m,"Este cupom venceu em "+fmtD(c.validade)+".",true); return; }
+    cupom={codigo:code,pct:c.pct}; renderBag(); setMsg(m,"Cupom "+code+" aplicado: "+c.pct+"% de desconto.");
+  });
+  document.getElementById("go-check").addEventListener("click",function(){ var f=document.getElementById("ck"); f.hidden=false; this.hidden=true; document.getElementById("ck-nome").focus(); });
+  document.getElementById("ck").addEventListener("submit",async function(e){ e.preventDefault();
+    var nome=document.getElementById("ck-nome").value.trim(), wa=document.getElementById("ck-wa").value.replace(/\D/g,""), m=document.getElementById("ck-msg");
+    if(nome.length<2){ setMsg(m,"Escreva seu nome.",true); return; }
+    if(wa.length<10){ setMsg(m,"Confira o WhatsApp com DDD.",true); return; }
+    if(!items.length) return;
+    if(!DB || !UID){ setMsg(m,"Não foi possível registrar a reserva neste acesso. Fale com a WMI pelo WhatsApp.",true); return; }
+    var bt=document.getElementById("ck-ok"); bt.disabled=true; bt.textContent="Enviando…";
+    var ped={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), data:new Date().toISOString(), nome:nome, wa:wa,
+      itens:items.map(function(it){ return {pid:it.pid,n:it.n,v:it.v,ts:it.ts,bs:it.bs,q:it.q,p:it.p,img:it.img}; }),
+      sub:BAG.sub, desconto:BAG.desc, total:BAG.tot, cupom:cupom?cupom.codigo:"", status:"nova", baixa:false};
+    try{
+      var ref=DB.doc("reservas/"+UID), cur0=await ref.get(), arr=(cur0.exists && cur0.data().pedidos)||[];
+      await ref.set({nome:nome, wa:wa, atualizado:ped.data, pedidos:arr.concat([ped])});
+      items=[]; cupom=null; renderBag(); document.getElementById("ck").hidden=true; document.getElementById("go-check").hidden=false; document.getElementById("ck").reset(); setMsg(m,"");
+      var d=document.getElementById("ck-done"); d.hidden=false; d.innerHTML="<b>Reserva feita!</b>A WMI vai chamar você no WhatsApp para combinar pagamento e entrega.";
+      setTimeout(function(){ d.hidden=true; },9000);
+    }catch(err){ setMsg(m,"Não foi possível registrar a reserva agora. Tente de novo ou fale pelo WhatsApp.",true); }
+    bt.disabled=false; bt.textContent="Confirmar reserva";
+  });
+
+  /* ===================== PAINEL ===================== */
+  function chipVal(id){ var b=document.querySelector("#"+id+' [aria-pressed="true"]'); return b?b.dataset.v:""; }
+  function chipSet(id,v){ document.querySelectorAll("#"+id+" button").forEach(function(b){ b.setAttribute("aria-pressed",String(b.dataset.v===String(v))); }); }
+  document.addEventListener("click",function(e){ var b=e.target.closest(".chips-f button"); if(!b) return; var g=b.parentElement; if(g.classList.contains("cf-date")) return; chipSet(g.id,b.dataset.v);
+    if(g.id==="adm-f"||g.id==="adm-o") renderList(); if(g.id==="adm-rf") renderRes(); if(g.id==="cf-val") document.getElementById("cf-date").value=""; });
+  var admOn=false, admStarted=false, RES=[], CUPS=[], resUnsub=null, admTab="estoque", wq={};
+  var LIB=[]; for(var li=1;li<=66;li++){ if(li!==60&&li!==66) LIB.push("p"+(li<10?"0":"")+li); }
+  function stockOf(p){ var e=p.estoque||{}, t=0, zero=0, low=0; ["top","bot"].forEach(function(k){ SIZES.forEach(function(z){ var q=e[k]&&e[k][z]!=null?+e[k][z]:null; if(q===null) return; t+=q; if(q<=0) zero++; else if(q<=LOW) low++; }); }); return {t:t,zero:zero,low:low,has:!!p.estoque}; }
+  function queueWrite(id,fn){ if(!DB){ status("Modo visualização: as alterações não ficam salvas neste acesso."); return Promise.resolve(); } wq[id]=(wq[id]||Promise.resolve()).then(fn).catch(function(e){ status("Não foi possível salvar agora. Confira sua conexão e tente de novo."); }); return wq[id]; }
+  function status(t){ var n=document.getElementById("adm-status"); n.textContent=t||""; n.hidden=!t; }
+  function prodBody(p){ var o={}; ["n","c","cor","f","img","pos","b","d","pr","ativo","ordem","estoque"].forEach(function(k){ if(p[k]!==undefined) o[k]=p[k]; }); return o; }
+  function saveProd(p){ return queueWrite(p.id,function(){ return DB.doc("produtos/"+p.id).set(prodBody(p)); }); }
+  async function startAdmin(){
+    if(admStarted) return; admStarted=true;
+    var g=document.getElementById("adm-gate-msg");
+    var t=setTimeout(function(){ if(!admOn) g.textContent="Não foi possível verificar o acesso agora. Recarregue a página para tentar de novo."; },10000);
+    try{ if(!USER){ USER=window.claude&&claude.use? await claude.use("user"):null; } }catch(e){}
+    clearTimeout(t);
+    if(!DB){ try{ DB=window.claude&&claude.use? await claude.use("db"):null; }catch(e){} }
+    admOn=true; document.getElementById("adm-gate").hidden=true; document.getElementById("adm-app").hidden=false;
+    if(!DB){ status("Modo visualização: as alterações não ficam salvas neste acesso."); renderAdmin(); return; }
+    status("Carregando reservas…"); var to=setTimeout(function(){ status("As reservas ainda não carregaram. Os dados podem estar desatualizados."); },10000);
+    resUnsub=DB.collection("reservas").onSnapshot(function(snap){ clearTimeout(to); status("");
+      RES=[]; snap.docs.forEach(function(d){ var x=d.data()||{}; (x.pedidos||[]).forEach(function(pd,i){ RES.push(Object.assign({},pd,{uid:d.id,idx:i})); }); });
+      RES.sort(function(a,b){ return (b.data||"").localeCompare(a.data||""); }); renderAdmin(); }, function(){ clearTimeout(to); status("Não foi possível carregar as reservas."); });
+    try{ var a=await claude.use("assets"); if(a){ ASSETS=a; document.getElementById("pf-up-l").hidden=false; } }catch(e){}
+    renderAdmin();
+  }
+  var ASSETS=null;
+  function renderAdmin(){ if(!admOn) return; renderKpis(); renderList(); renderRes(); renderRep(); renderCupons(); }
+  function renderKpis(){
+    var act=ALL.filter(function(p){return p.ativo!==false}).length, novas=RES.filter(function(r){return r.status==="nova"}).length;
+    var alerts=0, warn=0; ALL.forEach(function(p){ if(p.ativo===false) return; var s=stockOf(p); alerts+=s.zero; warn+=s.low; });
+    var fat=RES.filter(function(r){return r.status==="confirmada"||r.status==="entregue"}).reduce(function(a,r){return a+(+r.total||0)},0);
+    document.getElementById("adm-kpis").innerHTML='<div class="kpi"><small>Produtos ativos</small><b>'+act+'</b></div><div class="kpi'+(novas?' warn':'')+'"><small>Reservas novas</small><b>'+novas+'</b></div><div class="kpi'+(alerts?' warn':'')+'"><small>Tamanhos que acabaram</small><b>'+alerts+'</b></div><div class="kpi'+(warn?' amb':'')+'"><small>Acabando (até '+LOW+')</small><b>'+warn+'</b></div><div class="kpi"><small>Vendido (confirmadas)</small><b>'+esc(money(fat))+'</b></div>'; renderAlert();
+    var bd=document.getElementById("adm-badge"); bd.textContent=novas; bd.hidden=!novas;
+  }
+  function renderAlert(){
+    var z=[], w=[]; ALL.forEach(function(p){ if(p.ativo===false) return; var e=p.estoque||{}, zz=[], ww=[], mn=99;
+      [["top","Top"],["bot",p.f==="fit"?"Calça":"Calc."]].forEach(function(k){ SIZES.forEach(function(sz){ var q=e[k[0]]&&e[k[0]][sz]!=null?+e[k[0]][sz]:null; if(q===null) return;
+        if(q<=0) zz.push(k[1]+" "+sz); else if(q<=LOW){ ww.push({t:k[1]+" "+sz,q:q}); mn=Math.min(mn,q); } }); });
+      if(zz.length) z.push({p:p,tags:zz.map(function(t){return {t:t,q:0}})}); if(ww.length) w.push({p:p,mn:mn,tags:ww.sort(function(a,b){return a.q-b.q})}); });
+    z.sort(function(a,b){return b.tags.length-a.tags.length}); w.sort(function(a,b){return a.mn-b.mn});
+    function li(it,cls){ return '<button type="button" class="al-i" data-goto="'+esc(it.p.id)+'"><img src="'+esc(imgSrc(it.p.img&&it.p.img[0]))+'" alt=""><span><b>'+esc(it.p.n)+'</b><span class="al-tags">'+it.tags.slice(0,6).map(function(t){ return '<i class="'+cls+'">'+esc(t.t)+' <strong>'+t.q+'</strong></i>'; }).join("")+(it.tags.length>6?'<i>+'+(it.tags.length-6)+'</i>':'')+'</span></span><em>›</em></button>'; }
+    function col(t,arr,cls,empty){ var mx=5; return '<div class="al-c"><p class="al-t '+cls+'">'+t+' <span>'+arr.length+'</span><small>'+(cls==="z"?"produtos com tamanho zerado":"produtos com até "+LOW+" peças")+'</small></p>'+(arr.length? arr.slice(0, ALX[cls]?999:mx).map(function(it){return li(it,cls)}).join("")+(arr.length>mx&&!ALX[cls]?'<button type="button" class="al-more" data-more="'+cls+'">Ver mais '+(arr.length-mx)+'</button>':'') : '<p class="al-ok">'+empty+'</p>')+'</div>'; }
+    document.getElementById("adm-alert").innerHTML='<p class="al-h">Atenção ao estoque</p><div class="al-g">'+col("Acabou",z,"z","Nenhum tamanho zerado.")+col("Acabando",w,"w","Nada acabando.")+'</div>';
+  }
+  var ALX={};
+  document.getElementById("adm-alert").addEventListener("click",function(e){ var m=e.target.closest("[data-more]"); if(m){ ALX[m.dataset.more]=1; renderAlert(); return; }
+    var g=e.target.closest("[data-goto]"); if(!g) return; var p=pById(g.dataset.goto); if(!p) return;
+    admRoot.querySelector('[data-tab="estoque"]').click(); document.getElementById("adm-q").value=p.n; chipSet("adm-f",""); renderList();
+    var r=document.querySelector('.ar[data-id="'+g.dataset.goto+'"]'); if(r){ r.scrollIntoView({behavior:"smooth",block:"center"}); r.classList.add("flash"); setTimeout(function(){ r.classList.remove("flash"); },1600); } });
+  function renderList(){
+    var q=(document.getElementById("adm-q").value||"").toLowerCase(), fl=chipVal("adm-f");
+    var L=ALL.filter(function(p){ if(q && (p.n+" "+p.cor).toLowerCase().indexOf(q)<0) return false; var s=stockOf(p);
+      if(fl==="ativos") return p.ativo!==false; if(fl==="inativos") return p.ativo===false; if(fl==="baixo") return s.low>0; if(fl==="esgotado") return s.zero>0; return true; });
+    var ord=chipVal("adm-o"); if(ord){ L=L.slice().sort(function(a,b){ var d=stockOf(a).t-stockOf(b).t; return ord==="asc"?d:-d; }); }
+    var box=document.getElementById("adm-list");
+    if(!L.length){ box.innerHTML='<div class="empty">Nenhum produto encontrado.</div>'; return; }
+    box.innerHTML=L.map(function(p){ var s=stockOf(p), e=p.estoque||{};
+      function g(k,lab){ return '<div class="ar-g"><span>'+lab+'</span>'+SIZES.map(function(z){ var v=e[k]&&e[k][z]!=null?e[k][z]:""; var cl=v===""?"":(+v<=0?" zero":(+v<=LOW?" low":"")); if(fl==="esgotado"&&!(v!==""&&+v<=0)) cl+=" dim"; if(fl==="baixo"&&!(v!==""&&+v>0&&+v<=LOW)) cl+=" dim";
+        return '<div class="stp'+cl+'"><i>'+z+'</i><button type="button" data-st="-1" data-k="'+k+'" data-z="'+z+'" aria-label="Menos '+lab+' '+z+'">−</button><input type="number" inputmode="numeric" min="0" class="stp-n" value="'+(v===""?0:esc(v))+'" data-k="'+k+'" data-z="'+z+'" aria-label="Quantidade '+lab+' '+z+'"><button type="button" data-st="1" data-k="'+k+'" data-z="'+z+'" aria-label="Mais '+lab+' '+z+'">+</button></div>'; }).join("")+'</div>'; }
+      return '<div class="ar'+(p.ativo===false?' off':'')+'" data-id="'+esc(p.id)+'"><img class="ar-img" src="'+esc(imgSrc(p.img&&p.img[0]))+'" alt="">'+
+        '<div class="ar-info"><b>'+esc(p.n)+'</b><small>'+esc(p.cor)+' · '+esc(money(+p.pr||0))+'</small><span class="pill'+(p.ativo===false?' no':'')+'">'+(p.ativo===false?'Desativado':'Na loja')+'</span></div>'+
+        '<div class="ar-stock">'+g("top","Top")+g("bot",p.f==="fit"?"Calça":"Calcinha")+'</div>'+
+        '<div class="ar-tot"><b>'+(s.has?s.t:"–")+'</b><small>peças</small></div>'+
+        '<div class="ar-act"><label class="tg"><input type="checkbox" data-act="ativo"'+(p.ativo===false?'':' checked')+'> Ativo</label><button type="button" data-act="edit">Editar</button><button type="button" class="danger" data-act="del">Excluir</button></div></div>'; }).join("");
+  }
+  function pById(id){ return ALL.filter(function(p){return p.id===id})[0]; }
+  var admRoot=document.querySelector('main[data-page="admin"]');
+  admRoot.addEventListener("change",function(e){
+    var row=e.target.closest(".ar"); if(!row) return; var p=pById(row.dataset.id); if(!p) return;
+    if(e.target.matches("[data-k]")){ var v=Math.max(0,parseInt(e.target.value,10)||0); e.target.value=v; p.estoque=p.estoque||{}; p.estoque[e.target.dataset.k]=Object.assign({},p.estoque[e.target.dataset.k]||{}); p.estoque[e.target.dataset.k][e.target.dataset.z]=v;
+      var lab=e.target.closest(".stp"); if(lab){ lab.classList.toggle("zero",v<=0); lab.classList.toggle("low",v>0&&v<=LOW); }
+      var tt=row.querySelector(".ar-tot b"); if(tt) tt.textContent=stockOf(p).t; clearTimeout(p._t); saveProd(p).then(function(){ renderKpis(); }); return; }
+    if(e.target.matches('[data-act="ativo"]')){ p.ativo=e.target.checked; saveProd(p); renderList(); renderKpis(); }
+  });
+  admRoot.addEventListener("click",function(e){
+    var tb=e.target.closest("[data-tab]"); if(tb){ admTab=tb.dataset.tab; admRoot.querySelectorAll("[data-tab]").forEach(function(b){ b.setAttribute("aria-selected",String(b===tb)); }); admRoot.querySelectorAll("[data-pane]").forEach(function(pn){ pn.hidden=pn.dataset.pane!==admTab; }); return; }
+    var stb=e.target.closest("[data-st]"); if(stb){ var rw=stb.closest(".ar"), pp=pById(rw.dataset.id); if(!pp) return; var k2=stb.dataset.k, z2=stb.dataset.z;
+      pp.estoque=pp.estoque||{}; pp.estoque[k2]=Object.assign({},pp.estoque[k2]||{}); var nv=Math.max(0,(+pp.estoque[k2][z2]||0)+(+stb.dataset.st)); pp.estoque[k2][z2]=nv;
+      var box2=stb.parentElement; box2.querySelector(".stp-n").value=nv; box2.classList.toggle("zero",nv<=0); box2.classList.toggle("low",nv>0&&nv<=LOW); if(admOn){ renderAlert(); }
+      var tt=rw.querySelector(".ar-tot b"); if(tt) tt.textContent=stockOf(pp).t; clearTimeout(pp._t); pp._t=setTimeout(function(){ saveProd(pp).then(function(){ renderKpis(); }); },700); return; }
+    var row=e.target.closest(".ar"), act=e.target.closest("[data-act]");
+    if(row && act){ var p=pById(row.dataset.id);
+      if(act.dataset.act==="edit"){ openEdit(p); return; }
+      if(act.dataset.act==="del"){ if(!act.classList.contains("sure")){ act.classList.add("sure"); act.textContent="Confirmar"; setTimeout(function(){ act.classList.remove("sure"); act.textContent="Excluir"; },4000); return; }
+        queueWrite(p.id,function(){ return DB.doc("produtos/"+p.id).delete(); }); ALL=ALL.filter(function(x){return x!==p}); renderList(); renderKpis(); status("“"+p.n+"” foi excluído."); return; } }
+    if(e.target.id==="adm-new"){ openEdit(null); return; }
+    var cs=e.target.closest("[data-cup]"); if(cs){ var c=cs.dataset.cup, k=cs.dataset.do;
+      if(k==="del"){ if(!cs.classList.contains("sure")){ cs.classList.add("sure"); cs.textContent="Confirmar"; setTimeout(function(){ cs.classList.remove("sure"); cs.textContent="Excluir"; },4000); return; } queueWrite("c-"+c,function(){ return DB.doc("cupons/"+c).delete(); }); }
+      return; }
+  });
+  document.getElementById("adm-q").addEventListener("input",renderList);
+  admRoot.addEventListener("focusin",function(e){ if(e.target.classList&&e.target.classList.contains("stp-n")) setTimeout(function(){ e.target.select(); },0); });
+  admRoot.addEventListener("keydown",function(e){ if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("stp-n")){ e.preventDefault(); e.target.blur(); } });
+
+  /* editar / novo produto */
+  var EDIT=null, EIMG=[];
+  function drawPh(){ document.getElementById("pf-ph").innerHTML = EIMG.length? EIMG.map(function(n,i){ return '<div><img src="'+esc(imgSrc(n))+'" alt=""><button type="button" data-rm-img="'+i+'" aria-label="Tirar foto">✕</button></div>'; }).join("") : '<p class="ck-s">Nenhuma foto ainda.</p>'; }
+  function openEdit(p){ EDIT=p; EIMG=p? (p.img||[]).slice() : [];
+    document.getElementById("pf-t").textContent=p?"Editar produto":"Novo produto";
+    document.getElementById("pf-n").value=p?p.n:""; document.getElementById("pf-pr").value=p?(+p.pr).toFixed(2):"139.90";
+    document.getElementById("pf-cor").value=p?p.cor:""; document.getElementById("pf-c").value=p&&/^#[0-9a-f]{6}$/i.test(p.c)?p.c:"#2e6e97";
+    chipSet("pf-f",p?p.f:"tri"); chipSet("pf-b",p?(p.b||""):"New"); document.getElementById("pf-d").value=p?(p.d||""):"";
+    var seen={}, cq=[]; ALL.forEach(function(x){ if(x.cor&&!seen[x.cor]){ seen[x.cor]=1; cq.push(x); } });
+    document.getElementById("pf-cq").innerHTML=cq.slice(0,24).map(function(x){ return '<button type="button" data-cor="'+esc(x.cor)+'" data-hex="'+esc(safeColor(x.c))+'" title="'+esc(x.cor)+'" style="background:'+safeColor(x.c)+'"></button>'; }).join("");
+    setMsg(document.getElementById("pf-msg"),""); drawPh();
+    if(!document.getElementById("pf-lib").children.length) document.getElementById("pf-lib").innerHTML=LIB.map(function(n){ return '<button type="button" data-add-img="'+n+'"><img src="img/'+n+'.webp" alt="" loading="lazy"></button>'; }).join("");
+    document.getElementById("adm-modal").hidden=false; document.getElementById("pf-n").focus(); }
+  function closeEdit(){ document.getElementById("adm-modal").hidden=true; }
+  document.getElementById("pf-x").onclick=closeEdit; document.getElementById("pf-cancel").onclick=closeEdit;
+  document.getElementById("adm-modal").addEventListener("click",function(e){ if(e.target.id==="adm-modal") closeEdit();
+    var a=e.target.closest("[data-add-img]"); if(a){ EIMG.push(a.dataset.addImg); drawPh(); }
+    var pq=e.target.closest("#pf-prq button"); if(pq){ document.getElementById("pf-pr").value=pq.dataset.v; }
+    var cqb=e.target.closest("#pf-cq button"); if(cqb){ document.getElementById("pf-cor").value=cqb.dataset.cor; document.getElementById("pf-c").value=/^#[0-9a-f]{6}$/i.test(cqb.dataset.hex)?cqb.dataset.hex:"#cccccc"; }
+    var r=e.target.closest("[data-rm-img]"); if(r){ EIMG.splice(+r.dataset.rmImg,1); drawPh(); } });
+  document.getElementById("pf-up").addEventListener("change",async function(){ var f=this.files[0], m=document.getElementById("pf-msg"); if(!f||!ASSETS) return;
+    setMsg(m,"Enviando foto…"); try{ var r=await ASSETS.upload(f); EIMG.push(r.url); drawPh(); setMsg(m,"Foto enviada."); }catch(e){ setMsg(m,"Não foi possível enviar a foto. Tente uma imagem menor.",true); } this.value=""; });
+  document.getElementById("pf").addEventListener("submit",function(e){ e.preventDefault(); var m=document.getElementById("pf-msg");
+    if(!EIMG.length){ setMsg(m,"Adicione pelo menos uma foto.",true); return; }
+    var n=document.getElementById("pf-n").value.trim();
+    var p=EDIT||{id:(n.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"produto")+"-"+Date.now().toString(36).slice(-4), ativo:true, ordem:ALL.length, estoque:{top:{P:0,M:0,G:0,GG:0},bot:{P:0,M:0,G:0,GG:0}}};
+    p.n=n; p.pr=Math.max(0,+document.getElementById("pf-pr").value||0); p.cor=document.getElementById("pf-cor").value.trim(); p.c=document.getElementById("pf-c").value;
+    p.f=chipVal("pf-f")||"tri"; p.b=chipVal("pf-b"); p.d=document.getElementById("pf-d").value.trim(); p.img=EIMG.slice();
+    if(!EDIT) ALL.push(p);
+    saveProd(p).then(function(){ status("“"+p.n+"” salvo."+(EDIT?"":" Lembre de preencher o estoque.")); });
+    closeEdit(); renderList(); renderKpis(); });
+
+  /* reservas */
+  var STN={nova:"Nova",confirmada:"Confirmada",entregue:"Entregue",cancelada:"Cancelada"};
+  function fmtDate(iso){ try{ var d=new Date(iso); return d.toLocaleDateString("pt-BR")+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+  function renderRes(){
+    var fl=chipVal("adm-rf"), L=RES.filter(function(r){ return !fl || r.status===fl; }), box=document.getElementById("adm-res");
+    if(!L.length){ box.innerHTML='<div class="empty">'+(RES.length?"Nenhuma reserva com esse filtro.":"Ainda não há reservas. Quando uma cliente finalizar a compra, ela aparece aqui.")+'</div>'; return; }
+    box.innerHTML=L.map(function(r){ var wa=String(r.wa||"").replace(/\D/g,"");
+      return '<div class="rs"><div><div class="rs-h"><b>'+esc(r.nome)+'</b><small>'+esc(fmtDate(r.data))+'</small><small class="st-'+esc(r.status)+'">● '+esc(STN[r.status]||r.status)+'</small></div>'+
+        '<small>WhatsApp: <span style="user-select:all">'+esc(wa)+'</span> · <a href="https://wa.me/55'+esc(wa)+'" target="_blank" rel="noopener">abrir conversa</a></small>'+
+        '<ul>'+(r.itens||[]).map(function(it){ return '<li>'+esc(it.q)+'× '+esc(it.n)+' · '+esc(it.v)+'</li>'; }).join("")+'</ul>'+(r.cupom?'<small>Cupom: '+esc(r.cupom)+'</small>':'')+'</div>'+
+        '<div class="rs-side"><div class="rs-tot">'+esc(money(+r.total||0))+'</div><div class="rs-st" data-res="'+esc(r.uid)+'|'+esc(r.id)+'">'+Object.keys(STN).map(function(k){ return '<button type="button" data-sv="'+k+'" class="sv-'+k+'" aria-pressed="'+(k===r.status)+'">'+STN[k]+'</button>'; }).join("")+'</div>'+(r.baixa?'<small class="saved">Baixa no estoque feita</small>':'')+'</div></div>'; }).join("");
+  }
+  document.getElementById("adm-res").addEventListener("click",async function(e){ var bt=e.target.closest("[data-sv]"); if(!bt || bt.getAttribute("aria-pressed")==="true") return; var sel=bt.parentElement;
+    var k=sel.dataset.res.split("|"), uid=k[0], pid=k[1], novo=bt.dataset.sv; sel.classList.add("busy"); sel.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",String(x===bt)); });
+    try{
+      var ref=DB.doc("reservas/"+uid), snap=await ref.get(); if(!snap.exists) throw 0; var body=Object.assign({},snap.data()), peds=(body.pedidos||[]).map(function(x){return Object.assign({},x)});
+      var pd=peds.filter(function(x){return x.id===pid})[0]; if(!pd) throw 0;
+      var precisa = (novo==="confirmada"||novo==="entregue"), tinha=!!pd.baixa, delta = precisa&&!tinha ? -1 : (!precisa&&tinha ? 1 : 0);
+      pd.status=novo; pd.baixa = precisa; body.pedidos=peds; await ref.set(body);
+      if(delta){ for(var i=0;i<(pd.itens||[]).length;i++){ var it=pd.itens[i], p=pById(it.pid); if(!p) continue; p.estoque=p.estoque||{top:{},bot:{}};
+        [["top",it.ts],["bot",it.bs]].forEach(function(a){ if(!a[1]||SIZES.indexOf(a[1])<0) return; p.estoque[a[0]]=Object.assign({},p.estoque[a[0]]||{}); p.estoque[a[0]][a[1]]=Math.max(0,(+p.estoque[a[0]][a[1]]||0)+delta*(+it.q||1)); });
+        await saveProd(p); } status(delta<0?"Reserva confirmada e estoque atualizado.":"Peças devolvidas ao estoque."); renderList(); }
+    }catch(err){ status("Não foi possível mudar o status agora. Tente de novo."); }
+    sel.classList.remove("busy"); });
+
+  /* relatório */
+  function renderRep(){
+    var V=RES.filter(function(r){ return r.status!=="cancelada"; }), by={}, sz={}, pcs=0, fat=0;
+    V.forEach(function(r){ fat+=+r.total||0; (r.itens||[]).forEach(function(it){ var q=+it.q||1; pcs+=q; var k=it.pid||it.n; by[k]=by[k]||{pid:it.pid,n:it.n,img:it.img,q:0,v:0}; by[k].q+=q; by[k].v+=q*(+it.p||0);
+      [it.ts,it.bs].forEach(function(z){ if(SIZES.indexOf(z)>=0) sz[z]=(sz[z]||0)+q; }); }); });
+    var rk=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.q-a.q}).slice(0,10), mx=rk.length?rk[0].q:1;
+    var low=ALL.filter(function(p){ return p.ativo!==false && (stockOf(p).zero||stockOf(p).low); });
+    document.getElementById("adm-rep").innerHTML='<div class="adm-kpis"><div class="kpi"><small>Reservas válidas</small><b>'+V.length+'</b></div><div class="kpi"><small>Peças reservadas</small><b>'+pcs+'</b></div><div class="kpi"><small>Valor reservado</small><b>'+esc(money(fat))+'</b></div><div class="kpi"><small>Ticket médio</small><b>'+esc(money(V.length?fat/V.length:0))+'</b></div></div>'+
+      '<div class="rep"><div class="rep-box"><h3>Mais vendidos</h3>'+(rk.length? rk.map(function(r,i){ var p=pById(r.pid); return '<div class="rk"><em>'+(i+1)+'</em><img src="'+esc(imgSrc((p&&p.img&&p.img[0])||r.img))+'" alt=""><div class="rk-n"><b>'+esc(p?p.n:r.n)+'</b><div class="rk-bar"><i style="width:'+Math.round(r.q/mx*100)+'%"></i></div></div><div class="rk-v"><b>'+r.q+' un.</b>'+esc(money(r.v))+'</div></div>'; }).join("") : '<p class="ck-s">O ranking aparece quando chegarem as primeiras reservas.</p>')+'</div>'+
+      '<div class="rep-box"><h3>Tamanhos que mais saem</h3>'+(pcs? SIZES.map(function(z){ var v=sz[z]||0, m2=Math.max.apply(null,SIZES.map(function(x){return sz[x]||0}))||1; return '<div class="rk" style="grid-template-columns:40px minmax(0,1fr) auto"><em>'+z+'</em><div class="rk-n"><div class="rk-bar"><i style="width:'+Math.round(v/m2*100)+'%"></i></div></div><div class="rk-v"><b>'+v+'</b></div></div>'; }).join("") : '<p class="ck-s">Sem dados ainda.</p>')+
+      '<h3 style="margin-top:22px">Repor estoque</h3>'+(low.length? low.slice(0,8).map(function(p){ var s=stockOf(p); return '<div class="rk" style="grid-template-columns:40px minmax(0,1fr) auto"><img src="'+esc(imgSrc(p.img[0]))+'" alt=""><div class="rk-n"><b>'+esc(p.n)+'</b></div><div class="rk-v">'+(s.zero?'<b style="color:#b8443f">'+s.zero+' esgot.</b>':'')+(s.low?s.low+' acabando':'')+'</div></div>'; }).join("") : '<p class="ck-s">Nenhum produto com estoque baixo.</p>')+'</div></div>';
+  }
+  /* cupons */
+  function renderCupons(){ if(!admOn) return; var box=document.getElementById("adm-cup");
+    box.innerHTML = CUPS.length? CUPS.map(function(c){ var venc=c.validade&&c.validade<hoje(); return '<div class="cp'+(venc?' off':'')+'"><div><b>'+esc(c.codigo)+'</b> <small class="ck-s">'+esc(c.pct)+'% · '+(c.validade?(venc?'<span class="exp">venceu em '+esc(fmtD(c.validade))+'</span>':'válido até '+esc(fmtD(c.validade))):'sem prazo')+'</small></div><label class="tg"><input type="checkbox" data-cup-t="'+esc(c.codigo)+'"'+(c.ativo===false?'':' checked')+'> Ativo</label><span></span><div class="ar-act"><button type="button" class="danger" data-cup="'+esc(c.codigo)+'" data-do="del">Excluir</button></div></div>'; }).join("") : '<div class="empty">Nenhum cupom criado ainda.</div>'; }
+  document.getElementById("adm-cup").addEventListener("change",function(e){ var t=e.target.closest("[data-cup-t]"); if(!t) return; var c=t.dataset.cupT; queueWrite("c-"+c,function(){ return DB.doc("cupons/"+c).update({ativo:t.checked}); }); });
+  document.getElementById("cf-gen").addEventListener("click",function(){ var w=["VERAO","PRAIA","WMI","SOL","BRONZE"], pct=chipVal("cf-pct")||"10"; document.getElementById("cf-cod").value=w[Math.floor(Math.random()*w.length)]+pct+Math.random().toString(36).slice(2,4).toUpperCase(); });
+  document.getElementById("cf-date").addEventListener("change",function(){ if(this.value) chipSet("cf-val","x"); });
+  document.getElementById("cf").addEventListener("submit",function(e){ e.preventDefault(); var c=document.getElementById("cf-cod").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""), pct=+chipVal("cf-pct")||10;
+    if(!c){ status("Escreva um código ou toque em Gerar."); return; }
+    var dt=document.getElementById("cf-date").value, dv=chipVal("cf-val"), val = dt ? dt : (dv&&dv!=="0"&&dv!=="x" ? addDias(+dv) : "");
+    queueWrite("c-"+c,function(){ return DB.doc("cupons/"+c).set({pct:pct,ativo:true,validade:val}); }).then(function(){ status("Cupom "+c+" criado: "+pct+"%"+(val?" até "+fmtD(val):" sem prazo")+"."); });
+    document.getElementById("cf-cod").value=""; document.getElementById("cf-date").value=""; chipSet("cf-val","30"); });
+  var pages = ["home","colecao","produto","admin"];
+  function show(pg){
+    if(pages.indexOf(pg)<0) pg="home";
+    document.querySelectorAll("main[data-page]").forEach(function(m){ m.hidden = m.dataset.page!==pg; });
+    document.body.dataset.page=pg; if(pg==="admin") startAdmin();
+    document.querySelectorAll(".tool [data-page]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.page===pg); });
+  }
+  document.addEventListener("click", function(e){
+    var g = e.target.closest("[data-go]");
+    if(g){ e.preventDefault(); location.hash = g.dataset.go; show(g.dataset.go); document.getElementById("frame").scrollIntoView({behavior:"smooth"}); return; }
+    var t = e.target.closest(".tool [data-page]");
+    if(t){ location.hash = t.dataset.page; show(t.dataset.page); return; }
+    var v = e.target.closest("[data-view]");
+    if(v){ document.getElementById("frame").classList.toggle("mobile", v.dataset.view==="mob");
+      document.querySelectorAll("[data-view]").forEach(function(b){ b.setAttribute("aria-pressed", b===v); }); return; }
+    if(e.target.id==="notes"){ var on = document.body.classList.toggle("no-notes"); e.target.setAttribute("aria-pressed", !on); return; }
+    var opt = e.target.closest(".sizes button, .colors button, .dots button, .chips:first-child .chip");
+    if(opt && !opt.disabled){ opt.parentElement.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b===opt); }); }
+  });
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+  document.getElementById("news-form").addEventListener("submit", function(e){ e.preventDefault(); document.getElementById("news-msg").hidden=false; });
+})();
+</script>
+
+</body></html>
