@@ -1,6 +1,16 @@
 #!/bin/sh
-# Gera o index.html (versão do GitHub Pages) a partir do wireframe.html (versão do link do Claude).
+# Gera o index.html (GitHub Pages) a partir do wireframe.html (link do Claude),
+# levando título, metas de prévia e ícones para dentro do <head>.
 cd "$(dirname "$0")"
-{ printf '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%%}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%%}[hidden]{display:none!important}</style></head><body>\n'
-  cat wireframe.html
-  printf '\n</body></html>\n'; } > index.html
+python3 - <<'PY'
+s=open('wireframe.html',encoding='utf-8').read()
+lines=s.split('\n'); head=[]; i=0
+while i<len(lines) and lines[i].startswith(('<title','<meta','<link')):
+    head.append(lines[i]); i+=1
+body='\n'.join(lines[i:])
+out=('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+ '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+'\n'.join(head)+
+ '\n<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>'
+ '</head><body>\n'+body+'\n</body></html>\n')
+open('index.html','w',encoding='utf-8').write(out)
+PY
