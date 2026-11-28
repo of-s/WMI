@@ -111,7 +111,7 @@ body.no-notes .tag, body.no-notes .note{display:none}
 
 /* ===== 03 Hero ===== */
 .hero{position:relative; overflow:clip; display:grid; grid-template-columns:1.05fr 1fr; min-height:640px; isolation:isolate; --lift:72px}
-.hero-bg{position:absolute; inset:var(--lift) 0 0; z-index:-1; overflow:hidden; background:#e9dccb}
+.hero-bg{position:absolute; inset:0; z-index:-1; overflow:hidden; background:#e9dccb}
 .hero-bg::before{content:""; position:absolute; inset:0; background:url(img/capa-fundo.webp) 18% 55%/cover no-repeat; animation:bgzoom 24s ease-in-out infinite alternate; transform-origin:20% 60%}
 .hero-bg::after{content:""; position:absolute; inset:0; z-index:1; background:radial-gradient(42% 60% at 76% 52%, rgba(250,244,236,.82), rgba(250,244,236,.35) 55%, rgba(250,244,236,0) 80%)}
 @keyframes bgzoom{from{transform:scale(1)} to{transform:scale(1.07)}}
@@ -639,6 +639,14 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 #adm-o{margin-bottom:8px}
 @container (max-width:900px){ .adm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @container (max-width:700px){ .al-g{grid-template-columns:1fr} .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} #adm-o{flex-wrap:nowrap; overflow-x:auto; margin-inline:-14px; padding-inline:14px} #adm-o button{flex:none} }
+/* luz do sol atrás da modelo */
+.sun{position:absolute; z-index:1; pointer-events:none; left:27%; top:-140px; width:760px; height:760px; transform:translateX(-50%)}
+.sun-core{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(255,247,222,1) 0 9%, rgba(255,226,160,.85) 17%, rgba(255,214,150,.45) 32%, rgba(255,226,190,.18) 50%, rgba(255,240,220,0) 68%); animation:sunPulse 6s ease-in-out infinite alternate}
+.sun-rays{position:absolute; inset:-10%; border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(255,236,190,.55) 0deg 3deg, rgba(255,236,190,0) 3deg 15deg); -webkit-mask-image:radial-gradient(circle, #000 12%, rgba(0,0,0,.5) 35%, transparent 62%); mask-image:radial-gradient(circle, #000 12%, rgba(0,0,0,.5) 35%, transparent 62%); animation:sunSpin 90s linear infinite}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@keyframes sunPulse{from{transform:scale(.96); opacity:.9} to{transform:scale(1.04); opacity:1}}
+@container (max-width:700px){ .sun{left:50%; top:-150px; width:560px; height:560px} }
+@media (prefers-reduced-motion:reduce){ .sun-rays,.sun-core{animation:none} }
 /* lembrete de tamanho na página do produto */
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .opt.need{animation:shake .45s} .opt.need .opt-h span{color:#b8443f} .opt.need .sizes button{border-color:#d07a75}
@@ -804,6 +812,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
   <main data-page="home">
 
     <section class="hero sec">
+      <div class="sun" aria-hidden="true"><i class="sun-rays"></i><i class="sun-core"></i></div>
       <div class="hero-bg" aria-hidden="true"><canvas class="hero-gl"></canvas></div>
       <div class="cutout"><img src="img/capa-modelo.webp" alt="Modelo usando o Biquíni Minimal Black" width="605" height="995"></div>
       <div class="hero-copy">
