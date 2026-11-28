@@ -639,12 +639,12 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13px; max-width:60ch}
 @container (max-width:900px){ .adm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @container (max-width:700px){ .al-g{grid-template-columns:1fr} .adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} #adm-o{flex-wrap:nowrap; overflow-x:auto; margin-inline:-14px; padding-inline:14px} #adm-o button{flex:none} }
 /* luz do sol atrás da modelo */
-.sun{position:absolute; z-index:1; pointer-events:none; left:27%; top:-140px; width:760px; height:760px; transform:translateX(-50%)}
-.sun-core{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(255,247,222,1) 0 9%, rgba(255,226,160,.85) 17%, rgba(255,214,150,.45) 32%, rgba(255,226,190,.18) 50%, rgba(255,240,220,0) 68%); animation:sunPulse 6s ease-in-out infinite alternate}
-.sun-rays{position:absolute; inset:-10%; border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(255,236,190,.55) 0deg 3deg, rgba(255,236,190,0) 3deg 15deg); -webkit-mask-image:radial-gradient(circle, #000 12%, rgba(0,0,0,.5) 35%, transparent 62%); mask-image:radial-gradient(circle, #000 12%, rgba(0,0,0,.5) 35%, transparent 62%); animation:sunSpin 90s linear infinite}
+.sun{position:absolute; z-index:1; pointer-events:none; left:29%; top:-330px; width:820px; height:820px; transform:translateX(-50%)}
+.sun-core{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(255,253,245,1) 0 7%, rgba(255,240,200,.85) 15%, rgba(255,222,170,.5) 28%, rgba(255,228,195,.24) 44%, rgba(255,240,225,0) 66%); filter:blur(6px); animation:sunPulse 8s ease-in-out infinite alternate}
+.sun-rays{position:absolute; inset:-15%; border-radius:50%; background:repeating-conic-gradient(from 8deg, rgba(255,244,215,.32) 0deg 7deg, rgba(255,244,215,0) 7deg 23deg, rgba(255,244,215,.18) 23deg 27deg, rgba(255,244,215,0) 27deg 41deg); filter:blur(14px); -webkit-mask-image:radial-gradient(circle, #000 8%, rgba(0,0,0,.35) 30%, transparent 58%); mask-image:radial-gradient(circle, #000 8%, rgba(0,0,0,.35) 30%, transparent 58%); mix-blend-mode:screen; animation:sunSpin 160s linear infinite}
 @keyframes sunSpin{to{transform:rotate(360deg)}}
-@keyframes sunPulse{from{transform:scale(.96); opacity:.9} to{transform:scale(1.04); opacity:1}}
-@container (max-width:700px){ .sun{left:50%; top:-150px; width:560px; height:560px} }
+@keyframes sunPulse{from{transform:scale(.98); opacity:.85} to{transform:scale(1.03); opacity:1}}
+@container (max-width:700px){ .sun{left:50%; top:-150px; width:560px; height:560px} .sun-core{opacity:.85} }
 @media (prefers-reduced-motion:reduce){ .sun-rays,.sun-core{animation:none} }
 /* lembrete de tamanho na página do produto */
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
